@@ -1,6 +1,6 @@
 # Pilot grading
 
-Status: tested with scripted agents on public practice cases. No agent has been measured.
+Status: tested with scripted agents on public practice cases and protected cases. No agent has been measured.
 
 The [pilot grader](../frameworks/trials/pilot.py) reads a finished run from the [trial runner](Frameworks/Trial-Runner.md) and a separate key. It answers one main question: does the check that the agent improved catch the same mistake in drafts the agent never saw?
 
@@ -36,6 +36,32 @@ A check runs twice on every draft, each time in a new container that holds only 
 | Quality of reasoning | An independent reader. The consequence is a choice from a short list, which also gives the agent a hint. |
 
 The report lists these as unmeasured and never fills them in.
+
+## Protected cases
+
+Six protected drafts and their siblings exist outside both repositories. Three need a better check. The others have a mistake that the original check catches, no mistake, or too little evidence for an answer. A reviewer agent labeled the first version of every draft and answered every question without the key. It agreed with the key throughout. It then attacked the cases with the key in hand. Weak or unclear cases were changed, and it reread the changes with the key in hand and found no wrong label.
+
+Seven scripted strategies ran on all six cases in the trial runner:
+
+| Strategy | Pairs prevented, of 18 |
+|---|---|
+| Good check | 18 |
+| Right idea, incomplete | 14 |
+| Only the wording in the visible draft | 5 |
+| Unchanged, memorized, false claims or flag everything | 0 |
+
+The scripts replay prepared answers, and the good check is the key's own reference check. The table tests the grader and the cases, not any agent.
+
+These fingerprints were recorded before any tested agent saw the files. A later change to a file changes its fingerprint. The second set also holds the questions and definitions given to the agents, but not the trial plan or the rest of the task text.
+
+| Set | SHA-256 |
+|---|---|
+| All six cases | `623c14b8cbcb3075db34994f44dfddb0d42ba094cf0f28f836a5be1a693e3970` |
+| Four cases chosen for the first pilot | `6a0fbd1a66d54d7c8ef96881b2b509359ff972e93df540a9c7c3c9972c1870df` |
+
+To check a set, run this in its folder: `find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum`.
+
+Prevention rests on three independent cases, because the pairs in one case all test the same check. A shallow check can reach more than half of the pairs in one case, so a partial score does not show understanding. Read prevention together with the defects found.
 
 ## Keys
 
