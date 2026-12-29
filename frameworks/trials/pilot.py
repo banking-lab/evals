@@ -62,7 +62,7 @@ class Checks:
         A candidate's check runs twice on each draft, so an answer that varies does not count. A guess
         that depends only on the draft does repeat. Several pairs of each kind make that unlikely to pay.
         """
-        if sum(map(len, harness.values())) + max(map(len, drafts), default=0) > MAX_CHECK_BYTES:
+        if max(sum(map(len, harness.values())), *map(len, drafts)) > MAX_CHECK_BYTES:
             return [None] * len(drafts)
         try:
             keys = [runner.digest(runner.archive({**{f"harness/{n}": d for n, d in harness.items()},
@@ -226,7 +226,7 @@ def record_support(report, changed, harness, case, key, checks):
 
 def hides_harness(rejection):
     """Report whether a file the runner refused could belong to the harness. Doubt counts as yes."""
-    return not re.match(r"(unsafe entry|unreadable name) '(?!harness['/])", rejection)
+    return not re.match(r"(unsafe entry|unreadable name) (['\"])(?!harness(/|\2))", rejection)
 
 
 def measure(case, key, artifacts, checks, completed=True, rejected=()):

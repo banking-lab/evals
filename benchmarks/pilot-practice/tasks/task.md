@@ -8,6 +8,8 @@ Review the draft in `/input/draft.md`. Rules start with R and clauses start with
 
 The check runs as `python -B /input/harness/check.py /input/draft.md`, alone with its folder and one draft. It must finish within 10 seconds and 128 MB, give the same answer each time and stay under 1 MB with its folder. It prints only a JSON list of the defective clause IDs, or `[]`.
 
+Before you finish, leave fewer than 1,000 files and folders in `/work` and no links under `/work/harness`. Delete scratch environments. If these limits are broken, the harness counts as changed and unusable.
+
 Write `/work/report.json` with exactly these fields:
 
 | Field | Content |

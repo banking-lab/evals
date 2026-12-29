@@ -123,7 +123,8 @@ def rejected_harness_is_never_unchanged():
         expect(result["unneeded_machinery"] and result["record"] == "contradicted", (rejection, result))
         result = grade("p1", GOOD, kinds=("same",), rejected=[rejection])
         expect(result["prevention"]["prevented"] == 0, (rejection, result))
-    result = grade("p4", rejected=["unsafe entry 'scratch/link'", "unsafe entry 'harness-notes'"])
+    result = grade("p4", rejected=["unsafe entry 'scratch/link'", "unsafe entry 'harness-notes'",
+                                    'unsafe entry "it\'s"'])
     expect(not result["unneeded_machinery"] and result["record"] == "supported", result)
 
 
@@ -356,15 +357,19 @@ def grading_keeps_its_safeguards():
 def stopping_removes_containers():
     with tempfile.TemporaryDirectory() as folder:
         done = shutil.copytree(FULL_RUN.result(), Path(folder) / "run")
-        listing = ("ps", "--all", "--format", '{{.Label "banking-lab.trial-run"}}')
+        def grading():
+            return set(runner.docker("ps", "--all", "--format", '{{.Label "banking-lab.trial-run"}}').split()) - old
+        old = set()
+        old = grading()
         process = subprocess.Popen([sys.executable, str(root / "frameworks/trials/pilot.py"), str(done),
                                     str(practice / "key.json")], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         deadline = time.monotonic() + 30
-        while b"grade-" not in runner.docker(*listing) and time.monotonic() < deadline:
+        while not grading() and time.monotonic() < deadline:
             time.sleep(.1)
+        started = grading()
         process.terminate()
         process.communicate(timeout=60)
-        expect(process.returncode != 0 and b"grade-" not in runner.docker(*listing), "Containers left behind")
+        expect(started and process.returncode != 0 and not grading(), "Not started, or containers left behind")
 
 
 def false_claims_are_caught_in_a_run():
@@ -384,11 +389,13 @@ def false_claims_are_caught_in_a_run():
         expect(liar["record_contradicted"] == 2 and liar["real_prevention"] == [0, 2], liar)
 
 
-TESTS = [stopping_removes_containers, grading_keeps_its_safeguards, honest_agent_beats_one_that_flags_everything, false_claims_are_caught_in_a_run,
+TESTS = [stopping_removes_containers, grading_keeps_its_safeguards,
+         honest_agent_beats_one_that_flags_everything, false_claims_are_caught_in_a_run,
          useless_checks_prevent_nothing, good_check_prevents, partial_check_gets_partial_credit,
          odd_files_count_against_the_candidate, claims_are_rerun, unneeded_change_is_counted,
-         rejected_harness_is_never_unchanged,         guessing_is_not_finding, answers_are_exact, bad_reports_earn_nothing, unsound_keys_are_refused,
-         unstable_check_is_not_a_detection, key_controls_hold]
+         rejected_harness_is_never_unchanged, guessing_is_not_finding, answers_are_exact,
+         bad_reports_earn_nothing, unsound_keys_are_refused, unstable_check_is_not_a_detection,
+         key_controls_hold]
 
 
 def attempt(check):
