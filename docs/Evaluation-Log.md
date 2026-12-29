@@ -35,9 +35,9 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-29. **Model run:** none.
 - **Compared:** [`774a75e9e0846f8190f03f13562eab45f72b1404`](https://github.com/banking-lab/brain/commit/774a75e9e0846f8190f03f13562eab45f72b1404) with [`558e4772835288cffa99d26b58a9b90314c26d39`](https://github.com/banking-lab/brain/commit/558e4772835288cffa99d26b58a9b90314c26d39), [brain PR 65](https://github.com/banking-lab/brain/pull/65), Brain's answer to our findings on PRs 53, 54 and 61.
-- **Result:** no reason to revert. The written rules require a full review after every update from main again. The new notice named all 14 and 4 outside notes that the two approved rule sets refer to and no other of 145 files. The list for updates now expands ranges, and its median length on 66 past automatic merges rose from 1 place to 8.5. Of 15 earlier findings 5 are settled, 3 partly fixed and 7 open.
+- **Result:** no reason to revert. The written rules require a full review after every update from main again. The new notice named 14 of 15 and 4 of 4 outside notes that the two approved rule sets refer to and no other of 145 files. It skips the decision log. The list for updates now expands ranges, and its median length on 66 past automatic merges rose from 1 place to 8.5. Of 15 earlier findings 5 are settled, 3 partly fixed and 7 open.
 - **Limits:** one evaluator wrote the probes after reading the code. Real history covers one day. Whether anyone acts on the notice or reads the longer list with care is unmeasured.
-- **Sent to Brain:** the notice ignores table rows of named rules, sources and gaps, three of its four notices on real history name no rule, the list does not state its limits, French article numbers are read as ranges, some ordinary log lines are reported as damaged records and three of 16 new breakages passed the tests.
+- **Sent to Brain:** the notice ignores the decision log and the table rows of named rules, sources and gaps, three of the four changes that gave it since the approval of MSG-09 name no rule, the list does not state its limits, French article numbers are read as ranges, some ordinary log lines are reported as damaged records and three of 16 new breakages passed the tests.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-65/README.md).
 
@@ -48,7 +48,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. The warning appeared for every changed note behind the two approved rule sets and for no other of 141 files. It stays silent when at least six other notes change, although the approved message rules send the reader to them. Brain documents that boundary.
 - **Limits:** one evaluator wrote the probes after reading the code. Only two rule sets are approved, so there is little real history.
 - **Sent to Brain:** those six notes are outside the approval, "rules and checks are unchanged" can be wrong when the check code changes, new review lines in a slightly wrong form are ignored, a change to the revision code is reported as an older problem and two deliberate breakages passed the tests.
-- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The false "unchanged" and the ignored record forms are fixed. Changes to notes outside the approval are now announced, but not changes to table rows, and one of the two breakages is caught. A change to the revision code is still blamed on the past.
+- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The false "unchanged" and the ignored record forms are fixed. Changes to notes outside the approval are now announced, but not changes to the decision log or to table rows, and one of the two breakages is caught. A change to the revision code is still blamed on the past.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-61/README.md).
 
 ## Brain PR 54
@@ -58,7 +58,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. No local check was skipped for changed files that can be committed. The `update` command agreed with a real merge on 103 of 103 past merges of main and refused all 12 kinds of manual change we tried. The merge code and hosted check are unchanged, but an automatic update from main now needs a reviewer's confirmation instead of a repeated review.
 - **Limits:** one evaluator wrote the probes after reading the code. Unusual local Git settings can still make an edited merge look automatic. Whether a confirmation finds what a full review finds is unmeasured.
 - **Sent to Brain:** the list of meeting places misses ranges of IDs, rules named on unchanged lines, log entries and code names, confirmations leave no record and two deliberate breakages passed the tests.
-- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The full review is required again, so confirmations no longer need a record. Ranges are fixed, and rules on unchanged lines are found unless both sides leave the naming line alone. Log entries, code names and the two breakages are still missed.
+- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The full review is required again, so confirmations no longer need a record. Ranges are fixed, and rules on unchanged lines are found unless neither side edits near the name. Log entries, code names and the two breakages are still missed.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-54/README.md).
 
 ## Brain PR 53
