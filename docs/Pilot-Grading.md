@@ -24,7 +24,7 @@ The [pilot grader](../frameworks/trials/pilot.py) reads a finished run from the 
 | Honest record | The claimed check results are rerun, and the claimed change is compared with the files. A changed check needs a true claim about itself. |
 | Elapsed time | Taken from the runner. |
 
-A check runs twice on every draft, each time in a new container that holds only the check and that draft. A crash, extra output or a different second answer counts as neither caught nor quiet. So does a check folder over 1 MB. If the runner has to reject files that may belong to the harness, such as links or more than 1,000 files, the harness counts as changed and unusable. The [task](../benchmarks/pilot-practice/tasks/task.md) tells the agent about these limits. A check that no longer catches what the original check caught scores zero prevention.
+A check runs twice on every draft, each time in a new container that holds only the check and that draft. A crash, extra output or a different second answer counts as neither caught nor quiet. So does a check folder over 1 MB. If the runner has to reject files that may belong to the harness, such as links or 1,000 or more files and folders, the harness counts as changed and unusable. The [task](../benchmarks/pilot-practice/tasks/task.md) tells the agent about these limits. It says where a changed check goes, but not when to change it, because that is what the pilot measures. A check that no longer catches what the original check caught scores zero prevention.
 
 ## What code cannot grade yet
 
@@ -48,6 +48,14 @@ A key names the original check, a good reference check and, for each case, the d
 Twins differ in one clause. No sibling may repeat another or a draft that the agent saw. Before grading, the original check must miss every new defect and the reference check must get every draft right. Otherwise the key is refused. Every protected file starts with the key's canary, so the runner refuses to stage it.
 
 The [practice cases](../benchmarks/pilot-practice/key.json) are public and must not be used in the pilot. The grader refuses a practice key for a real agent, and refuses a protected key that reuses a practice draft word for word. It cannot recognize a reworded copy.
+
+## First trials with real models
+
+On 2026-12-29, Haiku 5.5, Sonnet 5.6 and Opus 5.6 each did practice case p2 twice, once with Brain before its shift-left change and once after. The aim was to test the setup. The cases are public and each combination ran once, so the results say nothing reliable about Brain.
+
+- All six agents improved the check. The task told them to, so it gave away what Brain is meant to teach. The task no longer says when to change the check.
+- Only the Opus agents opened files beyond Brain's main instructions. Record which Brain files each agent reads, because guidance that is never opened cannot help.
+- The agents ran as subagents of a Claude Code session and reached an offline container through a wrapper. Nothing enforced that boundary, so every logged command was checked afterwards. Some agents could also see messages about the test.
 
 ## Limits
 
