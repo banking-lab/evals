@@ -49,6 +49,8 @@ def execute(command, seconds):
 
 
 def main():
+    if os.getppid() != 1:  # Elsewhere, ending every other process would hit the whole computer.
+        raise SystemExit("This program only runs in a trial container")
     if ctypes.CDLL(None).prctl(4, 0, 0, 0, 0):  # PR_SET_DUMPABLE
         raise SystemExit("This process could not be closed to inspection")
     key = bytes.fromhex(sys.stdin.readline())

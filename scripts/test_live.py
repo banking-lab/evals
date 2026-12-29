@@ -55,9 +55,9 @@ def rejects(error, text):
 class FakeModel:
     """Answer each request with the next scripted turn. A turn is a list of (tool, input), or None to stop."""
 
-    def __init__(self, turns, answer_as=None, usage=None, stop=None, delay=0, status=200):
+    def __init__(self, turns, answer_as=None, usage=None, stop=None, delay=0, status=200, good=0):
         self.turns, self.requests, self.other = list(turns), [], []
-        self.answer_as, self.usage, self.stop, self.delay, self.status = answer_as, usage or {}, stop, delay, status
+        self.answer_as, self.usage, self.stop, self.delay, self.status, self.good = answer_as, usage or {}, stop, delay, status, good
         fake = self
 
         class Handler(http.server.BaseHTTPRequestHandler):
@@ -75,7 +75,7 @@ class FakeModel:
                     return self.send_error(404)
                 fake.requests.append(dict(body=body, authorization=self.headers.get("Authorization")))
                 time.sleep(fake.delay)
-                if fake.status != 200:
+                if fake.status != 200 and len(fake.requests) > fake.good:
                     return self.send_error(fake.status)
                 self.send_response(200)
                 self.send_header("Content-Type", "text/event-stream")
@@ -288,19 +288,19 @@ def the_shell_is_closed_to_commands():
 
 def faults_of_the_host_are_not_failures():
     with mock.patch.object(subscription, "PATIENCE", 3), rejects(runner.RunnerFault, "not answering"):
-        trial([None], limits=dict(seconds=5), delay=20)
+        trial([None], limits=dict(seconds=12), delay=25)
     with rejects(runner.RunnerFault, "not answering"):
         trial([None], limits=dict(seconds=6), status=529)
     with rejects(runner.RunnerFault, "Claude Code failed"):
         trial([None], status=401)
-    kept = []
+    with rejects(runner.RunnerFault, "Claude Code failed"):  # An earlier long answer does not explain a later fault.
+        trial([None], stop="max_tokens", status=401, good=1)
 
     class Watched(runner.Shell):
-        def __init__(self, *args):
-            super().__init__(*args)
-            kept.append(self)
+        def run(self, *args):
+            threading.Timer(1, self.process.kill).start()
+            return super().run(*args)
     with mock.patch.object(runner, "Shell", Watched), rejects(runner.RunnerFault, "Docker closed"):
-        threading.Timer(4, lambda: kept[0].process.kill()).start()
         trial([[run("sleep 8")], None])
 
 
@@ -332,6 +332,16 @@ def only_checked_events_count():
     with rejects(runner.RunnerFault, "More commands ran"):
         follow(case, start, end)
     expect(follow(talk(), start, answer, end) == "completed", "A clean conversation failed")
+    # One of two parallel commands still runs, so nobody waits for the model.
+    case, call = talk(), dict(type="tool_use", name=subscription.TOOL)
+    case.read(start)
+    case.read(dict(type="stream_event", event=dict(type="message_start")))
+    case.read(dict(type="assistant", message=dict(model=MODEL["id"], content=[dict(call, id="a"), dict(call, id="b")])))
+    waits = [case.waiting]
+    for name in "ab":
+        case.read(dict(type="user", message=dict(content=[dict(type="tool_result", tool_use_id=name)])))
+        waits.append(case.waiting)
+    expect(waits[:2] == [None, None] and waits[2], waits)
     case = talk()
     with mock.patch.object(case.checked, "wait", lambda _: False):
         expect(case.act(None, dict(command="true"))[1] and not case.ran, "A command ran before the check")

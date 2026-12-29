@@ -96,5 +96,6 @@ Usage counts against the plan's limits. Anthropic says those limits [assume ordi
 - The block on other tools is a setting of Claude Code that the runner checks. It is not a separate sandbox around Claude Code. A fault in Claude Code itself could get past it, so the version is pinned.
 - Claude Code adds a short note to the conversation with the date, the host's system version and the name of an empty temporary folder. It is alike in every arm.
 - The runner cannot always tell a slow model from a stalled service. If no answer has begun for 60 seconds or a request is being retried when the time runs out, the trial is invalid. If an answer stalls halfway, it is a timeout and counts as a failure.
+- The runner looks for managed settings on the computer. It does not check for settings that a Team or Enterprise account sends from the server.
 - The connection limits time and turns, not tokens or money. The record keeps the token counts that Claude Code reports.
 - The scripted arms prove that staging and scoring work. Their scores say nothing about a skill.

@@ -96,7 +96,7 @@ class Conversation:
         self.command_seconds, self.gone, self.fault, self.over = 0.0, None, None, False
         self.checked, self.final = threading.Event(), None
         self.waiting = None  # When the model was last asked, until it starts to answer.
-        self.retried, self.stop = False, None
+        self.retried, self.stop, self.open = False, None, set()  # Calls that still have no result.
 
     def note(self, kind, **details):
         line = json.dumps(dict(at=round(time.monotonic() - self.started, 3), kind=kind, **details)).encode() + b"\n"
@@ -188,9 +188,14 @@ class Conversation:
             self.waiting, self.retried = self.waiting or time.monotonic(), True
         elif kind == "stream_event":
             self.waiting, self.retried = None, False
+            if event["event"]["type"] == "message_start":
+                self.stop = None
             self.stop = (event["event"].get("delta") or {}).get("stop_reason") or self.stop
         elif kind == "user":
-            self.waiting = time.monotonic()
+            content = event["message"]["content"]
+            self.open -= {b.get("tool_use_id") for b in content if isinstance(b, dict)}
+            if not self.open:  # Otherwise a command is still running and nobody waits for the model.
+                self.waiting = time.monotonic()
         elif kind == "assistant":
             message = event["message"]
             if not self.checked.is_set() or event.get("parent_tool_use_id"):
@@ -199,6 +204,7 @@ class Conversation:
                 return None  # Claude Code reports its own failure. The final event has the details.
             if message["model"] != self.model["id"]:
                 raise RunnerFault(f"Another model answered: {message['model']}")
+            self.open |= {block["id"] for block in message["content"] if block["type"] == "tool_use"}
             for block in message["content"]:
                 if block["type"] == "tool_use" and block["name"] == TOOL:
                     self.asked += 1
@@ -214,8 +220,8 @@ class Conversation:
                 return "turn_limit"
             if event.get("stop_reason") == "refusal":
                 return "refused"
-            if self.stop in ("max_tokens", "model_context_window_exceeded"):
-                return "answer_limit"  # Claude Code reports this as an API error.
+            if self.stop in ("max_tokens", "model_context_window_exceeded") and not event.get("api_error_status"):
+                return "answer_limit"  # Claude Code reports this as an API error, but without a status.
             if event["subtype"] != "success" or event["is_error"]:
                 raise RunnerFault(f"Claude Code failed: {str(event.get('result') or event['subtype'])[:300]}")
             if not event.get("modelUsage"):
