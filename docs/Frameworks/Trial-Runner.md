@@ -24,6 +24,8 @@ Use Linux with a local Docker daemon, Python 3.13, make and a C compiler. The ch
 | Rights | Unprivileged user, no capabilities, no privilege gain, Docker's default system call filter. |
 | Limits | Time, memory, processes, workspace and output. |
 
+The candidate is its container's main program. When it ends, or the host stops it, the kernel ends everything it started. A separate idle container keeps the workspace and reads it only after that, so no cleanup code ever runs beside the candidate.
+
 The runner reads the settings back from Docker before it stages anything. Before and after each batch, a [probe](../../frameworks/trials/probe.py) searches a container for planted markers and open paths. It must find nothing in a clean container and must find a marker planted on purpose. Otherwise the run is unverified and the grader withholds the comparison.
 
 ## Plans, keys and evidence
@@ -36,17 +38,19 @@ A run folder holds the frozen manifest, one record per trial with evidence diges
 
 | What happened | Verdict |
 |---|---|
-| Wrong or unreadable answer, error, timeout or excess output | Fail |
-| Candidate blocks its own cleanup or uses up memory until the container ends | Fail, without artifacts |
-| Runner or isolation fault, altered evidence or leaked key | Invalid |
+| Wrong or unreadable answer, error, timeout, excess output or excess memory | Fail |
+| Runner, Docker or isolation fault, a stop from the host, altered evidence or leaked key | Invalid |
 | Run interrupted | Cancelled |
 | No record | Missing |
+
+The time limit counts from the moment Docker reports that the candidate started. The grader compares exact labels, so its inconclusive count is always zero.
 
 Any invalid, cancelled or missing trial withholds the comparison.
 
 ## Limits
 
 - Containers share the host kernel. Use a separate virtual machine without private data for an untrusted agent.
+- A slow host still slows the candidate down after it starts. Compare the recorded times between arms.
 - The probe searches the first 8 MB of each file. It tests the paths it knows and cannot prove that no other path exists.
 - The canary catches copied keys, not paraphrased or encoded answers. The runner cannot tell whether a staged file gives the answer away in other words.
 - A live agent needs a model connection, credentials outside the container and spending limits. None of these exist here. Adding them opens the network boundary and needs new tests and owner approval.

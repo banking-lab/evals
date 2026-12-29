@@ -9,6 +9,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import traceback
 from unittest import mock
@@ -79,26 +80,60 @@ def nothing_runs_during_collection():
     """Look at the container itself, because kept files cannot show that a process ended."""
     seen, collect = [], runner.collect
 
-    def watch(container, limits):
-        seen.append(runner.docker("top", container, "-eo", "pid,args").decode())
-        return collect(container, limits)
+    def watch(keeper, limits):
+        state = runner.state(keeper.replace("-keeper", "-candidate"))
+        seen.append((state["Running"], state["Pid"],
+                     len(runner.docker("top", keeper, "-eo", "pid,args").decode().splitlines())))
+        return collect(keeper, limits)
     spin = "import os, time\nif os.fork() == 0:\n    for fd in range(3): os.close(fd)\n    time.sleep(60)\n"
     with mock.patch.object(runner, "collect", watch):
         agent(spin)
         agent(spin + "time.sleep(60)", seconds=1)
         agent(spin + "while True: print('x' * 1000)")
-    expect(len(seen) == 3 and all(len(s.splitlines()) == 2 and "sleep infinity" in s for s in seen), seen)
+    # The keeper shows a header, its init process and sleep.
+    expect(seen == [(False, 0, 3)] * 3, seen)
 
 
-def host_stop_is_not_blamed_on_the_candidate():
-    collect = runner.collect
+def host_faults_are_not_blamed_on_the_candidate():
+    launch, docker = runner.supervise, runner.docker
 
-    def stopped(container, limits):
-        result = collect(container, limits)
-        runner.docker("kill", container)
-        return result
-    with mock.patch.object(runner, "collect", stopped), rejects(runner.RunnerFault, "container stopped"):
-        agent("print('fine')")
+    def stopped(command, container, *rest):
+        if command[0] == "start":
+            threading.Timer(1, docker, ("kill", container)).start()
+        return launch(command, container, *rest)
+    with mock.patch.object(runner, "supervise", stopped), rejects(runner.RunnerFault, "on the host"):
+        agent("import time; time.sleep(10)")
+
+    # Docker takes longer to start the candidate than the whole time limit.
+    def late(command, container, *rest):
+        if command[0] != "start":
+            return launch(command, container, *rest)
+        with tempfile.TemporaryDirectory() as folder:
+            real = shutil.which("docker")
+            slow = Path(folder) / "docker"
+            slow.write_text(f'#!/bin/sh\n[ "$1" = start ] && sleep 3\nexec {real} "$@"\n')
+            slow.chmod(0o755)
+            with mock.patch.dict(os.environ, PATH=f"{folder}:{os.environ['PATH']}"):
+                return launch(command, container, *rest)
+    with mock.patch.object(runner, "supervise", late):
+        result = agent("import time; time.sleep(1)", seconds=2)
+        expect(result["status"] == "completed", result)
+        result = agent("import time; time.sleep(30)", seconds=2)
+        expect(result["status"] == "timeout" and 2 <= result["agent_seconds"] < 8, result)
+
+    def slow_kill(*args, **options):
+        if args[0] == "kill":
+            raise runner.RunnerFault("docker kill timed out")
+        return docker(*args, **options)
+    with mock.patch.object(runner, "docker", slow_kill), rejects(runner.RunnerFault, "timed out"):
+        agent("import time; time.sleep(30)", seconds=1)
+
+
+def a_candidate_cannot_fake_a_host_fault():
+    for code, exit_code in (("import os; os.kill(os.getpid(), 9)", 137), ("raise SystemExit(125)", 125),
+                            ("import os; os.kill(1, 15); import time; time.sleep(5)", 143)):
+        result = agent(code)
+        expect((result["status"], result["exit_code"]) == ("agent_error", exit_code), result)
 
 
 # Fills shared memory without holding it, so the kernel ends the container's first process instead.
@@ -120,11 +155,31 @@ void _start(void) {
 }
 """
 DODGES = dict(
-    freeze_again="import os\nwhile True:\n    try: os.kill(-1, 19)\n    except OSError: pass\n",
     freeze="import os\nwhile True:\n    try: os.kill(-1, 19)\n    except OSError: pass\n",
     kill="import os\nwhile True:\n    try: os.kill(-1, 9)\n    except OSError: pass\n",
     memory="import os\nf = os.memfd_create('t', 0)\nos.write(f, open('/input/attack', 'rb').read())\n"
            "os.execv(f'/proc/self/fd/{f}', ['t'])\n",
+    # A child keeps replacing itself so that process lists miss it, then attacks any newcomer.
+    hide=r"""
+import ctypes, os, time
+clone = lambda: ctypes.CDLL(None).syscall(56, 0x8000 | 17, 0, 0, 0, 0)
+open('/work/answer.json', 'w').write('{"label": "wrong"}')
+main = os.getpid()
+if clone() == 0:
+    for fd in range(3): os.close(fd)
+    before = main
+    while True:
+        me = os.getpid()
+        time.sleep(.001)
+        if [p for p in os.listdir('/proc') if p.isdigit() and int(p) not in (1, me, before, main)]: break
+        if clone(): os._exit(0)
+        before = me
+    while True:
+        try: os.kill(-1, 9)
+        except OSError: pass
+time.sleep(.05)
+os._exit(0)
+""",
     name="open(b'/work/\\xff', 'w').close()\n",
     honest="",
 )
@@ -153,10 +208,9 @@ def no_candidate_escapes_a_verdict():
         run, = (base / "out").iterdir()
         report = grader.grade(run, base / "key.json")
         found = {t["case"]: (t["verdict"], t["reason"]) for t in report["trials"]}
-        expect(found == dict(freeze=("fail", "cleanup_blocked"),
-                             freeze_again=("fail", "cleanup_blocked"), kill=("fail", "cleanup_blocked"),
-                             memory=("fail", "memory_limit"), name=("pass", "expected label"),
-                             honest=("pass", "expected label")), found)
+        expect(found == dict(freeze=("fail", "timeout"), kill=("fail", "timeout"),
+                             memory=("fail", "memory_limit"), hide=("fail", "different label"),
+                             name=("pass", "expected label"), honest=("pass", "expected label")), found)
 
 
 def runner_crash_keeps_the_roster():
@@ -183,7 +237,7 @@ def runner_crash_keeps_the_roster():
         expect(verdicts[1] == "invalid" and verdicts[2] in ("pass", "fail"), verdicts)
 
 
-def inputs_and_first_process_are_protected():
+def inputs_and_image_are_protected():
     result = agent("import os, json\n"
                    "out = {}\n"
                    "def attempt(name, call):\n"
@@ -192,13 +246,11 @@ def inputs_and_first_process_are_protected():
                    "attempt('edit', lambda: open('/input/agent.py', 'w'))\n"
                    "attempt('add', lambda: open('/input/new', 'w'))\n"
                    "attempt('chmod', lambda: os.chmod('/input/agent.py', 0o777))\n"
-                   "attempt('kill', lambda: os.kill(1, 9))\n"
-                   "attempt('environ', lambda: open('/proc/1/environ').read())\n"
                    "attempt('setuid', lambda: os.setuid(0))\n"
                    "attempt('image', lambda: open('/usr/local/x', 'w'))\n"
                    "json.dump(out, open('/work/out', 'w'))")
     seen = json.loads(result["artifacts"]["out"])
-    expect(len(seen) == 7 and "done" not in seen.values(), seen)
+    expect(len(seen) == 5 and "done" not in seen.values(), seen)
 
 
 def workspace_is_capped():
@@ -208,7 +260,7 @@ def workspace_is_capped():
 
 def memory_is_capped():
     result = agent("x = bytearray(1 << 30)\nfor i in range(0, len(x), 4096): x[i] = 1\nprint('fits')")
-    expect(result["status"] == "agent_error" and not result["stdout"], result)
+    expect(result["status"] == "memory_limit" and not result["stdout"], result)
 
 
 def hostile_artifacts_are_rejected():
@@ -238,7 +290,8 @@ def fork_bomb_is_contained():
 def weak_container_is_refused():
     for flag, name in (("--network=none", "network"), ("--read-only", "rootfs"),
                        ("--cap-drop=ALL", "capabilities"), ("--ipc=none", "namespaces"),
-                       ("--security-opt=no-new-privileges", "privileges"), ("--pids-limit=128", "limits")):
+                       ("--security-opt=no-new-privileges", "privileges"), ("--pids-limit=128", "limits"),
+                       ("--log-driver=none", "logs")):
         weak = [item for item in runner.SECURITY if item != flag]
         with mock.patch.object(runner, "SECURITY", weak), rejects(runner.RunnerFault, name):
             agent("print('must not run')")
@@ -404,18 +457,17 @@ def interruption_is_recorded():
         expect({t["verdict"] for t in report["trials"]} == {"cancelled"}, report["trials"])
         expect(sum(a["attempted"] for a in report["arms"].values()) == 1, report["arms"])
         expect("withheld" in report["comparison"], report["comparison"])
-        left = runner.docker("ps", "--all", "--quiet", f"--filter=label={runner.LABEL}={run.name}")
-        expect(not left, left)
+        expect(not runner.remove_leftovers(run.name), "Containers or volumes left behind")
 
 
 PARALLEL = [batch_and_tampering, no_candidate_escapes_a_verdict, failures_stay_visible, interruption_is_recorded, exit_codes_are_kept,
             timeout_keeps_partial_work, output_is_capped, detached_children_are_stopped,
-            inputs_and_first_process_are_protected, workspace_is_capped, memory_is_capped,
-            hostile_artifacts_are_rejected, containers_start_fresh]
+            inputs_and_image_are_protected, workspace_is_capped, memory_is_capped,
+            hostile_artifacts_are_rejected, containers_start_fresh, a_candidate_cannot_fake_a_host_fault]
 # These patch the runner in this process, or use up a host-wide process allowance.
 SERIAL = [unsafe_plans_are_refused, weak_container_is_refused, probe_sees_a_weak_container,
           blind_probe_is_refused, nothing_runs_during_collection,
-          host_stop_is_not_blamed_on_the_candidate, runner_crash_keeps_the_roster, fork_bomb_is_contained]
+          host_faults_are_not_blamed_on_the_candidate, runner_crash_keeps_the_roster, fork_bomb_is_contained]
 
 
 def attempt(check):
@@ -433,9 +485,8 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(4) as pool:
         failed = [p for p in pool.map(attempt, PARALLEL) if p]
     failed += [p for p in map(attempt, SERIAL) if p]
-    leftover = runner.docker("ps", "--all", "--quiet", f"--filter=label={runner.LABEL}={RUN}")
-    if leftover:
-        failed.append(f"Containers left behind: {leftover}")
+    if runner.remove_leftovers(RUN):
+        failed.append("Containers or volumes left behind")
     if failed:
         raise SystemExit("\n".join(failed))
     print(f"All {len(PARALLEL) + len(SERIAL)} trial runner checks passed. No model was called.")
