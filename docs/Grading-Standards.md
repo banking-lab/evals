@@ -13,7 +13,7 @@ A reviewer correctly identifying uncertainty can pass. An evaluator missing its 
 
 ## Challenge the grader
 
-Run the [Inspect controls](Frameworks/Inspect-AI.md). Check the expected outcome of every ID. A total can stay unchanged when two verdicts are reversed. In a disposable copy change one label, remove one case or duplicate an ID. The control run must fail. Test an unrecognized answer as well. Do not change production expectations to match a candidate.
+Run the [Inspect controls](Frameworks/Inspect-AI.md). Check the expected outcome of every ID. A total can stay unchanged when two verdicts are reversed. `make challenge` changes labels, case text and the roster in disposable copies, and each run must fail. Extend it when a new way to fool a scorer is found. Do not change production expectations to match a candidate.
 
 ## Report a comparison
 
