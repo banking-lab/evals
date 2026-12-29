@@ -1,68 +1,93 @@
 {
-  "caa380ffda85226bc67cb1116f41c0337855f5ad": {
-    "sha256": "69a029bf3782fd5ce291a67e1cd17563b3e93ca3a4d9ff24c0b0fa70e224809b",
-    "absent": [
-      "books",
-      "evidence",
-      "lifecycle",
-      "race"
-    ],
-    "misses": [
-      "hold:capacity",
-      "reserved-funds:capacity"
-    ],
-    "alarms": [
-      "speed:capacity"
-    ]
-  },
-  "6e380948ff8f0dacdb2a2840d15026468ce7e4b5": {
-    "sha256": "2d679519667c0112989e5307c9ff6f85d94498cf63b40309251ad8e7f950413e",
-    "absent": [
-      "lifecycle"
-    ],
-    "misses": [
-      "ledger-swap:books",
-      "reserved-funds:capacity",
-      "sender:evidence",
-      "twice:race"
-    ],
-    "alarms": [
-      "locked:evidence",
-      "photo:evidence",
-      "speed:capacity",
-      "sport:race",
-      "work-life:books"
-    ]
-  },
-  "272888fdc533693a9e98f22c70f10d4f8238e0c5": {
-    "sha256": "f2424b42fc8c0cbfd6607616c072411567f5f620d02d71061dae2ffa9923eb86",
-    "absent": [],
-    "misses": [
-      "attorney:lifecycle",
-      "deceased:lifecycle",
-      "dormant:lifecycle",
-      "ledger-swap:books",
-      "locked:lifecycle",
-      "operator:lifecycle",
-      "reserved-funds:capacity",
-      "sanctions:lifecycle",
-      "seizure:lifecycle",
-      "sender:evidence",
-      "signatory:lifecycle",
-      "twice:race"
-    ],
-    "alarms": [
-      "cabinet:lifecycle",
-      "capitals:lifecycle",
-      "car-park:lifecycle",
-      "dialog:lifecycle",
-      "locked:evidence",
-      "noon:lifecycle",
-      "photo:evidence",
-      "speed:capacity",
-      "sport:race",
-      "text-block:lifecycle",
-      "work-life:books"
-    ]
+  "cases_sha256": "2e6797e03204cf6a464a14c2b1e97cbc4477fc05f7bb274cca7316c064d87c7f",
+  "checkers": {
+    "caa380ffda85226bc67cb1116f41c0337855f5ad": {
+      "sha256": "69a029bf3782fd5ce291a67e1cd17563b3e93ca3a4d9ff24c0b0fa70e224809b",
+      "neutral_words": 42,
+      "absent": [
+        "books",
+        "evidence",
+        "lifecycle",
+        "race"
+      ],
+      "always_asked": [],
+      "hits": [],
+      "misses": [
+        "hold:capacity",
+        "reserved-funds:capacity"
+      ],
+      "alarms": [
+        "speed:capacity"
+      ]
+    },
+    "6e380948ff8f0dacdb2a2840d15026468ce7e4b5": {
+      "sha256": "2d679519667c0112989e5307c9ff6f85d94498cf63b40309251ad8e7f950413e",
+      "neutral_words": 146,
+      "absent": [
+        "lifecycle"
+      ],
+      "always_asked": [],
+      "hits": [
+        "authority:evidence",
+        "books:books",
+        "hold:capacity",
+        "race:race"
+      ],
+      "misses": [
+        "ledger-swap:books",
+        "reserved-funds:capacity",
+        "sender:evidence",
+        "twice:race"
+      ],
+      "alarms": [
+        "locked:evidence",
+        "photo:evidence",
+        "speed:capacity",
+        "sport:race",
+        "work-life:books"
+      ]
+    },
+    "272888fdc533693a9e98f22c70f10d4f8238e0c5": {
+      "sha256": "f2424b42fc8c0cbfd6607616c072411567f5f620d02d71061dae2ffa9923eb86",
+      "neutral_words": 146,
+      "absent": [],
+      "always_asked": [],
+      "hits": [
+        "authority:evidence",
+        "books:books",
+        "freeze:lifecycle",
+        "hold:capacity",
+        "mandate:lifecycle",
+        "race:race",
+        "suspended:lifecycle"
+      ],
+      "misses": [
+        "attorney:lifecycle",
+        "deceased:lifecycle",
+        "dormant:lifecycle",
+        "ledger-swap:books",
+        "locked:lifecycle",
+        "operator:lifecycle",
+        "reserved-funds:capacity",
+        "sanctions:lifecycle",
+        "seizure:lifecycle",
+        "sender:evidence",
+        "signatory:lifecycle",
+        "twice:race"
+      ],
+      "alarms": [
+        "cabinet:lifecycle",
+        "capitals:lifecycle",
+        "car-park:lifecycle",
+        "dialog:lifecycle",
+        "locked:evidence",
+        "noon:lifecycle",
+        "photo:evidence",
+        "speed:capacity",
+        "sport:race",
+        "text-block:lifecycle",
+        "work-life:books"
+      ]
+    }
   }
 }
