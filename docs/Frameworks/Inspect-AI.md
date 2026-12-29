@@ -11,4 +11,6 @@ C means correct and I means incorrect. The second row is deliberately weak. The 
 
 If results differ, compare the case ID, target, scripted output and [exact scorer](https://inspect.aisi.org.uk/scorers) before editing a key. This label check cannot assess a free-form rationale. A behavioral adapter will need separate input staging, evidence capture and a grader for the claimed clause and consequence.
 
-Run `make challenge` to automate a negative control. It copies the runner and fixtures into temporary storage, replaces the inclusive answer with duplicate, and checks for the expected incorrect verdict. A missing dependency or unrelated crash fails the challenge.
+Each scripted answer holds only for the exact rule and draft it was written for. Editing either one fails the known-answer row even when the key is unchanged. To change a case, update the fixture and the runner's copy separately.
+
+Run `make challenge` to automate the negative controls. In temporary copies it tries a wrong key, swapped keys, an unknown label, a changed rule, a corrected draft, a missing case, a duplicate case and an empty fixture. Each must fail for its expected reason and the unchanged copy must pass. A missing dependency or unrelated crash fails the challenge.

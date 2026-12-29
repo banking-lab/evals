@@ -22,7 +22,9 @@ Setup installs the locked packages into separate Python 3.13 environments. Run i
 | `make skill` | NVIDIA checks review-specification at a pinned brain commit and prints a local report directory. Warnings can accompany a pass. |
 | `BRAIN_REF=HEAD SKILL=verify-sources make skill` | Check another skill at the current committed brain revision. Replace verify-sources with any committed skill directory name. |
 | `make controls` | Inspect prints four correct grades for known answers and one correct grade for the always-agree reviewer. |
-| `make challenge` | A disposable copy with a wrong answer key must be rejected. |
+| `make challenge` | Eight altered copies of the Inspect fixture must be rejected. Synthetic checkers and altered cases challenge the draft scorer. |
+| `make benchmark` | Two pinned Brain draft checkers must match their recorded results, including known misses and false alarms. |
+| `make candidate` | The same, plus the lifecycle checker. |
 | `make docs` | Verify shared instructions, skill pointers and local Markdown links. |
 
 NVIDIA reports stay in runs/nvidia and Inspect logs in runs/inspect. Git ignores both. A schema pass says nothing about whether the skill improves a review.

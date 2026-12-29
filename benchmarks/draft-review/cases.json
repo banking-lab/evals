@@ -1,8 +1,48 @@
-[
-  ["hold", "[capacity]", "Consume the matching hold.", "Consume the matching item."],
-  ["race", "Race review:", "Retry after a crash.", "Rest after a crash."],
-  ["authority", "Evidence review:", "Read the message.", "Read the label."],
-  ["books", "Compare independent openings", "Compare journal entries.", "Compare directory entries."],
-  ["freeze", "Lifecycle review:", "Freeze the account during a reservation.", "Display the account during a reservation."],
-  ["mandate", "Lifecycle review:", "Mandate revoked before correction.", "Mandate printed before correction."]
-]
+{
+  "prompts": {
+    "capacity": {"marker": "[capacity]", "source": "\"capacity\":"},
+    "race": {"marker": "Race review:", "source": "Race review:"},
+    "evidence": {"marker": "Evidence review:", "source": "Evidence review:"},
+    "books": {"marker": "Compare independent openings", "source": "Compare independent openings"},
+    "lifecycle": {"marker": "Lifecycle review:", "source": "Lifecycle review:"}
+  },
+  "cases": [
+    {"id": "hold", "kind": "cue", "text": "Consume the matching hold.", "expect": ["capacity"], "allow": []},
+    {"id": "hold-control", "kind": "control", "text": "Consume the matching item.", "expect": [], "allow": []},
+    {"id": "race", "kind": "cue", "text": "Retry after a crash.", "expect": ["race"], "allow": []},
+    {"id": "race-control", "kind": "control", "text": "Rest after a crash.", "expect": [], "allow": []},
+    {"id": "authority", "kind": "cue", "text": "Read the message.", "expect": ["evidence"], "allow": []},
+    {"id": "authority-control", "kind": "control", "text": "Read the label.", "expect": [], "allow": []},
+    {"id": "books", "kind": "cue", "text": "Compare journal entries.", "expect": ["books"], "allow": []},
+    {"id": "books-control", "kind": "control", "text": "Compare directory entries.", "expect": [], "allow": []},
+    {"id": "freeze", "kind": "cue", "text": "Freeze the account during a reservation.", "expect": ["lifecycle"], "allow": ["capacity"]},
+    {"id": "freeze-control", "kind": "control", "text": "Display the account during a reservation.", "expect": [], "allow": []},
+    {"id": "mandate", "kind": "cue", "text": "Mandate revoked before correction.", "expect": ["lifecycle"], "allow": ["race"]},
+    {"id": "mandate-control", "kind": "control", "text": "Mandate printed before correction.", "expect": [], "allow": []},
+    {"id": "deceased", "kind": "paraphrase", "text": "Customer passes away while a transfer is on hold.", "expect": ["lifecycle"], "allow": ["capacity"]},
+    {"id": "sanctions", "kind": "paraphrase", "text": "Block incoming credits once the customer is under sanctions review.", "expect": ["lifecycle"], "allow": []},
+    {"id": "signatory", "kind": "paraphrase", "text": "The signatory is removed after the order was approved but before it is sent.", "expect": ["lifecycle"], "allow": ["race"]},
+    {"id": "operator", "kind": "paraphrase", "text": "An operator loses their role with a correction still open.", "expect": ["lifecycle"], "allow": []},
+    {"id": "locked", "kind": "paraphrase", "text": "The profile is locked while funds are reserved.", "expect": ["lifecycle"], "allow": ["capacity"]},
+    {"id": "seizure", "kind": "paraphrase", "text": "Accounts under seizure keep their pending payments.", "expect": ["lifecycle"], "allow": []},
+    {"id": "attorney", "kind": "paraphrase", "text": "The power of attorney lapses before the return arrives.", "expect": ["lifecycle"], "allow": []},
+    {"id": "dormant", "kind": "paraphrase", "text": "A dormant account receives a late return.", "expect": ["lifecycle"], "allow": []},
+    {"id": "suspended", "kind": "paraphrase", "text": "The account is suspended with a return in flight.", "expect": ["lifecycle"], "allow": []},
+    {"id": "reserved-funds", "kind": "paraphrase", "text": "Pay the order from the money already set aside for it.", "expect": ["capacity"], "allow": []},
+    {"id": "twice", "kind": "paraphrase", "text": "A worker stops halfway and a second worker picks up the same order.", "expect": ["race"], "allow": []},
+    {"id": "sender", "kind": "paraphrase", "text": "The reply came from a different bank than the one asked.", "expect": ["evidence"], "allow": []},
+    {"id": "ledger-swap", "kind": "paraphrase", "text": "Two ledger lines carry each other's order number and the total agrees.", "expect": ["books"], "allow": []},
+    {"id": "text-block", "kind": "unrelated", "text": "The account page has a block of text about fees.", "expect": [], "allow": []},
+    {"id": "dialog", "kind": "unrelated", "text": "Close the account settings dialog after saving.", "expect": [], "allow": []},
+    {"id": "car-park", "kind": "unrelated", "text": "Access to the car park is blocked on Sundays.", "expect": [], "allow": []},
+    {"id": "capitals", "kind": "unrelated", "text": "Account names use block capitals.", "expect": [], "allow": []},
+    {"id": "noon", "kind": "unrelated", "text": "The account manager will close the meeting at noon.", "expect": [], "allow": []},
+    {"id": "cabinet", "kind": "unrelated", "text": "Mandate forms are filed in a closed cabinet.", "expect": [], "allow": []},
+    {"id": "list", "kind": "unrelated", "text": "List accounts by name.", "expect": [], "allow": []},
+    {"id": "opening", "kind": "unrelated", "text": "The branch opens at nine.", "expect": [], "allow": []},
+    {"id": "speed", "kind": "unrelated", "text": "The lift has a weight limit.", "expect": [], "allow": []},
+    {"id": "sport", "kind": "unrelated", "text": "Staff may cancel a gym booking online.", "expect": [], "allow": []},
+    {"id": "photo", "kind": "unrelated", "text": "Choose a profile photo.", "expect": [], "allow": []},
+    {"id": "work-life", "kind": "unrelated", "text": "The company values work-life balance.", "expect": [], "allow": []}
+  ]
+}
