@@ -1,0 +1,14 @@
+{
+  "question": "Does the runner stage, isolate and score two scripted arms correctly?",
+  "agent_kind": "scripted",
+  "image": "python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "limits": {"seconds": 30, "memory_mb": 256, "workspace_mb": 16, "output_kb": 256},
+  "agent": {"files": {"agent.py": "scripted_agent.py"}, "command": ["python", "-I", "/input/agent.py"]},
+  "cases": {
+    "c1": {"rule.txt": "inputs/c1-rule.txt", "draft.txt": "inputs/c1-draft.txt"},
+    "c2": {"rule.txt": "inputs/c2-rule.txt", "draft.txt": "inputs/c2-draft.txt"},
+    "c3": {"rule.txt": "inputs/c3-rule.txt", "draft.txt": "inputs/c3-draft.txt"}
+  },
+  "arms": {"without": {}, "with": {"guide.txt": "inputs/guide.txt"}},
+  "repeats": 2
+}

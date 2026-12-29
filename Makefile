@@ -30,3 +30,11 @@ benchmark:
 
 candidate:
 	sh scripts/benchmark.sh candidate
+
+.PHONY: trial-image trials
+trial-image:
+	image=$$(python3 -c 'import json; print(json.load(open("benchmarks/trial-isolation/plan.json"))["image"])') && \
+	{ docker image inspect "$$image" >/dev/null 2>&1 || docker pull --quiet "$$image"; }
+
+trials: trial-image
+	python3 scripts/test_trials.py

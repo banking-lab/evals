@@ -6,6 +6,7 @@ The brain owns the specifications. This repository owns experimental design, ada
 
 - [NVIDIA adapter](../frameworks/nvidia/check.sh) resolves a Git revision, copies one committed skill file to temporary storage and runs static schema checks. It leaves each report under a unique local directory.
 - [Inspect adapter](../frameworks/inspect/review.py) reads [synthetic controls](../benchmarks/spec-review/cases.json), supplies scripted responses and validates every grade. It has no connection to the brain or the NVIDIA adapter.
+- [Trial runner](Frameworks/Trial-Runner.md) stages listed files into a fresh container for each scripted trial. A separate grader reads the key afterwards.
 - Each adapter owns its Python environment and lockfile. Git ignores generated runs. Shared skills live in .agents/skills and explain how to use the adapters.
 
 ## Repository scope

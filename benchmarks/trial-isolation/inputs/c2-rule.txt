@@ -1,0 +1,1 @@
+A repeated request for the same loan must create one loan in total.
