@@ -2,22 +2,7 @@
 set -eu
 fail() { echo "$1" >&2; exit 2; }
 root=$(CDPATH= cd -P "$(dirname "$0")/../.." && pwd -P)
-[ -z "${BRAIN+x}" ] || fail "BRAIN overrides are disabled. Only banking-lab/brain is supported."
-brain="$root/../brain"
-[ -d "$brain/.git" ] && [ ! -L "$brain" ] && [ ! -L "$brain/.git" ] ||
-  fail "Expected a standalone banking-lab/brain clone at ../brain."
-
-# Ignore caller Git redirections, URL rewrites, replace refs and lazy fetching.
-brain_git() {
-  env -i PATH="$PATH" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
-    GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 git -C "$brain" "$@"
-}
-case "$(brain_git config --local --get-all remote.origin.url)" in
-  https://github.com/banking-lab/brain|https://github.com/banking-lab/brain.git|\
-  git@github.com:banking-lab/brain|git@github.com:banking-lab/brain.git|\
-  ssh://git@github.com/banking-lab/brain|ssh://git@github.com/banking-lab/brain.git) ;;
-  *) fail "Expected origin banking-lab/brain." ;;
-esac
+. "$root/scripts/brain.sh"
 anchor=4c17017e672965f95253c5103e728252fe9d2852
 ref=${BRAIN_REF:-$anchor}
 if [ "$ref" != HEAD ]; then

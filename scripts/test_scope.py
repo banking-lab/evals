@@ -11,6 +11,9 @@ with tempfile.TemporaryDirectory() as tmp:
     adapter = parent / "evals/frameworks/nvidia/check.sh"
     adapter.parent.mkdir(parents=True)
     shutil.copyfile(root / "frameworks/nvidia/check.sh", adapter)
+    guard = parent / "evals/scripts/brain.sh"
+    guard.parent.mkdir()
+    shutil.copyfile(root / "scripts/brain.sh", guard)
     clone = parent / "brain"
     env = {"PATH": os.environ["PATH"], "HOME": tmp, "GIT_CONFIG_NOSYSTEM": "1"}
 
