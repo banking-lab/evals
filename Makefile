@@ -23,3 +23,10 @@ challenge:
 .PHONY: scope
 scope:
 	python3 scripts/test_scope.py
+
+.PHONY: benchmark candidate
+benchmark:
+	sh scripts/benchmark.sh
+
+candidate:
+	sh scripts/benchmark.sh candidate

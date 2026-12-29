@@ -4,7 +4,7 @@ This repository checks the structure of Banking Lab skills and tests the grading
 
 ## Project scope
 
-Both [brain](https://github.com/banking-lab/brain) and evals are intended for public release. This project evaluates Banking Lab only. Public specifications may be visible to agents, so use fresh held-out tasks and separate answer keys for blind trials.
+Both [brain](https://github.com/banking-lab/brain) and evals are public. This project evaluates Banking Lab only. Public specifications may be visible to agents, so use fresh held-out tasks and separate answer keys for blind trials.
 
 ## First run
 
@@ -39,3 +39,7 @@ Open this repository and ask, for example, “Read AGENTS.md and START.md, then 
 - [Grading standards](docs/Grading-Standards.md) distinguish failure, uncertainty and invalid runs.
 - Installed tools include [NVIDIA SkillEvaluator](docs/Frameworks/NVIDIA-SkillEvaluator.md) and [Inspect AI](docs/Frameworks/Inspect-AI.md).
 - Future integrations include [Promptfoo](docs/Frameworks/Promptfoo.md) and [Harbor](docs/Frameworks/Harbor.md).
+
+## Continuous checks
+
+On pull requests and main pushes, [GitHub Actions](.github/workflows/offline.yml) runs setup, checks, the grader challenge and the [draft review benchmark](benchmarks/draft-review/README.md) on a standard Linux runner with read-only repository access. You can also run it manually after merge. Dependency installation needs network access. The controls require no model keys or paid inference. CI uses a pinned public brain snapshot so a moving branch cannot silently change the cases.

@@ -1,0 +1,8 @@
+[
+  ["hold", "[capacity]", "Consume the matching hold.", "Consume the matching item."],
+  ["race", "Race review:", "Retry after a crash.", "Rest after a crash."],
+  ["authority", "Evidence review:", "Read the message.", "Read the label."],
+  ["books", "Compare independent openings", "Compare journal entries.", "Compare directory entries."],
+  ["freeze", "Lifecycle review:", "Freeze the account during a reservation.", "Display the account during a reservation."],
+  ["mandate", "Lifecycle review:", "Mandate revoked before correction.", "Mandate printed before correction."]
+]
