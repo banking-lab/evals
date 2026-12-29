@@ -8,9 +8,9 @@ All probes ran in disposable copies. Nothing was written to Brain.
 
 ## Verdict
 
-No reason to revert. The skip and the `update` command do what they claim for every ordinary change we tried. The merge code is the same, but the review rule before a merge is weaker than before, and that should be a known choice.
+No reason to revert. The skip and the `update` command do what they claim for every ordinary change we tried. The merge code is the same, but the review rule before a merge is weaker than before. Brain states that choice openly.
 
-## Answers to Brain's questions
+## Answers to Brain's three questions
 
 ### 1. Is a check ever skipped for files that did not pass earlier the same day?
 
@@ -44,17 +44,18 @@ It does say "automatic" in four cases that need deliberate local changes: a merg
 
 - `finish.py`, the hooks and the hosted workflow are identical. Merging still needs the exact commit, the current base and the required `audit` check. The hosted check never uses the remembered pass.
 - Inside `finish.py` the local validation can now be answered from memory. The credential scan of earlier commits still runs every time.
-- Before, an update from main needed a repeated review. Now an automatic one needs only the same reviewer's confirmation of the places listed. In our replay that applies to 57 of 103 updates.
+- Before, an update from main needed a repeated review. Now an automatic one needs only the same reviewer's confirmation of the places listed. In our replay 57 of 103 merges were automatic, so at most that share would qualify.
 - `finish.py` cannot tell a full review from a confirmation, or from neither. That was already so, but the rule now depends more on it.
 
 ## Findings, most important first
 
-1. **The list of meeting places misses ranges.** One side says "Applies to MSG-01 to MSG-09" and main changes MSG-05. The command prints "Same IDs: none". The vault has 48 ranges written with "to". Suggestion: expand ranges before comparing.
+1. **The list of meeting places misses ranges.** One side says "Applies to MSG-01 to MSG-09" and main changes MSG-05. The command prints "Same IDs: none". The vault has about 50 ranges written with "to". Suggestion: expand ranges before comparing.
 2. **It also misses a rule named on an unchanged line.** If the branch edits a sentence under ACC-10 without touching the line that names it, and main changes ACC-10 elsewhere, nothing is listed. Brain says that the list covers changed lines only. Suggestion: also count the IDs in the paragraph or table row around each changed line.
-3. **The confirmation leaves no trace.** Suggestion: record in the pull request which commit had the full review and which updates were only confirmed. Then a later defect can be traced to one or the other.
-4. **Two of 15 deliberate breakages passed Brain's tests.** Dropping the Python version from the remembered name was missed. So was ignoring that Git reported a conflict, which the comparison of files usually catches anyway.
+3. **It is silent about the findings log and about code.** When both sides add an entry to the log, Git keeps both and every list says "none", even if the entries contradict each other. When main renames a function that the branch uses in another file, the lists are empty too. The tests may catch that. Suggestion: print one line when both sides changed the log, and say that code names are not compared.
+4. **The confirmation leaves no trace.** Suggestion: record in the pull request which commit had the full review and which updates were only confirmed. Then a later defect can be traced to one or the other.
+5. **Two of 15 deliberate breakages passed Brain's tests.** Dropping the Python version from the remembered name was missed. So was ignoring that Git reported a conflict, which the comparison of files usually catches anyway.
 
-Of the 51 automatic updates that share no file, 25 still share an ID or a linked note. That supports Brain's decision to keep a reviewer. The list had a median of 1 place and at most 166.
+Of the 51 automatic updates that share no file apart from the findings log, 25 still share an ID or a linked note. That supports Brain's decision to keep a reviewer. The list had a median of 1 place and at most 166.
 
 ## Unmeasured
 
