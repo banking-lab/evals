@@ -13,3 +13,5 @@ NVIDIA schema checks and Inspect scripted controls run locally. The six skills a
 Next proposed work is a [paired specification review experiment](docs/Experiment-Protocol.md). Consult the sibling brain’s Agent-Evaluation note for trial constraints. Start by building clean and defective synthetic drafts and a protected key. A live runner and verified isolation are still needed. No behavioral trial has run.
 
 Run `make benchmark` for the two pinned historical checkers, or `make candidate` with the lifecycle candidate available in the sibling history. See [draft review](benchmarks/draft-review/README.md) for the metrics and limits. Update the pins after a reviewed change to brain.
+
+CI runs `make candidate`, including both historical checkers and the lifecycle revision. These are prompt regression checks only. Next, challenge the public benchmark with paraphrases and unrelated uses of cue words. Distinguish absent prompts from missed cues and check every control against every prompt. Reproduce reported counterexamples before adopting them. Then test isolation with a scripted agent and synthetic fixtures. Keep private cases and paid trials out of this work.
