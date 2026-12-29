@@ -4,10 +4,18 @@ setup:
 	uv sync --project frameworks/nvidia --locked --python 3.13
 	uv sync --project frameworks/inspect --locked --python 3.13
 
-check: skill controls
+check: docs skill controls
 
 skill:
 	sh frameworks/nvidia/check.sh
 
 controls:
 	frameworks/inspect/.venv/bin/python frameworks/inspect/review.py
+
+.PHONY: docs challenge
+
+docs:
+	python3 scripts/check_docs.py
+
+challenge:
+	frameworks/inspect/.venv/bin/python scripts/test_controls.py

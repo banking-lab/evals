@@ -1,39 +1,37 @@
 # Banking Lab evaluations
 
-Measure how agents research, build and operate Banking Lab. The first benchmark concerns specification review. It works before a bank exists.
+This repository checks the structure of Banking Lab skills and tests the grading logic for specification review. Both checks run locally without a bank, model credentials or paid calls. Live Claude Code and Codex comparisons are still planned.
 
-## Run locally
+## First run
 
-Use Git, make, uv and a sibling checkout of the private brain. From this repository run
+Use Git, make and uv. For NVIDIA checks, keep a checkout of the private brain next to evals or set BRAIN to its absolute path. Run from the evals directory.
 
 ```sh
 make setup
 make check
 ```
 
-Setup installs locked dependencies into a separate Python 3.13 environment under each framework. The checks use no API key, real model or running bank. The two checks are independent.
+Setup installs the locked packages into separate Python 3.13 environments. Run it again when a lockfile changes. The combined check stops at the first failed command. Run a specific command below to isolate a failure.
 
-| Command | What it measures | Local output |
-|---|---|---|
-| `make skill` | [NVIDIA SkillEvaluator](https://docs.nvidia.com/skills/skillevaluator/) Tier 1 schema checks on the committed review-specification SKILL.md only | runs/nvidia under the brain revision |
-| `make controls` | [Inspect AI](https://inspect.aisi.org.uk/scorers) exact scoring of two scripted reviewers on four synthetic examples | runs/inspect |
-| `make check` | Both checks, stopping on a failure | Both locations |
+| Command | Expected result |
+|---|---|
+| `make skill` | NVIDIA checks review-specification at a pinned brain commit and prints a local report directory. Warnings can accompany a pass. |
+| `BRAIN_REF=HEAD SKILL=verify-sources make skill` | Check another skill at the current committed brain revision. Replace verify-sources with any committed skill directory name. |
+| `make controls` | Inspect prints four correct grades for known answers and one correct grade for the always-agree reviewer. |
+| `make challenge` | A disposable copy with a wrong answer key must be rejected. |
+| `make docs` | Verify shared instructions, skill pointers and local Markdown links. |
 
-The skill check defaults to brain commit 4c17017e672965f95253c5103e728252fe9d2852. Set BRAIN to another clone path or run `BRAIN_REF=HEAD make skill` to check its latest commit. Uncommitted edits are excluded. Only the skill text enters a temporary folder. This does not exercise its linked documents, follow its instructions or measure effectiveness.
+NVIDIA reports stay in runs/nvidia and Inspect logs in runs/inspect. Git ignores both. A schema pass says nothing about whether the skill improves a review.
 
-## What a pass means
+## Work with an agent
 
-[Four synthetic cases](benchmarks/spec-review/cases.json) cover an inclusive boundary, duplicate posting, an unsupported conclusion and a correct draft. The known answers must score 4/4. A reviewer that accepts every draft must score 1/4 and pass only the correct draft. The runner verifies case IDs and individual verdicts. These public controls check the scorer plumbing. They are unsuitable for ranking models.
+Open this repository and ask, for example, “Read AGENTS.md and START.md, then check review-specification and design a paired experiment to measure its effect.” The [workflow table](AGENTS.md#choose-a-workflow) links to the six portable skills. [START.md](START.md) records what works today.
 
-## First proposed experiment
+## Guides
 
-Does the review skill help an agent find the exact defect without raising false alarms?
-
-1. Prepare new synthetic drafts with one controlled change each and matched clean examples. Keep targets and mutation descriptions outside the candidate workspace.
-2. Freeze the model, task, tools, reference documents, budgets and repetitions. Expose the same references to both groups. Explicitly select the skill in one group and withhold the skill and its instructions in the other. Check for leakage via startup files and parent directories.
-3. Require a defect location and supporting evidence. Check each finding against independent expectations. Record misses, false alarms on clean drafts, incomplete evidence, time and cost separately.
-4. Verify isolation, review the trial manifest and agree on spending before real trials. Start with one framework for paired trials. Compare results across frameworks only after establishing equivalent inputs and scoring.
-
-Future implementation benchmarks can give a builder an approved specification and score the resulting artifact using independent tests. For banking operations the independent judge verifies financial effects. This repository owns the experiments and comparison reports.
-
-Add Promptfoo when testing a regression across prompt or harness versions. Add Harbor when tasks require disposable environments. Install upstream projects as dependencies. Keep any upstream contribution clones outside this repository.
+- [Architecture](docs/Architecture.md) explains what each repository owns.
+- [Evaluation methodology](docs/Evaluation-Methodology.md) explains how to choose cases.
+- [Experiment protocol](docs/Experiment-Protocol.md) defines a paired comparison and its prerequisites.
+- [Grading standards](docs/Grading-Standards.md) distinguish failure, uncertainty and invalid runs.
+- Installed tools include [NVIDIA SkillEvaluator](docs/Frameworks/NVIDIA-SkillEvaluator.md) and [Inspect AI](docs/Frameworks/Inspect-AI.md).
+- Future integrations include [Promptfoo](docs/Frameworks/Promptfoo.md) and [Harbor](docs/Frameworks/Harbor.md).

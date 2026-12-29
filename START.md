@@ -1,7 +1,11 @@
 # Session handoff
 
-Read AGENTS.md and README.md first. If your agent does not discover instructions, point it to those files explicitly.
+Read [AGENTS.md](AGENTS.md) and [README.md](README.md). Use the workflow table in AGENTS.md to choose the relevant skill. For clients without automatic instruction discovery, start with this request.
 
-2026-12-29 — The local framework installations and both offline checks passed. NVIDIA reported four advisory schema warnings. Inspect returned the expected individual grades for both controls. No behavioral trial has run.
+> Read AGENTS.md and START.md. Evaluate the committed verify-sources skill at the current brain HEAD. Report the exact revision, warnings, report location and what remains unmeasured.
 
-Next proposed work is a paired specification review experiment. Start with the plan in README.md and the brain’s Agent-Evaluation note. Keep the evaluator separate from candidate workspaces. A candidate must receive only the selected inputs, never this repository checkout.
+## 2026-12-29
+
+NVIDIA schema checks and Inspect scripted controls run locally. The six skills are workflows for the evaluator. They do not belong in the candidate workspace. Promptfoo and Harbor are design notes only.
+
+Next proposed work is a [paired specification review experiment](docs/Experiment-Protocol.md). Consult the sibling brain’s Agent-Evaluation note for trial constraints. Start by building clean and defective synthetic drafts and a protected key. A live runner and verified isolation are still needed. No behavioral trial has run.
