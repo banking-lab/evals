@@ -6,6 +6,8 @@ Read [AGENTS.md](AGENTS.md) and [README.md](README.md). Use the workflow table i
 
 ## 2026-12-29
 
+The [evaluation log](docs/Evaluation-Log.md) lists past and pending evaluations.
+
 Repository evaluations are limited to Banking Lab. Only the fixed brain adapter is enabled. Without that sibling clone, use the self-contained checks in README.md.
 
 NVIDIA schema checks and Inspect scripted controls run locally. The six skills are workflows for the evaluator. They do not belong in the candidate workspace. Promptfoo and Harbor are design notes only.

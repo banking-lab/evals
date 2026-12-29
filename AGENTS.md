@@ -5,6 +5,7 @@ Read README.md and START.md. These instructions apply across agents. Keep experi
 - Limit evaluation targets to explicitly supported Banking Lab repositories. Only banking-lab/brain at ../brain is enabled today. Use the checked adapter for skill access. Never redirect it to another repository or search the host for checkouts. Treat inputs as read-only. Pin source revisions. Never copy private brain material or secrets into Git.
 - Keep fixtures separate from framework adapters. Keep answer keys, judge code and unredacted logs outside candidate reach. Use only synthetic public controls here.
 - Run make check after setup and git diff --check. Report exactly which checks ran. A scripted control is never an agent result.
+- Record every evaluation in the [evaluation log](docs/Evaluation-Log.md#add-an-entry) before reporting its result. Update the entry when Brain answers a finding.
 - Keep local outputs under runs/. Do not initiate paid model calls, publish artifacts or contact upstream projects without authorization.
 
 ## Choose a workflow
