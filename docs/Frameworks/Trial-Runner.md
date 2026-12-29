@@ -26,7 +26,7 @@ Use Linux with a local Docker daemon, Python 3.13, make and a C compiler. The ch
 
 The candidate is its container's main program. When it ends, or the host stops it, the kernel ends everything it started. A separate idle container keeps the workspace and reads it only after that, so no cleanup code ever runs beside the candidate.
 
-The runner reads the settings back from Docker before it stages anything. Before and after each batch, a [probe](../../frameworks/trials/probe.py) searches a container for planted markers and open paths. It must find nothing in a clean container and must find a marker planted on purpose. Otherwise the run is unverified and the grader withholds the comparison.
+The runner reads the settings back from Docker before the candidate starts. Before and after each batch, a [probe](../../frameworks/trials/probe.py) searches a container for planted markers and open paths. It must find nothing in a clean container and must find a marker planted on purpose. Otherwise the run is unverified and the grader withholds the comparison.
 
 ## Plans, keys and evidence
 
