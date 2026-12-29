@@ -54,7 +54,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Limits:** we wrote and labelled the probes ourselves. Two honest edits are refused until a sentence is added.
 - **Sent to Brain:** an author's name with "(agent)" or a full stop counted as another reviewer, some ID ranges were not recognized and the instructions did not mention objected challenges.
 - **Brain's answer:** fixed in [brain PR 39](https://github.com/banking-lab/brain/pull/39). We rechecked the reported names, ranges and wording at [`e718982e29e2c88f7623fdec24c3e67de8728244`](https://github.com/banking-lab/brain/commit/e718982e29e2c88f7623fdec24c3e67de8728244), not the rest of that change.
-- **Evidence:** the pull requests above. The full report is kept privately.
+- **Evidence:** the pull requests above. [Full report](../results/2026-12-29-brain-pr-33/README.md).
 
 ## Brain PRs 29 and 30
 
@@ -64,7 +64,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Limits:** the edits and merges were made in disposable copies, not by people working in parallel.
 - **Sent to Brain:** `changes` reported success for invalid challenges, deleted IDs could be offered again, duplicates that differ only in punctuation passed, copied revisions went unnoticed and only one of three instructions said that stale gaps block conclusions.
 - **Brain's answer:** fixed in [brain PR 33](https://github.com/banking-lab/brain/pull/33) and rechecked in that entry.
-- **Evidence:** the pull requests above. The full report is kept privately.
+- **Evidence:** the pull requests above. [Full report](../results/2026-12-29-brain-pr-29-30/README.md).
 
 ## Brain PR 24
 
@@ -74,7 +74,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Limits:** GitHub's answers were simulated for the merge guard. We did not measure whether reviewers look at the page images.
 - **Sent to Brain:** nine PDF links without `.pdf` were not flagged, a check refused ordinary phrases and the "direct" label was unclear.
 - **Brain's answer:** fixed in [brain PR 30](https://github.com/banking-lab/brain/pull/30). Some ordinary wording is still refused, which we advised leaving as is.
-- **Evidence:** the pull requests above. The full report is kept privately.
+- **Evidence:** the pull requests above. [Full report](../results/2026-12-29-brain-pr-24/README.md).
 
 ## Brain PR 21
 
@@ -84,7 +84,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Limits:** 52 of the 86 added links point to one gap, G015, which those sources reach only through prerequisites, so part of the gain is noise. GitHub's answers were simulated.
 - **Sent to Brain:** separate direct gaps from prerequisites, record which sources are scans (only 1 of 188 rule reviews asked about page images) and test a merge after the branch goes stale.
 - **Brain's answer:** fixed in [brain PR 24](https://github.com/banking-lab/brain/pull/24) and rechecked in that entry.
-- **Evidence:** the pull requests above. The full report is kept privately.
+- **Evidence:** the pull requests above. [Full report](../results/2026-12-29-brain-pr-21/README.md).
 
 ## Brain PR 15
 
@@ -105,7 +105,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Limits:** the follow-up still refused more plausible genuine records than the original did, 8 of 25 against 2. A sentence elsewhere in Brain's START.md can still contradict its work queue unnoticed.
 - **Sent to Brain:** seven findings on `b7a09e7`, first that the handoff check refused ordinary text such as SHA-256, then that the record check accepted filler and refused genuine evidence. Five more on `e7aaa88`, of which we advised fixing two.
 - **Brain's answer:** of the first seven, five were fixed and two partly. The two we advised fixing later were fixed in the merged revision [`26310bebb0fa1c62e1d7be4c22792340167914b5`](https://github.com/banking-lab/brain/commit/26310bebb0fa1c62e1d7be4c22792340167914b5), which we confirmed. The three minor ones were left to the reviewer, as we suggested.
-- **Evidence:** the pull request above and the [draft review benchmark](../benchmarks/draft-review/README.md). Both reports are kept privately.
+- **Evidence:** the [first report](../results/2026-12-29-brain-pr-15/README.md), the [follow-up](../results/2026-12-29-brain-pr-15-follow-up/README.md), the pull request above and the [draft review benchmark](../benchmarks/draft-review/README.md). Some lifecycle sentences and records we wrote are held back.
 
 ## Draft prompts
 
