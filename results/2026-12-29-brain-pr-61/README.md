@@ -47,7 +47,7 @@ The readiness check does not accept any of these silent forms either, so none ca
 
 ## False alarms
 
-We ran the old and new versions on the 21 changes to main since the first approval was recorded. Neither gave a warning, and no recorded input had changed.
+We ran the old and new versions on the 21 changes to main since the first approval was recorded. Neither gave a warning. We did not trace separately whether one was due.
 
 ## Limits
 
