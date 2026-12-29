@@ -277,7 +277,18 @@ def published_pilot_still_grades_the_same():
         expect(new == {k: old[k] for k in new}, (name, new))
     with tempfile.TemporaryDirectory() as copied:
         shutil.copytree(folder / "cases", Path(copied) / "cases")
-        rejects(pilot.GradeError, "reuses a published draft", pilot.load_key, Path(copied) / "cases/key.json", live)
+        copy_key = Path(copied) / "cases/key.json"
+        rejects(pilot.GradeError, "reuses a published marker", pilot.load_key, copy_key, live)
+        for path in (Path(copied) / "cases").rglob("*"):  # The same drafts under a new marker.
+            if path.is_file():
+                path.write_bytes(path.read_bytes().replace(key["canary"].encode(), b"BLCANARY-another-round"))
+        rejects(pilot.GradeError, "reuses a published draft", pilot.load_key, copy_key, live)
+    # A practice key cannot pass for a hidden one where it lies.
+    hidden = json.dumps({**json.loads((practice / "key.json").read_text()), "practice": False})
+    real = Path.read_text
+    with mock.patch.object(Path, "read_text", lambda p, *a, **k: hidden if p == practice / "key.json" else real(p, *a, **k)):
+        rejects(pilot.GradeError, "reuses a published draft", pilot.load_key, practice / "key.json",
+                {**plan, "agent_kind": "live"})
 
 
 # Whole runs ------------------------------------------------------------------
@@ -375,6 +386,16 @@ def grading_keeps_its_safeguards():
             path.write_text(json.dumps(manifest))
             summary["manifest"] = runner.digest(path.read_bytes())
         rejects(pilot.GradeError, "one file", regrade, extra)
+
+        def live(copied, summary):
+            path = copied / "manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["plan"]["agent_kind"] = "live"
+            path.write_text(json.dumps(manifest))
+            summary["manifest"] = runner.digest(path.read_bytes())
+        with mock.patch.object(pilot, "load_key", return_value=copy.deepcopy(KEY)):
+            report, _ = regrade(live)
+        expect("regressions only" in str(report["comparison"].get("withheld")), report["comparison"])
 
 
 def stopping_removes_containers():

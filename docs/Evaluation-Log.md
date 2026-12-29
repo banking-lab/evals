@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | A signal at most: possible gain for Sonnet, none for Haiku or Opus | None yet |
+| 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion sent, no answer yet |
 | 2026-12-29 | [Six practice trials](#six-practice-trials) | Yes | Setup works, no result about Brain | None recorded |
 | 2026-12-29 | [Brain PR 33](#brain-pr-33) | No | Earlier findings fixed | Fixed |
 | 2026-12-29 | [Brain PRs 29 and 30](#brain-prs-29-and-30) | No | Do what they claim, five gaps | Fixed |
@@ -13,7 +13,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 | 2026-12-29 | [Brain PR 15](#brain-pr-15) | No | Fixes all five reported failures, 12 findings | Seven fixed, two partly, three minor ones left |
 | 2026-12-29 | [Draft prompts](#draft-prompts) | No | Finds familiar wording, misses most paraphrases | Coverage added, detection unchanged |
 
-**No entry yet shows that Brain's changes make an agent or a researcher work better.** The entries without a model run test Brain's scripts and instructions only. In those, one evaluator wrote and labelled the cases, many after reading the code, so their counts show what can happen and not how often.
+**No entry yet shows that Brain's changes make an agent or a researcher work better.** The pilot is a signal at most. The entries without a model run test Brain's scripts and instructions only. In those, one evaluator wrote and labelled the cases, many after reading the code, so their counts show what can happen and not how often.
 
 ## Add an entry
 
@@ -29,18 +29,19 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 ## Pilot, 24 trials
 
-- **Date:** 2026-12-29. **Status:** graded, without the grader knowing the model or Brain version.
-- **Compared:** Brain before [`6e380948ff8f0dacdb2a2840d15026468ce7e4b5`](https://github.com/banking-lab/brain/commit/6e380948ff8f0dacdb2a2840d15026468ce7e4b5) and after [`272888fdc533693a9e98f22c70f10d4f8238e0c5`](https://github.com/banking-lab/brain/commit/272888fdc533693a9e98f22c70f10d4f8238e0c5) its shift-left change, with `claude-haiku-5-5`, `claude-sonnet-5-6` and `claude-opus-5-6` on four cases that were hidden at the time, one trial per combination.
-- **Result:** of 18 hidden pairs per model and version, before and after, Haiku prevented 0 and 0, Sonnet 4 and 8, and Opus 8 and 8. Every agent found the mistake where there was one, answered the question and raised no false alarm. With the changed Brain, Sonnet and Opus opened the shift-left skill in every trial. Haiku never did, and never improved the check.
-- **Limits:** one trial per combination shows a signal at most. Only three cases can show prevention, and Sonnet's whole gain came from one of them. Isolation was checked afterwards and not enforced. By a rule fixed beforehand, three Haiku trials do not count. The numbers include them, and Haiku stays at 0 without them.
-- **Sent to Brain:** a recommendation to state the rule itself in AGENTS.md, not only a link to the skill. No answer is recorded yet.
-- **Evidence:** [Pilot grading](Pilot-Grading.md) describes the grader. The [results folder](../results/2026-12-29-first-pilot/README.md) holds the cases, answers, task, rules, outputs and grades. Raw session logs are kept privately.
+- **Date:** 2026-12-29. **Model run:** `claude-haiku-5-5`, `claude-sonnet-5-6` and `claude-opus-5-6`.
+- **Compared:** Brain before [`6e380948ff8f0dacdb2a2840d15026468ce7e4b5`](https://github.com/banking-lab/brain/commit/6e380948ff8f0dacdb2a2840d15026468ce7e4b5) and after [`272888fdc533693a9e98f22c70f10d4f8238e0c5`](https://github.com/banking-lab/brain/commit/272888fdc533693a9e98f22c70f10d4f8238e0c5) its shift-left change, on four protected cases, one trial per combination.
+- **Result:** similar mistakes prevented on the three cases that needed a better check, before and after the change: Haiku 0 of 18 and 0 of 18, Sonnet 4 of 18 and 8 of 18, Opus 8 of 18 and 8 of 18. All 24 trials answered correctly with no false alarm, and all 18 defects were found. With the newer Brain, Sonnet and Opus opened the shift-left skill in 8 of 8 trials and changed the check in 6 of 6 that needed it, against 4 of 6 before. One changed check prevented nothing. Haiku never opened the skill or changed the check.
+- **Limits:** one trial per combination and three relevant cases, so this is a signal at most. Sonnet's whole gain comes from one case. Isolation was checked afterwards, not enforced. Three Haiku trials are discarded because each made one unrelated platform call outside its container. The counts include them, and without them Haiku still prevents nothing.
+- **Sent to Brain:** a suggestion to state the rule in the main instructions instead of only linking to the skill, marked as untested.
+- **Brain's answer:** none yet.
+- **Evidence:** [the pilot by case](Pilot-Grading.md#first-pilot) and the [results folder](../results/2026-12-29-first-pilot/README.md) with the cases, answers, task, rules, outputs and grades. Raw session logs are kept privately.
 
 ## Six practice trials
 
 - **Date:** 2026-12-29.
 - **Compared:** Brain before [`6e380948ff8f0dacdb2a2840d15026468ce7e4b5`](https://github.com/banking-lab/brain/commit/6e380948ff8f0dacdb2a2840d15026468ce7e4b5) and after [`272888fdc533693a9e98f22c70f10d4f8238e0c5`](https://github.com/banking-lab/brain/commit/272888fdc533693a9e98f22c70f10d4f8238e0c5) its shift-left change, one trial each with `claude-haiku-5-5`, `claude-sonnet-5-6` and `claude-opus-5-6`.
-- **Result:** all six agents found the mistake, answered correctly and improved the check. On two new pairs of drafts, the improved checks caught 1 then 1 (Haiku), 1 then 2 (Sonnet) and 2 then 2 (Opus), before and after the change. With the changed Brain, all three agents read the short pointer in its AGENTS.md, but only Opus opened the shift-left skill. In two later Haiku rehearsals on another public case, with the corrected task, both agents reported the gap and left the check alone. The setup trial notes do not give their Brain commits.
+- **Result:** all six agents found the mistake, answered correctly and improved the check. On two new pairs of drafts, the improved checks caught 1 then 1 (Haiku), 1 then 2 (Sonnet) and 2 then 2 (Opus), before and after the change. With the changed Brain, all three agents read the short pointer in its AGENTS.md, but only Opus opened the shift-left skill. In two later Haiku rehearsals on another public case, with the corrected task, both agents reported the gap and left the check alone. One used the older Brain commit and one the newer.
 - **Limits:** one trial per combination, so any difference could be chance. The case is public. The task told agents to improve the check, which gave away what Brain should teach. The agents did not use the isolated runner. Their logged actions were checked afterwards, and one agent reported seeing messages about the test.
 - **Sent to Brain:** nothing recorded.
 - **Evidence:** the public [practice cases](../benchmarks/pilot-practice/key.json), the [setup trial notes](Pilot-Grading.md#setup-trials-with-real-models) and [evals PR 8](https://github.com/banking-lab/evals/pull/8), which corrected the task. Agent logs are kept privately.

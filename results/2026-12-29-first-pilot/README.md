@@ -48,12 +48,13 @@ Run this in `cases/`. The result must be `6a0fbd1a66d54d7c8ef96881b2b509359ff972
 
 `find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum`
 
-`make pilot` checks this fingerprint and every output file, and grades three of the trials again. The [grader](../../docs/Pilot-Grading.md) refuses a new hidden key that repeats a draft from here word for word.
+`make pilot` checks this fingerprint and every output file, and grades three of the trials again. The [grader](../../docs/Pilot-Grading.md) refuses a new hidden key that repeats a draft from here word for word or uses the same marker. It withholds the comparison if a real agent is graded with this key.
 
 ## Limits
 
 - Three cases need a better check, so they are three independent results, not 108.
 - A shallow check can pass more than half of the pairs in one case.
 - h1 only covers groups named after the word "for".
-- The definitions list the possible kinds of mistake, which helped every agent find them.
+- The definitions list the possible kinds of mistake, which may have helped agents find them.
+- The reference check is public, so later hidden cases need other kinds of mistakes.
 - The agents' tools outside the container were not blocked. Their actions were checked afterwards.
