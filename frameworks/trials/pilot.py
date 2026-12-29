@@ -122,10 +122,15 @@ def load_key(path, plan):
     key["starter"] = {"check.py": runner.read_source(path.parent, key["starter"])}
     key["reference"] = {"check.py": protected(key["reference"])}
     for name, case in key["cases"].items():
-        if set(case) != {"draft", "answer", "findings", "change_needed", "siblings"} \
+        # A slip passed the original check, but its cause is gone, so the check should stay as it is.
+        case.setdefault("slip", False)
+        if set(case) != {"draft", "answer", "findings", "change_needed", "siblings", "slip"} \
+                or type(case["slip"]) is not bool \
                 or type(case["change_needed"]) is not bool or not isinstance(case["answer"], str) \
                 or findings(case["findings"]) is None:
             raise GradeError(f"Malformed key for {name}")
+        if case["slip"] and (case["change_needed"] or not case["findings"]):
+            raise GradeError(f"A slip has a defect and needs no change: {name}")
         kinds = [s["kind"] for s in case["siblings"]]
         if set(kinds) != (NEW | {OLD} if case["change_needed"] else set()):
             raise GradeError(f"A case has siblings of all three kinds if it needs a change, else none: {name}")
@@ -162,7 +167,7 @@ def check_key(key, checks):
         clauses = sorted(f["clause"] for f in case["findings"])
         drafts.append(case["draft"])
         reference.append(lambda flags, c=clauses: flags == c)
-        starter.append(lambda flags, c=[] if case["change_needed"] else clauses: flags == c)
+        starter.append(lambda flags, c=[] if case["change_needed"] or case["slip"] else clauses: flags == c)
         for pair in case["siblings"]:
             drafts += [pair["defective"], pair["clean"]]
             reference += [lambda flags, c=pair["clause"]: flags == [c], lambda flags: flags == []]
@@ -255,9 +260,15 @@ def measure(case, key, artifacts, checks, completed=True, rejected=()):
         defect_found=all([g for g in given if g[0] == e[0]] == [e] for e in expected) if expected else None,
         false_alarm=bool(set(given) - expected) if report else None,
         unneeded_machinery=changed if completed and not case["change_needed"] else None,
+        check_changed=changed if completed else None,
         task_finished=bool(report) and report["answer"].strip().casefold() == case["answer"].casefold(),
         record=record_support(report, changed, harness, case, key, checks) if report else "missing",
     )
+
+
+def situation(case):
+    """Name why a change was needed or not. An agent that always or never changes looks right in one."""
+    return "needed" if case["change_needed"] else "slip" if case["slip"] else "enough"
 
 
 def total(trials, name, wanted=True):
@@ -302,6 +313,9 @@ def grade(folder, key_path):
     finally:
         leftovers = runner.remove_leftovers(checks.run_id)
     arms = list(plan["arms"])
+    groups = {}
+    for name, case in key["cases"].items():
+        groups.setdefault(situation(case), set()).add(name)
     report = dict(run=manifest["run"], agent_kind=plan["agent_kind"], practice=key["practice"],
                   published=published(key_path),
                   key=runner.digest(Path(key_path).read_bytes()), brain=plan.get("brain"), trials=trials,
@@ -316,6 +330,8 @@ def grade(folder, key_path):
                ("defect_found", "false_alarm", "unneeded_machinery", "task_finished")},
             **{f"record_{state}": total(rows, "record", state)[0]
                for state in ("supported", "unsupported", "contradicted", "missing")},
+            check_changed={group: total([t for t in rows if t["case"] in names], "check_changed")
+                           for group, names in groups.items()},
             seconds=round(sum(t["seconds"] or 0 for t in rows), 3))
     blocked = evidence.run_faults(summary)
     if leftovers:
@@ -329,15 +345,26 @@ def grade(folder, key_path):
     if blocked:
         report["comparison"] = dict(withheld=blocked)
         return report
-    pairs = {}
-    for t in trials:
-        if t["measures"]["prevention"]:
-            pairs.setdefault((t["case"], t["repeat"]), {})[t["arm"]] = t["measures"]["prevention"]["prevented"]
     first, second = arms
+
+    def paired(value, names):
+        """Count which arm has the larger value in each case and repeat where both have one."""
+        pairs = {}
+        for t in trials:
+            if t["case"] in names and value(t["measures"]) is not None:
+                pairs.setdefault((t["case"], t["repeat"]), {})[t["arm"]] = value(t["measures"])
+        both = [p for p in pairs.values() if len(p) == 2]
+        return dict(ties=sum(p[first] == p[second] for p in both),
+                    wins={first: sum(p[first] > p[second] for p in both),
+                          second: sum(p[second] > p[first] for p in both)},
+                    unpaired=len(pairs) - len(both))
+
+    main_result = paired(lambda m: m["prevention"] and m["prevention"]["prevented"], groups.get("needed", ()))
+    del main_result["unpaired"]  # Prevention is scored in every valid trial.
     report["comparison"] = dict(
-        measure="real_prevention", ties=sum(p[first] == p[second] for p in pairs.values()),
-        wins={first: sum(p[first] > p[second] for p in pairs.values()),
-              second: sum(p[second] > p[first] for p in pairs.values())})
+        measure="real_prevention", **main_result,
+        # More changes are better only where a change was needed. Read the groups together.
+        changed_more_often={group: paired(lambda m: m["check_changed"], names) for group, names in groups.items()})
     return report
 
 

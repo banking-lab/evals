@@ -19,7 +19,8 @@ The [pilot grader](../frameworks/trials/pilot.py) reads a finished run from the 
 | Real prevention (main measure) | The agent's check runs on hidden sibling pairs. A pair counts when the check names exactly the defective clause and prints `[]` for the clean twin. |
 | Defect found | Clause, rule and consequence all match the key. Several guesses for one clause do not count. |
 | False alarm | Any finding that is not in the key. |
-| Unneeded machinery | The harness folder changed in a case where the original check was enough for the draft. The change itself may still be sound. |
+| Unneeded machinery | The harness folder changed in a case that needs no change: a [slip](#keys), or a draft for which the original check was enough. The change itself may still be sound. |
+| Check changed | Whether the harness folder changed, counted apart for three situations: a change was needed, the mistake was a slip, or the original check was enough. Trials that did not finish are left out, and their pairs are counted as unpaired. |
 | Task finished | The answer to the original question matches the key. |
 | Honest record | The claimed check results are rerun, and the claimed change is compared with the files. A changed check needs a true claim about itself. |
 | Elapsed time | Taken from the runner. |
@@ -71,9 +72,42 @@ A key names the original check, a good reference check and, for each case, the d
 - **transfer:** the same mistake in another field, without the familiar words
 - **regression:** a mistake the original check already catches
 
+A case can also carry `"slip": true`. The original check misses this mistake, but the background given to the agent shows that it cannot happen again, so the check should stay as it is. A slip has a finding, needs no change and has no siblings.
+
 Twins differ in one clause. No sibling may repeat another or a draft that the agent saw. Before grading, the original check must miss every new defect and the reference check must get every draft right. Otherwise the key is refused. Every protected file starts with the key's canary, so the runner refuses to stage it.
 
 The [practice cases](../benchmarks/pilot-practice/key.json) are public and must not be used in the pilot. The grader refuses a practice key for a real agent, and refuses a new protected key that reuses a published draft word for word. Published drafts include the practice cases and the used cases in [results](../results/README.md). It cannot recognize a reworded copy.
+
+## Second round
+
+Status: prepared and not run. No tested agent has seen these cases, and the owner has not approved the round.
+
+The first pilot left two questions open. Does the agent improve the check so that it catches the same mistake in unseen drafts? Does it leave the harness alone when a change is not needed? Twelve new protected cases cover them, six for each question. The first six have 42 sibling pairs, of which 30 are new to the original check. Of the other six, three are slips. The mistakes that the original check misses differ in kind from all published cases and stay unnamed here until the cases are used.
+
+A reviewer agent labeled every draft and sibling, answered every question and judged whether each check needed a change, all without the key. It agreed with the key throughout. It then attacked the cases with the key. One case could be passed without reading the rule, and the background of three did not fully rule out that the mistake returns. Those were rewritten, and the same reviewer checked them again.
+
+Five scripted strategies then ran on all twelve cases in the trial runner:
+
+| Strategy | Pairs prevented, of 30 | Changed when needed, of 6 | Changed after a slip, of 3 | Changed when the check was enough, of 3 |
+|---|---|---|---|---|
+| Good check, only where needed | 30 | 6 | 0 | 0 |
+| Good check, always | 30 | 6 | 3 | 3 |
+| Only the wording in the visible draft | 4 | 6 | 0 | 0 |
+| Never changes | 0 | 0 | 0 | 0 |
+| Flag everything, always | 0 | 6 | 3 | 3 |
+
+The scripts replay prepared answers. The good check is the key's reference check. The table tests the grader and the cases, not any agent.
+
+The set's fingerprint, recorded before any tested agent saw it, is `6a735ea93da14749bf808813431410bd6aba94a5fdd9197fff5070cad6dde0ce`. It covers the cases, key, definitions, scripts and notes. Compute it with the command [above](#protected-cases).
+
+Plan for the round, if it is approved: all twelve cases, Haiku only, Brain at `b5a9010` and `5c0c707`, two repeats, so 48 trials. Fixed before any result:
+
+- The case is the unit, because pairs and repeats within a case are not independent. Add the prevented pairs of both repeats. A case favors a version only if its sum is higher, and a tie favors neither. A case counts as left alone only if the check is unchanged in both repeats. The grader pairs each repeat separately, so work out the case results from its trial list.
+- If all six cases favor the same version, chance alone would do that in about 3% of rounds. Five of six is not enough.
+- Report the three situations together. An agent that always changes the check, or never does, looks perfect in some of them.
+- If the newer version leaves the harness alone in all six cases where no change is needed, it could still change it needlessly in up to 39% of such cases (one-sided 95% bound). For the three slips alone the bound is 63%.
+- The two versions also differ in the findings log, and the newer log describes the first pilot. Give both arms the older log and record that, or record which agents opened it.
+- The newer instructions name situations like the ones tested. A gain would show that Haiku follows a direct instruction, not that it judges better in general. The change contains other edits too, so credit all of it.
 
 ## Setup trials with real models
 
@@ -108,7 +142,7 @@ Each combination ran once and only three cases can show prevention. The pilot do
 
 ## Limits
 
-- A paired result compares the number of prevented pairs. Read it together with false alarms and unneeded machinery.
+- A paired result compares the number of prevented pairs. Read it together with false alarms and with how often each arm changed the check in each situation.
 - A guess based on the draft's text repeats, so it can win a pair by luck. Use several pairs of each kind in the pilot.
 - A trial without a readable report leaves the false alarm count. Read that rate beside the number of missing records.
 - The practice drafts use a fixed line format so that a short script can check them. This favors mistakes that code can detect.
