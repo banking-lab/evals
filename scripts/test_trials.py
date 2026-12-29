@@ -13,6 +13,7 @@ import threading
 import time
 import traceback
 from unittest import mock
+import zlib
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "frameworks/trials"))
@@ -485,13 +486,177 @@ def interruption_is_recorded():
         expect(not runner.remove_leftovers(run.name), "Containers or volumes left behind")
 
 
-PARALLEL = [batch_and_tampering, no_candidate_escapes_a_verdict, failures_stay_visible, interruption_is_recorded, exit_codes_are_kept,
+# Pinned Brain ----------------------------------------------------------------
+
+SCAN = r"""
+import hashlib, json, os, re
+marks, commits, names, blobs = set(), set(), [], {}
+def look(path):
+    try: data = open(path, 'rb').read()
+    except OSError: return b''
+    marks.update(m.decode() for m in re.findall(rb'SENTI' + rb'NEL-[a-z]+', data))
+    # The image cannot hold a commit ID from a repository made during this check.
+    if not path.startswith('/usr/'): commits.update(c.decode() for c in re.findall(rb'(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])', data))
+    return data
+for top, folders, files in os.walk('/'):
+    if top == '/': folders[:] = [f for f in folders if f not in ('proc', 'sys')]
+    names += [os.path.join(top, n) for n in folders + files if n.startswith('.git') or 'SENTI' + 'NEL' in n]
+    for name in files:
+        path = os.path.join(top, name)
+        if not os.path.isfile(path): continue
+        data = look(path)
+        if path.startswith('/input/brain/'):
+            blobs[path[13:]] = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
+for pid in filter(str.isdigit, os.listdir('/proc')):
+    for name in ('environ', 'cmdline', 'mountinfo'): look(f'/proc/{pid}/{name}')
+json.dump(dict(marks=sorted(marks), commits=sorted(commits), names=names, blobs=blobs,
+               top=sorted(os.listdir('/input'))), open('/work/answer.json', 'w'))
+"""
+
+
+@contextlib.contextmanager
+def private_brain():
+    """Give the runner a disposable Brain clone. Its adapter always reads the sibling folder."""
+    with tempfile.TemporaryDirectory() as folder:
+        base = Path(folder)
+        shutil.copytree(root / "frameworks/trials", base / "evals/frameworks/trials")
+        shutil.copytree(root / "scripts", base / "evals/scripts")
+        clone = base / "brain"
+        env = {"PATH": os.environ["PATH"], "HOME": folder, "GIT_CONFIG_NOSYSTEM": "1",
+               "GIT_AUTHOR_NAME": "Fixture", "GIT_AUTHOR_EMAIL": "test@example.invalid",
+               "GIT_COMMITTER_NAME": "Fixture", "GIT_COMMITTER_EMAIL": "test@example.invalid",
+               "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "safe.directory", "GIT_CONFIG_VALUE_0": "*"}
+
+        def git(*args, data=None):
+            return subprocess.run(["git", "-C", str(clone), *args], env=env, input=data, check=True,
+                                  capture_output=True).stdout.decode().strip()
+        subprocess.run(["git", "clone", "-q", "--no-hardlinks", "--no-checkout", str(root / "../brain"),
+                        str(clone)], env=env, check=True, capture_output=True)
+        git("remote", "set-url", "origin", "https://github.com/banking-lab/brain.git")
+        git("checkout", "-q", "-B", "work", json.loads((public / "brain-plan.json").read_text())["brain"]["after"])
+
+        def commit(**files):
+            for name, text in files.items():
+                (clone / f"{name}.txt").write_text(text)
+            git("add", "--all")
+            git("commit", "-q", "-m", "SENTINEL-message")
+            return git("rev-parse", "HEAD")
+        with mock.patch.object(runner, "HERE", base / "evals/frameworks/trials"):
+            yield base, clone, git, commit
+
+
+def brain_plan(base, pins, **changes):
+    target = base / f"plan-{os.urandom(4).hex()}"
+    target.mkdir()
+    (target / "scan.py").write_text(SCAN)
+    (target / "task.txt").write_text("Same task for both arms.\n")
+    (target / "plan.json").write_text(json.dumps({
+        **plan, "agent": {"files": {"agent.py": "scan.py"}, "command": plan["agent"]["command"]},
+        "cases": {"c1": {"task.txt": "task.txt"}}, "arms": {name: {} for name in pins},
+        "brain": pins, "repeats": 1, **changes}))
+    return target / "plan.json"
+
+
+def each_arm_sees_only_its_brain_commit():
+    with private_brain() as (base, clone, git, commit):
+        before = commit(version="SENTINEL-before", removed="SENTINEL-removed")
+        (clone / "removed.txt").unlink()
+        after = commit(version="SENTINEL-after")
+        commit(version="SENTINEL-future")
+        git("checkout", "-q", "-b", "side", before)
+        commit(side="SENTINEL-side")
+        (clone / "version.txt").write_text("SENTINEL-stash")
+        git("stash")
+        git("config", "user.name", "SENTINEL-config")
+        git("tag", "SENTINEL-tag", after)
+        # A replacement would silently serve the other version.
+        git("replace", after, before)
+        (clone / "version.txt").write_text("SENTINEL-dirty")
+        (clone / "extra.txt").write_text("SENTINEL-untracked")
+        run, summary = runner.run_batch(brain_plan(base, dict(before=before, after=after)), base / "out")
+        expect(summary["isolation"] == "verified" and not summary["fault"], summary)
+        seen = {}
+        for path in run.glob("t*/record.json"):
+            record = json.loads(path.read_text())
+            expect(record["status"] == "completed", (path.parent / "stderr").read_text())
+            seen[record["arm"]] = record, json.loads(
+                (path.parent / record["artifact_names"]["answer.json"]).read_text())
+        wanted = dict(before=["SENTINEL-before", "SENTINEL-removed"], after=["SENTINEL-after"])
+        for arm, pin in (("before", before), ("after", after)):
+            record, report = seen[arm]
+            expect(report["marks"] == wanted[arm], (arm, report["marks"]))
+            expect(report["top"] == ["agent.py", "brain", "task.txt"], report["top"])
+            expect(not {before, after} & set(report["commits"]), "A pinned commit ID is visible")
+            # Committed names such as .gitignore are fine. A repository or a tag name is not.
+            expect(all(n.startswith("/input/brain/") and not n.endswith("/.git") and "SENTINEL" not in n
+                       for n in report["names"]), report["names"])
+            tree = dict(reversed(line.split(" ")[2].split("\t")) for line in git(
+                "--no-replace-objects", "-c", "core.quotePath=false", "ls-tree", "-r", pin).splitlines())
+            expect(report["blobs"] == tree, f"{arm} differs from its commit")
+            expect((record["brain"]["commit"], record["brain"]["files"], record["brain"]["tree"]) == (
+                pin, len(tree), git("--no-replace-objects", "rev-parse", f"{pin}^{{tree}}")), record["brain"])
+        # Apart from Brain, both arms got the same files.
+        expect(seen["before"][0]["inputs"] == seen["after"][0]["inputs"], "Arms differ outside Brain")
+
+
+def unsafe_brain_pins_are_refused():
+    with private_brain() as (base, clone, git, commit):
+        good = commit(version="fine")
+
+        def refuse(pin, text, **changes):
+            with rejects(runner.PlanError, text):
+                runner.load_plan(brain_plan(base, dict(only=pin), **changes))
+        runner.load_plan(brain_plan(base, dict(only=good)))
+        for pin in ("HEAD", "work", good[:12], good.upper(), None, "--help"):
+            refuse(pin, "full lowercase commit ID")
+        refuse("0" * 40, "not in ../brain")
+        refuse(git("rev-parse", f"{good}^{{tree}}"), "not in ../brain")
+        refuse(git("commit-tree", "-m", "Unrelated", f"{good}^{{tree}}"), "pinned banking-lab/brain history")
+        refuse(good, "for every arm", arms={"only": {}, "other": {}})
+        refuse(good, "for every arm", brain=None)
+        refuse(good, "reserved", cases={"c1": {"brain/extra.md": "task.txt"}})
+        refuse(good, "reserved", cases={"c1": {"brain": "task.txt"}})
+        refuse(commit(version=runner.MARK + "secret"), "Protected marker")
+        (clone / "version.txt").unlink()
+        (clone / "version.txt").symlink_to("../../key.json")
+        git("add", "--all")
+        git("commit", "-q", "-m", "Link")
+        refuse(git("rev-parse", "HEAD"), "cannot be staged")
+        git("rm", "-q", "--cached", "version.txt")
+        git("update-index", "--add", "--cacheinfo", f"160000,{good},module")
+        git("commit", "-q", "-m", "Module")
+        refuse(git("rev-parse", "HEAD"), "cannot be staged")
+        # Swap the stored content of one file without changing its ID.
+        blob = git("rev-parse", f"{good}:version.txt")
+        stored = clone / ".git/objects" / blob[:2] / blob[2:]
+        stored.chmod(0o644)
+        stored.write_bytes(zlib.compress(b"blob 4\0evil"))
+        refuse(good, "Brain")
+        with mock.patch.dict(os.environ, BRAIN=str(clone)):
+            refuse(good, "overrides are disabled")
+        git("remote", "set-url", "origin", "https://github.com/other/brain.git")
+        refuse(good, "Expected origin")
+
+
+def public_brain_arms_differ():
+    with tempfile.TemporaryDirectory() as folder:
+        done = subprocess.run(command(public / "brain-plan.json", folder), capture_output=True, text=True)
+        expect(done.returncode == 0, done.stderr)
+        run, = Path(folder).iterdir()
+        report = grader.grade(run, public / "brain-key.json")
+        scores = {n: (a["pass"], a["detections"], a["false_alarms"]) for n, a in report["arms"].items()}
+        expect(scores == {"before": (1, [0, 1], [0, 1]), "after": (2, [1, 1], [0, 1])}, report)
+        expect(report["comparison"] == dict(wins={"before": 0, "after": 1}, ties=1), report["comparison"])
+
+
+PARALLEL = [batch_and_tampering, public_brain_arms_differ, no_candidate_escapes_a_verdict, failures_stay_visible, interruption_is_recorded, exit_codes_are_kept,
             timeout_keeps_partial_work, output_is_capped,
             inputs_and_image_are_protected, workspace_is_capped, memory_is_capped,
             hostile_artifacts_are_rejected, containers_start_fresh, a_candidate_cannot_fake_a_host_fault]
 # These patch the runner in this process, or use up a host-wide process allowance.
 SERIAL = [unsafe_plans_are_refused, weak_container_is_refused, probe_sees_a_weak_container,
-          blind_probe_is_refused, nothing_runs_during_collection,
+          blind_probe_is_refused, unsafe_brain_pins_are_refused,
+          each_arm_sees_only_its_brain_commit, nothing_runs_during_collection,
           host_faults_are_not_blamed_on_the_candidate, failed_collection_is_a_host_fault,
           docker_outage_keeps_the_summary, runner_crash_keeps_the_roster, fork_bomb_is_contained]
 

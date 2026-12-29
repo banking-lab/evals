@@ -3,7 +3,7 @@ set -eu
 fail() { echo "$1" >&2; exit 2; }
 root=$(CDPATH= cd -P "$(dirname "$0")/../.." && pwd -P)
 . "$root/scripts/brain.sh"
-anchor=4c17017e672965f95253c5103e728252fe9d2852
+anchor=$brain_anchor
 ref=${BRAIN_REF:-$anchor}
 if [ "$ref" != HEAD ]; then
   case "$ref" in *[!0-9a-f]*) fail "Use HEAD or a full lowercase commit ID." ;; esac
