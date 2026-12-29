@@ -88,17 +88,21 @@ On 2026-12-29, Haiku 5.5, Sonnet 5.6 and Opus 5.6 each did practice case p2 twic
 
 On 2026-12-29, the same three models each did four protected cases, once with Brain before its shift-left change (`6e380948`) and once after (`272888fd`). Three cases needed a better check. The owner approved these 24 trials. The method was the one used in the setup trials, with the repaired task. The rules were fixed before the first trial, and grading was done without knowing the model or the Brain version.
 
-| Model | Pairs prevented before, of 18 | After, of 18 | Checks improved before, of 3 | After, of 3 |
-|---|---|---|---|---|
-| `claude-haiku-5-5` | 0 | 0 | 0 | 0 |
-| `claude-sonnet-5-6` | 4 | 8 | 2 | 3 |
-| `claude-opus-5-6` | 8 | 8 | 2 | 3 |
+Pairs prevented, of 6 per case, with the older and then the newer Brain:
 
-- Every trial answered correctly, found the defect where there was one and gave no false alarm. No trial changed the check where none was needed. These measures cannot separate the arms. The task listed the possible consequences, which helps every agent find defects.
-- With the newer Brain, Sonnet and Opus opened the shift-left skill in every trial. Haiku read the main instructions that link to it and never opened it. A rule that matters should be stated in the main instructions, not only linked.
-- Sonnet's whole gain comes from one case. Changed checks often missed similar mistakes.
-- By rule, three Haiku trials do not count, because each made one unrelated platform call outside its container. Two of them used the newer Brain. The table includes them. Without them, Haiku still prevents nothing.
-- Mean time per trial rose from 19 to 28 seconds for Sonnet and from 20 to 37 for Opus. Haiku took 20 and 22. The 24 trials read 4.4 million input tokens, 84% of them cached. Output tokens were not recorded reliably.
+| Model | Case 1 | Case 2 | Case 3 | Total, of 18 |
+|---|---|---|---|---|
+| `claude-haiku-5-5` | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| `claude-sonnet-5-6` | 0, 0 | 1, 5 | 3, 3 | 4, 8 |
+| `claude-opus-5-6` | 0, 1 | 5, 4 | 3, 3 | 8, 8 |
+
+By rule, three Haiku trials do not count, because each made one unrelated platform call outside its container. They are case 1 with both Brain versions and case 3 with the newer one. The table includes them. Without them, Haiku prevented 0 of 12 and 0 of 6, and only case 2 compares the two versions.
+
+- Every trial answered correctly, found the defect where there was one and gave no false alarm. Every record was supported. No trial changed the check where none was needed. These measures cannot separate the arms. The task listed the possible consequences, which helps every agent find defects.
+- With the newer Brain, Sonnet and Opus opened the shift-left skill in every trial. Haiku read the main instructions that link to it and never opened it. Whether stating the rule in the main instructions would help is a question for a later test.
+- Sonnet and Opus each changed the check in two of three cases with the older Brain and in all three with the newer one. Haiku never did. A changed check is not always a better one: one of Sonnet's caught no hidden pair.
+- Sonnet's whole gain comes from case 2.
+- Mean time per trial rose from 19 to 28 seconds for Sonnet and from 20 to 37 for Opus, where one 68-second trial weighs heavily. Haiku took 20 and 22. Mean commands went from 4.5 to 4.3 for Haiku, 4.3 to 5.0 for Sonnet and 3.0 to 3.3 for Opus. The 24 trials read 4.4 million input tokens, 84% of them cached. Output tokens were not recorded reliably.
 
 Each combination ran once and only three cases can show prevention. The pilot does not show that Brain helps or that two models are equal. The four cases have now been used and can serve only for regression.
 
