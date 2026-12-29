@@ -26,6 +26,7 @@ Setup installs the locked packages into separate Python 3.13 environments. Run i
 | `make benchmark` | Two pinned Brain draft checkers must match their recorded results, including known misses and false alarms. |
 | `make candidate` | The same, plus the lifecycle checker and its later revision. |
 | `make trials` | Scripted hostile agents challenge the [isolated trial runner](docs/Frameworks/Trial-Runner.md). Needs local Docker and the Brain clone. |
+| `make live` | A scripted model tries to leave the [locked model connection](docs/Frameworks/Trial-Runner.md#run-a-model-on-a-subscription). Needs local Docker and npm. |
 | `make pilot` | Scripted agents try to game the [pilot grader](docs/Pilot-Grading.md). Needs local Docker. |
 | `make docs` | Verify shared instructions, skill pointers and local Markdown links. |
 

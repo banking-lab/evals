@@ -4,10 +4,12 @@ The runner never reads an answer key. grade.py does that after the containers ar
 """
 import argparse
 import hashlib
+import hmac
 import io
 import itertools
 import json
 import os
+import queue
 import re
 import secrets
 import signal
@@ -19,12 +21,16 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
+import subscription
+from errors import PlanError, RunnerFault, ShellGone
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MARK = "BLCANARY-"  # Every answer key carries this. Nothing staged may contain it.
 LABEL = "banking-lab.trial-run"
 STAGER, AGENT = "10000:10000", "10001:10001"
 LIMIT_KEYS = {"seconds", "memory_mb", "workspace_mb", "output_kb"}
+SHELL = ["python", "-I", "-B", "/input/shell.py"]  # What a live candidate's container runs.
 MAX_FILES = 1000
 MAX_INPUT = 32 << 20
 DOCKER_TIMEOUT = 60
@@ -35,14 +41,6 @@ SECURITY = ["--network=none", "--read-only", "--cap-drop=ALL", "--ipc=none",
             "--security-opt=no-new-privileges", "--pids-limit=128", "--log-driver=none", "--init",
             "--ulimit=core=0:0",
             "--ulimit=msgqueue=0:0", "--dns=127.0.0.1", "--dns-search=."]
-
-
-class PlanError(Exception):
-    """The plan is unsafe or malformed. Nothing was dispatched."""
-
-
-class RunnerFault(Exception):
-    """The runner or its isolation failed. The trial says nothing about the candidate."""
 
 
 def digest(data):
@@ -291,6 +289,105 @@ def state(container):
     return json.loads(docker("inspect", "--format={{json .State}}", container))
 
 
+def running_time(final):
+    return round((datetime.fromisoformat(final["FinishedAt"])
+                  - datetime.fromisoformat(final["StartedAt"])).total_seconds(), 3)
+
+
+def refuse_host_kill(container, since):
+    kills = docker("events", f"--since={since:.3f}", f"--until={time.time():.3f}",
+                   f"--filter=container={container}", "--filter=event=kill")
+    if kills.strip():
+        raise RunnerFault("Something on the host stopped the candidate")
+
+
+class Shell:
+    """Send commands to shell.py in a container and read its signed replies.
+
+    The candidate can break this channel, which ends its own trial. It cannot forge a reply.
+    """
+
+    def __init__(self, container, limits):
+        self.process = subprocess.Popen(["docker", "start", "--attach", "--interactive", container],
+                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                        stderr=subprocess.DEVNULL, env=docker_env())
+        self.key, self.count, self.overflow = secrets.token_bytes(32), 0, False
+        self.room, self.lines = limits["output_kb"] << 10, queue.Queue()
+        threading.Thread(target=self.pump, daemon=True).start()
+        self.send(self.key.hex())
+        try:
+            ready = self.receive(DOCKER_TIMEOUT) == "ready"
+        except ShellGone as error:
+            raise RunnerFault(f"The shell did not start: {error}") from error
+        if not ready:
+            raise RunnerFault("The shell did not start")
+
+    def pump(self):
+        line = bytearray()
+        while chunk := self.process.stdout.read1(65536):
+            self.room -= len(chunk)
+            if self.room < 0:
+                self.overflow = True
+                break
+            *whole, rest = (bytes(line) + chunk).split(b"\n")
+            for item in whole:
+                self.lines.put(item)
+            line = bytearray(rest)
+        self.lines.put(None)
+
+    def send(self, text):
+        """Write in the background, because a frozen reader would block the host."""
+        def write():
+            try:
+                self.process.stdin.write(text.encode() + b"\n")
+                self.process.stdin.flush()
+            except (OSError, ValueError):
+                pass  # The missing reply reports it.
+        threading.Thread(target=write, daemon=True).start()
+
+    def receive(self, seconds):
+        try:
+            line = self.lines.get(timeout=seconds)
+        except queue.Empty:
+            raise ShellGone("no reply in time") from None
+        if line is None:
+            raise ShellGone("too much output" if self.overflow else "the program ended")
+        mark, _, body = line.partition(b" ")
+        wanted = hmac.new(self.key, b"%d %s" % (self.count, body), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(mark, wanted.encode()):
+            raise ShellGone("a reply was forged or damaged")
+        self.count += 1
+        return json.loads(body)
+
+    def run(self, command, seconds):
+        self.send(json.dumps(dict(command=command, seconds=seconds)))
+        return self.receive(seconds + 15)
+
+
+def run_live(container, limits, talk):
+    """Let a model outside the container work through the shell inside it, then end the container."""
+    since, shell = time.time(), Shell(container, limits)
+    try:
+        ending = talk(shell)
+        current = state(container)
+        for _ in range(20):  # A dying container needs a moment before Docker reports why.
+            if ending != "shell_gone" or not current["Running"]:
+                break
+            time.sleep(0.1)
+            current = state(container)
+        refuse_host_kill(container, since)
+        if ending == "shell_gone":
+            ending = "output_limit" if shell.overflow else "memory_limit" if current["OOMKilled"] else "agent_error"
+    finally:
+        docker("kill", container) if state(container)["Running"] else None
+        try:
+            shell.process.wait(timeout=DOCKER_TIMEOUT)
+        except subprocess.TimeoutExpired as error:
+            shell.process.kill()
+            raise RunnerFault("Docker did not close the output of a stopped container") from error
+    return dict(status=ending, agent_seconds=running_time(state(container)), exit_code=None)
+
+
 def run_candidate(container, limits):
     """Run the candidate as the container's main program and explain how it ended.
 
@@ -312,18 +409,13 @@ def run_candidate(container, limits):
     final = state(container)
     if final["Running"] or final["StartedAt"].startswith("0001"):
         raise RunnerFault(f"The candidate did not start or stop properly. {final['Error']}")
-    seconds = (datetime.fromisoformat(final["FinishedAt"])
-               - datetime.fromisoformat(final["StartedAt"])).total_seconds()
     code = final["ExitCode"]
     if ending == "exited":
-        kills = docker("events", f"--since={since:.3f}", f"--until={time.time():.3f}",
-                       f"--filter=container={container}", "--filter=event=kill")
-        if kills.strip():
-            raise RunnerFault("Something on the host stopped the candidate")
+        refuse_host_kill(container, since)
         # Docker does not report every memory kill, so memory_limit is a best-effort label.
         # Without it the same event is an agent_error. Both are failures.
         ending = "completed" if code == 0 else "memory_limit" if final["OOMKilled"] else "agent_error"
-    return dict(status=ending, stdout=out, stderr=err, agent_seconds=round(seconds, 3),
+    return dict(status=ending, stdout=out, stderr=err, agent_seconds=running_time(final),
                 exit_code=code if ending in ("completed", "agent_error") else None)
 
 
@@ -371,11 +463,12 @@ def create_volume(name, run_id, options):
            "--opt=device=tmpfs", f"--opt=o=nosuid,nodev,noexec,{options}", name)
 
 
-def run_container(image, command, files, limits, run_id):
+def run_container(image, command, files, limits, run_id, talk=None):
     """Stage, run, stop, collect and destroy. Raise RunnerFault for anything but the candidate.
 
     An idle keeper container holds the storage. It stages the inputs before the candidate starts
     and reads the workspace after the candidate has ended, so the two never run code together.
+    With talk, the container runs shell.py and takes its commands from that conversation.
     """
     payload = archive(files)
     # Memory storage uses whole pages, so many small files need more room than their archive.
@@ -401,10 +494,10 @@ def run_container(image, command, files, limits, run_id):
         docker("run", "--detach", *settings(keeper, STAGER, ""), "--entrypoint=sleep", image, "infinity")
         docker("exec", "--interactive", "--workdir=/", keeper,
                "tar", "-x", "-f", "-", "-C", "/input", data=payload)
-        docker("create", *settings(candidate, AGENT, ",readonly"), f"--entrypoint={command[0]}",
-               image, *command[1:])
+        docker("create", *settings(candidate, AGENT, ",readonly"), *(["--interactive"] if talk else []),
+               f"--entrypoint={command[0]}", image, *command[1:])
         verify_config(candidate, volumes)
-        result = run_candidate(candidate, limits)
+        result = run_live(candidate, limits, talk) if talk else run_candidate(candidate, limits)
         result["artifacts"], result["rejected"], result["workspace"] = collect(keeper, limits)
     finally:
         # These succeed without a match, so an interrupted creation is covered too.
@@ -457,6 +550,12 @@ def check_isolation(image, limits, run_id, secret_folder):
 
 # Batches ---------------------------------------------------------------------
 
+def authorize(trials, approved):
+    """Refuse to use a model unless the caller names the exact number of trials."""
+    if approved != len(trials):
+        raise PlanError(f"This plan uses a model in {len(trials)} trials. To approve, pass --approve-trials {len(trials)}")
+
+
 def load_plan(path):
     """Validate a plan and expand it into a roster. Arms differ only in their own files."""
     path = Path(path).resolve()
@@ -464,26 +563,37 @@ def load_plan(path):
         plan = json.loads(path.read_text())
     except (OSError, ValueError) as error:
         raise PlanError(f"Unreadable plan: {error}") from error
-    if set(plan) - {"brain"} != {"question", "agent_kind", "image", "limits", "agent", "cases", "arms", "repeats"}:
+    live = plan.get("agent_kind") == "subscription"
+    if set(plan) - {"brain"} != {"question", "agent_kind", "image", "limits", "agent", "cases", "arms",
+                                 "repeats"} | ({"model"} if live else set()):
         raise PlanError("Unexpected or missing plan fields")
-    if plan["agent_kind"] != "scripted":
-        raise PlanError("Only scripted agents are supported. Live agents need separate approval.")
+    if live:
+        subscription.check_settings(plan["model"])
+    elif plan["agent_kind"] != "scripted":
+        raise PlanError("Only scripted agents and models on a subscription are supported")
     if not re.fullmatch(r"[a-z0-9./_-]+@sha256:[0-9a-f]{64}", plan["image"]):
         raise PlanError("Pin the image by digest")
     limits = plan["limits"]
     if set(limits) != LIMIT_KEYS or not all(type(v) is int and v > 0 for v in limits.values()):
         raise PlanError("Limits must be positive integers: " + ", ".join(sorted(LIMIT_KEYS)))
-    command = plan["agent"]["command"]
-    if not isinstance(command, list) or not command or not all(isinstance(c, str) for c in command):
-        raise PlanError("The agent command must be a list of strings")
-    if MARK in json.dumps(plan["agent"]["command"]):
-        raise PlanError("Protected marker found in the agent command")
+    start = "prompt" if live else "command"
+    if set(plan["agent"]) != {"files", start}:
+        raise PlanError(f"The agent needs files and a {start}")
+    command = [plan["agent"]["prompt"]] if live else plan["agent"]["command"]
+    if not isinstance(command, list) or not command or not all(isinstance(c, str) and c for c in command):
+        raise PlanError("The agent command must be a list of strings, and a prompt must be text")
+    if MARK in json.dumps(command):
+        raise PlanError(f"Protected marker found in the agent {start}")
     if limits["memory_mb"] < 2 * limits["workspace_mb"] + 32:
         raise PlanError("Memory must leave room for a full workspace")
     if type(plan["repeats"]) is not int or plan["repeats"] < 1 or not plan["cases"] or not plan["arms"]:
         raise PlanError("A plan needs cases, arms and at least one repeat")
     base = path.parent
     agent = load_files(base, plan["agent"]["files"])
+    if live:
+        if "shell.py" in agent:
+            raise PlanError("The staged name shell.py is reserved")
+        agent["shell.py"] = (HERE / "shell.py").read_bytes()
     cases = {name: load_files(base, files) for name, files in plan["cases"].items()}
     arms = {name: load_files(base, files) for name, files in plan["arms"].items()}
     pins = plan.get("brain", {arm: None for arm in arms})
@@ -533,13 +643,15 @@ def save_trial(folder, row, result, manifest_digest):
     # Rejected files could still hold a leaked key, so the grader needs to see the raw bytes.
     if workspace := result.pop("workspace", b""):
         evidence["workspace.tar"] = workspace
+    if transcript := result.pop("transcript", b""):
+        evidence["transcript.jsonl"] = transcript
     for index, (name, data) in enumerate(sorted(result.pop("artifacts", {}).items())):
         # Candidate file names stay in the record. They never become host paths.
         evidence[f"artifact-{index:04}"] = data
         result.setdefault("artifact_names", {})[name] = f"artifact-{index:04}"
     for name, data in evidence.items():
         (folder / name).write_bytes(data)
-    record = {**row, **result, "usage": None, "manifest": manifest_digest,
+    record = {"usage": None, **row, **result, "manifest": manifest_digest,
               "evidence": {name: digest(data) for name, data in evidence.items()}}
     (folder / "record.json").write_bytes(dump(record))
     return record
@@ -557,9 +669,21 @@ def remove_leftovers(run_id):
     return found
 
 
-def run_batch(plan_path, output):
-    """Run every planned trial once. There are no retries."""
+def hide_key(folder, key):
+    """Blank any evidence that holds the token. This should never find anything."""
+    found = [p for p in folder.rglob("*") if p.is_file() and key.encode() in p.read_bytes()]
+    for path in found:
+        path.write_bytes(b"Removed because it contained the subscription token\n")
+    return bool(found)
+
+
+def run_batch(plan_path, output, account=None):
+    """Run every planned trial once. There are no retries. A model needs an account."""
     plan, trials = load_plan(plan_path)
+    if (plan["agent_kind"] == "subscription") != (account is not None):
+        raise PlanError("A model needs an account, and nothing else may have one")
+    if account:
+        subscription.check_program(plan["model"])
     security = json.loads(docker("info", "--format={{json .SecurityOptions}}"))
     if not any("name=seccomp" in item and "unconfined" not in item for item in security):
         raise RunnerFault("Docker has no default seccomp profile")
@@ -594,9 +718,13 @@ def run_batch(plan_path, output):
             if stop:
                 result = dict(status="cancelled", reason="The run was interrupted earlier")
             else:
+                talk = None
+                if account:
+                    talk = subscription.Conversation(account, plan["model"], plan["agent"]["prompt"],
+                                                     limits["seconds"], open(trial_folder / "transcript.jsonl", "wb"))
                 try:
-                    result = run_container(image, plan["agent"]["command"], trial["files"],
-                                           limits, run_id)
+                    result = run_container(image, SHELL if talk else plan["agent"]["command"], trial["files"],
+                                           limits, run_id, talk)
                 except RunnerFault as error:
                     result = dict(status="invalid", reason=str(error))
                 except Exception as error:  # One trial must never erase the rest of the roster.
@@ -605,6 +733,9 @@ def run_batch(plan_path, output):
                 except KeyboardInterrupt:
                     stop = summary["interrupted"] = True
                     result = dict(status="cancelled", reason="Interrupted while running")
+                if talk:
+                    talk.log.close()
+                    result.update(usage=talk.usage(), transcript=Path(talk.log.name).read_bytes())
             result.update(started=begun, ended=datetime.now(timezone.utc).isoformat())
             save_trial(trial_folder, row, result, digest(manifest))
         if not stop:
@@ -622,6 +753,8 @@ def run_batch(plan_path, output):
         except RunnerFault as error:
             summary.update(isolation="unverified", fault=(
                 f"Cleanup failed. Remove containers and volumes labeled {LABEL}={run_id}. {error}"))
+        if account and hide_key(folder, account.token):
+            summary.update(isolation="unverified", fault="The subscription token reached the evidence. Revoke it.")
         summary["records"] = {p.parent.name: digest(p.read_bytes())
                               for p in sorted(folder.glob("t*/record.json"))}
         (folder / "summary.json").write_bytes(dump(summary))
@@ -632,6 +765,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "runs/trials")
+    parser.add_argument("--approve-trials", type=int, help="number of trials that may use a model")
     args = parser.parse_args()
 
     def stop(*_):
@@ -639,7 +773,12 @@ def main():
 
     signal.signal(signal.SIGTERM, stop)
     try:
-        folder, summary = run_batch(args.plan, args.output)
+        plan, trials = load_plan(args.plan)
+        account = None
+        if plan["agent_kind"] == "subscription":
+            authorize(trials, args.approve_trials)
+            account = subscription.take_account()
+        folder, summary = run_batch(args.plan, args.output, account)
     except (PlanError, RunnerFault) as error:
         raise SystemExit(f"Nothing was run. {error}")
     print(f"Run {folder}\nIsolation {summary['isolation']}, {len(summary['records'])} records, "

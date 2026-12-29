@@ -1,6 +1,6 @@
 # Isolated trial runner
 
-Status: working with scripted agents only. It has never run a model. A plan that names any other agent kind is refused.
+Status: tested with scripted agents and with a scripted model. The connection to a [real model](#run-a-model-on-a-subscription) is ready but has never been used.
 
 The [runner](../../frameworks/trials/runner.py) gives each trial a new container with no network and no host folders. The [grader](../../frameworks/trials/grade.py) reads the answer key later, after the containers are gone. The runner has no option that accepts a key.
 
@@ -13,6 +13,7 @@ Use Linux with a local Docker daemon, Python 3.13, make, a C compiler and a full
 | `make trials` | Pulls the pinned image if needed, attacks the runner and grader with scripted agents and prints one line per check. |
 | `python3 frameworks/trials/runner.py benchmarks/trial-isolation/plan.json` | Runs the 12 public trials and prints the run folder under runs/trials. |
 | `python3 frameworks/trials/grade.py RUN_FOLDER benchmarks/trial-isolation/key.json` | Prints verdicts, counts by arm and the paired result. Exits with an error if the comparison is withheld. |
+| `make live` | Installs the pinned Claude Code and attacks the model connection with a scripted model. No account is used. |
 | `python3 frameworks/trials/runner.py benchmarks/trial-isolation/brain-plan.json` | Runs the same two tasks with Brain before and after its shift-left change. Grade it with brain-key.json. |
 
 ## What a candidate can reach
@@ -39,7 +40,7 @@ A run folder holds the frozen manifest, one record per trial with evidence diges
 
 | What happened | Verdict |
 |---|---|
-| Wrong or unreadable answer, error, timeout, excess output or excess memory | Fail |
+| Wrong or unreadable answer, error, timeout, too many turns, refusal, excess output or excess memory | Fail |
 | Runner, Docker or isolation fault, a stop from the host, altered evidence or leaked key | Invalid |
 | Run interrupted | Cancelled |
 | No record | Missing |
@@ -56,6 +57,32 @@ The [adapter](../../frameworks/trials/brain.sh) accepts only the sibling Brain c
 
 The files themselves can mention older commits, name the change or describe how it was meant to work. Read both versions before writing cases, because the agent may recognize its arm from them. Brain scripts that need Git or a writable checkout do not work in a trial.
 
+## Run a model on a subscription
+
+Claude Code runs on the host and the task runs in the container. The model gets one tool, `run`, which executes a command inside the container. Every built-in tool of Claude Code is turned off, and no settings, skills, instruction files or other tool servers are loaded.
+
+| Layer | What it does |
+|---|---|
+| One tool | The model can only send a command to [the runner](../../frameworks/trials/subscription.py), which passes it to the container. |
+| Check at the start | Claude Code reports its version, model, tools, tool servers, skills and commands before the model starts. If anything differs from the plan, the trial is invalid and no command runs. |
+| Check during the trial | An answer from another model, a tool that ran on Anthropic's servers or a command that the model did not ask for makes the trial invalid. A request for another tool is refused and recorded. |
+| Container | No network, no host folders and no token, as described above. |
+| Log | The host records every command and result. The container cannot change that log or forge a reply. |
+
+`make live` tests this with the real Claude Code program and a scripted model. It asks for 14 other tools, tries to reach host files, the internet and the token from the container, and loosens eight settings one at a time.
+
+To use a real model, the owner must first approve the number of trials.
+
+1. On your own computer, run `claude setup-token` and approve it in the browser. It prints a token that uses your subscription and lasts one year. Treat it like a password and never paste it into a chat, a file in this repository or a pull request.
+2. In the terminal that will run the trial, enter `read -rs CLAUDE_CODE_OAUTH_TOKEN && export CLAUDE_CODE_OAUTH_TOKEN`, paste the token and press Enter. Nothing is shown or saved.
+3. Run `make trial-image claude`.
+4. Run `python3 frameworks/trials/runner.py benchmarks/trial-isolation/model-plan.json --approve-trials 1`. This makes one trial with Haiku on a public case.
+5. Read `t001/record.json` in the run folder. The connection works if the status is `completed` and the run says that isolation is verified.
+
+The runner takes the token out of its environment, gives it only to Claude Code and searches the evidence for it afterwards. If the token appears there, the evidence is blanked and the run is void.
+
+Usage counts against the plan's limits. Anthropic says those limits [assume ordinary, individual use](https://code.claude.com/docs/en/legal-and-compliance) of Claude Code, and says that developers who build products or services should use an API key. It documents the token [for scripts](https://code.claude.com/docs/en/authentication#generate-a-long-lived-token). It gives no number for ordinary use, so keep rounds small. Checked on 2026-12-29.
+
 ## Limits
 
 - Containers share the host kernel. Use a separate virtual machine without private data for an untrusted agent.
@@ -66,5 +93,7 @@ The files themselves can mention older commits, name the change or describe how 
 - The probe searches the first 8 MB of each file. It tests the paths it knows and cannot prove that no other path exists.
 - The history check for Brain trusts the parent records in the local clone. The staged contents do not depend on it, because they are checked against the pinned ID.
 - The canary catches copied keys, not paraphrased or encoded answers. The runner cannot tell whether a staged file gives the answer away in other words.
-- A live agent needs a model connection, credentials outside the container and spending limits. None of these exist here. Adding them opens the network boundary and needs new tests and owner approval.
+- The block on other tools is a setting of Claude Code that the runner checks. It is not a separate sandbox around Claude Code. A fault in Claude Code itself could get past it, so the version is pinned.
+- Claude Code adds a short note to the conversation with the date, the host's system version and the name of an empty temporary folder. It is alike in every arm.
+- The connection limits time and turns, not tokens or money. The record keeps the token counts that Claude Code reports.
 - The scripted arms prove that staging and scoring work. Their scores say nothing about a skill.

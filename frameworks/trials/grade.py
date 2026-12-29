@@ -7,7 +7,7 @@ from pathlib import Path
 
 MARK = "BLCANARY-"
 KINDS = {"clean", "defective"}
-CANDIDATE_FAULTS = {"agent_error", "timeout", "output_limit", "memory_limit"}
+CANDIDATE_FAULTS = {"agent_error", "timeout", "output_limit", "memory_limit", "turn_limit", "refused"}
 
 
 class GradeError(Exception):
