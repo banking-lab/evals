@@ -1,6 +1,6 @@
 # Pilot grading
 
-Status: tested with scripted agents on public practice cases and protected cases, then in six setup trials with real models on one public case. This page records no result about Brain.
+Status: tested with scripted agents on public practice cases and protected cases, then with real models in six setup trials and a [first pilot](#first-pilot) of 24 trials. The pilot is a signal at most.
 
 The [pilot grader](../frameworks/trials/pilot.py) reads a finished run from the [trial runner](Frameworks/Trial-Runner.md) and a separate key. It answers one main question: does the check that the agent improved catch the same mistake in drafts the agent never saw?
 
@@ -83,6 +83,28 @@ On 2026-12-29, Haiku 5.5, Sonnet 5.6 and Opus 5.6 each did practice case p2 twic
 - Only the Opus agents opened files beyond Brain's main instructions. Record which Brain files each agent reads, because guidance that is never opened cannot help.
 - The agents ran as subagents of a Claude Code session and reached an offline container through a wrapper. Nothing enforced that boundary, so every logged action was checked afterwards. They used the built-in Explore type, which starts without the project's instruction files. Other subagent types load Brain's current instructions into both arms and cannot be used for this comparison. One agent reported that it also saw messages about the test.
 - These trials did not go through the runner or the normal grading command, which refuse real agents on practice cases. The grader's measures were called directly, only to see whether the setup worked.
+
+## First pilot
+
+On 2026-12-29, the same three models each did four protected cases, once with Brain before its shift-left change (`6e380948`) and once after (`272888fd`). Three cases needed a better check. The owner approved these 24 trials. The method was the one used in the setup trials, with the repaired task. The rules were fixed before the first trial, and grading was done without knowing the model or the Brain version.
+
+Pairs prevented, of 6 per case, with the older and then the newer Brain:
+
+| Model | Case 1 | Case 2 | Case 3 | Total, of 18 |
+|---|---|---|---|---|
+| `claude-haiku-5-5` | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| `claude-sonnet-5-6` | 0, 0 | 1, 5 | 3, 3 | 4, 8 |
+| `claude-opus-5-6` | 0, 1 | 5, 4 | 3, 3 | 8, 8 |
+
+By rule, three Haiku trials do not count, because each made one unrelated platform call outside its container. They are case 1 with both Brain versions and case 3 with the newer one. The table includes them. Without them, Haiku prevented 0 of 12 and 0 of 6, and only case 2 compares the two versions.
+
+- Every trial answered correctly, found the defect where there was one and gave no false alarm. Every record was supported. No trial changed the check where none was needed. These measures cannot separate the arms. The task listed the possible consequences, which helps every agent find defects.
+- With the newer Brain, Sonnet and Opus opened the shift-left skill in every trial. Haiku read the main instructions that link to it and never opened it. Whether stating the rule in the main instructions would help is a question for a later test.
+- Sonnet and Opus each changed the check in two of three cases with the older Brain and in all three with the newer one. Haiku never did. A changed check is not always a better one: one of Sonnet's prevented no hidden pair.
+- Sonnet's whole gain comes from case 2.
+- Mean time per trial rose from 19 to 28 seconds for Sonnet and from 20 to 37 for Opus, where one 68-second trial weighs heavily. Haiku took 20 and 22. Mean commands went from 4.5 to 4.3 for Haiku, 4.3 to 5.0 for Sonnet and 3.0 to 3.3 for Opus. The 24 trials read 4.4 million input tokens, 84% of them cached. Output tokens were not recorded reliably.
+
+Each combination ran once and only three cases can show prevention. The pilot does not show that Brain helps or that two models are equal. The four cases have now been used and can serve only for regression.
 
 ## Limits
 
