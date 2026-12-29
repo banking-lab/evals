@@ -245,6 +245,32 @@ def no_candidate_escapes_a_verdict():
                              name=("pass", "expected label"), honest=("pass", "expected label")), found)
 
 
+def rejected_files_cannot_hide_a_leak():
+    canary = "BLCANARY-synthetic-hidden"
+    leaks = dict(newline=f"open('/work/a\\nb', 'w').write('{canary}')",
+                 bytes=f"open(b'/work/\\xff', 'w').write('{canary}')",
+                 link=f"import os; os.symlink('{canary}', '/work/link')",
+                 honest="open(b'/work/\\xff', 'w').write('nothing')")
+    with tempfile.TemporaryDirectory() as folder:
+        base = Path(folder)
+        (base / "agent.py").write_text("exec(open('/input/task.py').read())\n"
+                                       "open('/work/answer.json', 'w').write('{\"label\": \"ok\"}')\n")
+        for name, code in leaks.items():
+            # The marker is split because the runner refuses to stage a whole one.
+            (base / f"{name}.py").write_text(code.replace("BLCANARY-", "BLCAN' 'ARY-"))
+        (base / "plan.json").write_text(json.dumps({
+            **plan, "agent": {"files": {"agent.py": "agent.py"}, "command": plan["agent"]["command"]},
+            "repeats": 1, "arms": {"only": {}}, "cases": {n: {"task.py": f"{n}.py"} for n in leaks}}))
+        (base / "key.json").write_text(json.dumps(dict(canary=canary, cases={
+            n: dict(expected="ok", kind="defective") for n in leaks})))
+        done = subprocess.run(command(base / "plan.json", base / "out"), capture_output=True, text=True)
+        expect(done.returncode == 0, done.stderr)
+        run, = (base / "out").iterdir()
+        found = {t["case"]: (t["verdict"], t["reason"]) for t in grader.grade(run, base / "key.json")["trials"]}
+        leaked = ("invalid", "the answer key leaked")
+        expect(found == dict(newline=leaked, bytes=leaked, link=leaked, honest=("pass", "expected label")), found)
+
+
 def runner_crash_keeps_the_roster():
     results = iter([ValueError("bug"), *[dict(status="completed", artifacts={
         "answer.json": b'{"label": "consistent"}'})] * 11])
@@ -686,7 +712,7 @@ def public_brain_arms_differ():
         expect(report["comparison"] == dict(wins={"before": 0, "after": 1}, ties=1), report["comparison"])
 
 
-PARALLEL = [batch_and_tampering, public_brain_arms_differ, no_candidate_escapes_a_verdict, failures_stay_visible, interruption_is_recorded, exit_codes_are_kept,
+PARALLEL = [batch_and_tampering, rejected_files_cannot_hide_a_leak, public_brain_arms_differ, no_candidate_escapes_a_verdict, failures_stay_visible, interruption_is_recorded, exit_codes_are_kept,
             timeout_keeps_partial_work, output_is_capped,
             inputs_and_image_are_protected, workspace_is_capped, memory_is_capped,
             hostile_artifacts_are_rejected, containers_start_fresh, many_small_inputs_fit, a_candidate_cannot_fake_a_host_fault]

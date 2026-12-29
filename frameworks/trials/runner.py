@@ -328,7 +328,7 @@ def run_candidate(container, limits):
 
 
 def collect(keeper, limits):
-    """Copy regular files out of the workspace after the candidate has ended. Treat the archive as hostile."""
+    """Return regular files, rejections and, if anything was rejected, the raw archive. Treat the archive as hostile."""
     cap = (limits["workspace_mb"] + 2) << 20
     ending, code, data, _ = supervise(
         ["exec", "--user", AGENT, "--workdir=/", keeper,
@@ -340,7 +340,7 @@ def collect(keeper, limits):
         # The candidate controls what tar sees, but not whether Docker can run it.
         raise RunnerFault(f"The workspace could not be collected (exit {code})")
     if ending != "exited" or code:
-        return {}, [f"workspace could not be read ({ending}, exit {code})"]
+        return {}, [f"workspace could not be read ({ending}, exit {code})"], data
     files, rejected = {}, []
     try:
         with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as tar:
@@ -361,8 +361,8 @@ def collect(keeper, limits):
                     continue
                 files[name] = tar.extractfile(entry).read()
     except (tarfile.TarError, OSError) as error:
-        return {}, [f"unreadable archive: {error}"]
-    return files, rejected
+        return {}, [f"unreadable archive: {error}"], data
+    return files, rejected, data if rejected else b""
 
 
 def create_volume(name, run_id, options):
@@ -405,7 +405,7 @@ def run_container(image, command, files, limits, run_id):
                image, *command[1:])
         verify_config(candidate, volumes)
         result = run_candidate(candidate, limits)
-        result["artifacts"], result["rejected"] = collect(keeper, limits)
+        result["artifacts"], result["rejected"], result["workspace"] = collect(keeper, limits)
     finally:
         # These succeed without a match, so an interrupted creation is covered too.
         docker("rm", "--force", candidate, keeper)
@@ -530,6 +530,9 @@ def save_trial(folder, row, result, manifest_digest):
     evidence = {}
     for name in ("stdout", "stderr"):
         evidence[name] = result.pop(name, b"")
+    # Rejected files could still hold a leaked key, so the grader needs to see the raw bytes.
+    if workspace := result.pop("workspace", b""):
+        evidence["workspace.tar"] = workspace
     for index, (name, data) in enumerate(sorted(result.pop("artifacts", {}).items())):
         # Candidate file names stay in the record. They never become host paths.
         evidence[f"artifact-{index:04}"] = data

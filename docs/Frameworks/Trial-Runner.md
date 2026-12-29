@@ -33,7 +33,7 @@ The runner reads the settings back from Docker before the candidate starts. Befo
 
 A plan fixes the image digest, limits, agent, cases, arms and repeats. Unknown fields, symlinks and paths outside the plan folder are refused. The arm that goes first alternates between pairs. Every trial runs once, without retries.
 
-Each key carries a random canary that starts with `BLCANARY-`. The runner refuses to stage a file with that prefix. The grader voids a trial if the key's canary appears in its output. The [public key](../../benchmarks/trial-isolation/key.json) is a synthetic example. Keep real keys outside both repositories.
+Each key carries a random canary that starts with `BLCANARY-`. The runner refuses to stage a file with that prefix. The grader voids a trial if the key's canary appears in its output, including files the runner rejected. The [public key](../../benchmarks/trial-isolation/key.json) is a synthetic example. Keep real keys outside both repositories.
 
 A run folder holds the frozen manifest, one record per trial with evidence digests, and a summary. The runner prints the summary digest. Store that digest elsewhere, because someone who can edit the whole folder can also rewrite the summary.
 
@@ -64,6 +64,7 @@ The files themselves can mention older commits, name the change or describe how 
 - If the runner itself is killed or loses Docker, its containers and volumes can remain. Find them with the label `banking-lab.trial-run=RUN_ID`, where RUN_ID is the name of the run folder.
 - A slow host still slows the candidate down after it starts. Compare the recorded times between arms.
 - The probe searches the first 8 MB of each file. It tests the paths it knows and cannot prove that no other path exists.
+- The history check for Brain trusts the parent records in the local clone. The staged contents do not depend on it, because they are checked against the pinned ID.
 - The canary catches copied keys, not paraphrased or encoded answers. The runner cannot tell whether a staged file gives the answer away in other words.
 - A live agent needs a model connection, credentials outside the container and spending limits. None of these exist here. Adding them opens the network boundary and needs new tests and owner approval.
 - The scripted arms prove that staging and scoring work. Their scores say nothing about a skill.

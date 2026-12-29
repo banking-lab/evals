@@ -10,7 +10,7 @@ brain_anchor=4c17017e672965f95253c5103e728252fe9d2852
 brain_git() {
   env -i PATH="$PATH" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
     GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 \
-    GIT_GRAFT_FILE=/dev/null git -C "$brain" "$@"
+    GIT_GRAFT_FILE=/dev/null git -c advice.graftFileDeprecated=false -C "$brain" "$@"
 }
 case "$(brain_git config --local --get-all remote.origin.url)" in
   https://github.com/banking-lab/brain|https://github.com/banking-lab/brain.git|\
