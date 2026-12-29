@@ -7,7 +7,7 @@ from pathlib import Path
 
 MARK = "BLCANARY-"
 KINDS = {"clean", "defective"}
-CANDIDATE_FAULTS = {"agent_error", "timeout", "output_limit"}
+CANDIDATE_FAULTS = {"agent_error", "timeout", "output_limit", "memory_limit", "cleanup_blocked"}
 
 
 class GradeError(Exception):
@@ -85,7 +85,11 @@ def grade(folder, key_path):
         raise GradeError(f"Unplanned trials: {sorted(unplanned)}")
     trials = []
     for row in roster:
-        result, reason, label = verdict(folder, row, digest(raw), summary["records"].get(row["id"]), key)
+        try:
+            result, reason, label = verdict(folder, row, digest(raw),
+                                            summary["records"].get(row["id"]), key)
+        except Exception as error:  # One bad record must never hide the other verdicts.
+            result, reason, label = "invalid", f"could not be graded: {error!r}", None
         trials.append(dict(id=row["id"], case=row["case"], arm=row["arm"], repeat=row["repeat"],
                            verdict=result, reason=reason, label=label))
     arms = list(manifest["plan"]["arms"])
@@ -100,7 +104,7 @@ def grade(folder, key_path):
             planned=len(rows), attempted=len(rows) - count["missing"] - sum(
                 t["reason"] == "The run was interrupted earlier" for t in rows),
             valid=len(scorable), **{k: count[k] for k in
-                                    ("pass", "fail", "cancelled", "invalid", "missing")},
+                                    ("pass", "fail", "inconclusive", "cancelled", "invalid", "missing")},
             detections=[sum(t["verdict"] == "pass" for t in kind["defective"]), len(kind["defective"])],
             # A clean draft without an answer is a failure, not a false alarm.
             false_alarms=[sum(t["verdict"] == "fail" and t["label"] is not None

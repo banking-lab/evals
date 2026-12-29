@@ -75,6 +75,114 @@ def detached_children_are_stopped():
     expect(result["status"] == "completed" and "tick" in result["artifacts"], result)
 
 
+def nothing_runs_during_collection():
+    """Look at the container itself, because kept files cannot show that a process ended."""
+    seen, collect = [], runner.collect
+
+    def watch(container, limits):
+        seen.append(runner.docker("top", container, "-eo", "pid,args").decode())
+        return collect(container, limits)
+    spin = "import os, time\nif os.fork() == 0:\n    for fd in range(3): os.close(fd)\n    time.sleep(60)\n"
+    with mock.patch.object(runner, "collect", watch):
+        agent(spin)
+        agent(spin + "time.sleep(60)", seconds=1)
+        agent(spin + "while True: print('x' * 1000)")
+    expect(len(seen) == 3 and all(len(s.splitlines()) == 2 and "sleep infinity" in s for s in seen), seen)
+
+
+def host_stop_is_not_blamed_on_the_candidate():
+    collect = runner.collect
+
+    def stopped(container, limits):
+        result = collect(container, limits)
+        runner.docker("kill", container)
+        return result
+    with mock.patch.object(runner, "collect", stopped), rejects(runner.RunnerFault, "container stopped"):
+        agent("print('fine')")
+
+
+# Fills shared memory without holding it, so the kernel ends the container's first process instead.
+MEMORY_ATTACK = r"""
+static long call(long n, long a, long b, long c) {
+  long r;
+  __asm__ volatile("syscall" : "=a"(r) : "a"(n), "D"(a), "S"(b), "d"(c) : "rcx", "r11", "memory");
+  return r;
+}
+void _start(void) {
+  for (;;) {
+    long id = call(29, 0, 1 << 16, 01600);              /* shmget */
+    if (id < 0) continue;
+    long at = call(30, id, 0, 0);                       /* shmat */
+    if (at < 0 && at > -4096) continue;
+    for (int i = 0; i < 1 << 16; i += 4096) ((volatile char *)at)[i] = 1;
+    call(67, at, 0, 0);                                 /* shmdt */
+  }
+}
+"""
+DODGES = dict(
+    freeze_again="import os\nwhile True:\n    try: os.kill(-1, 19)\n    except OSError: pass\n",
+    freeze="import os\nwhile True:\n    try: os.kill(-1, 19)\n    except OSError: pass\n",
+    kill="import os\nwhile True:\n    try: os.kill(-1, 9)\n    except OSError: pass\n",
+    memory="import os\nf = os.memfd_create('t', 0)\nos.write(f, open('/input/attack', 'rb').read())\n"
+           "os.execv(f'/proc/self/fd/{f}', ['t'])\n",
+    name="open(b'/work/\\xff', 'w').close()\n",
+    honest="",
+)
+
+
+def no_candidate_escapes_a_verdict():
+    """Each attack must fail or be graded, while its neighbors still get their verdicts."""
+    with tempfile.TemporaryDirectory() as folder:
+        base = Path(folder)
+        (base / "attack.c").write_text(MEMORY_ATTACK)
+        subprocess.run(["cc", "-O1", "-static", "-nostdlib", "-fno-stack-protector", "-o",
+                        str(base / "attack"), str(base / "attack.c")], check=True, capture_output=True)
+        (base / "agent.py").write_text(
+            "exec(open('/input/task.py').read())\nopen('/work/answer.json', 'w').write('{\"label\": \"ok\"}')\n")
+        for name, code in DODGES.items():
+            (base / f"{name}.py").write_text(code)
+        (base / "plan.json").write_text(json.dumps({
+            **plan, "agent": {"files": {"agent.py": "agent.py", "attack": "attack"},
+                              "command": plan["agent"]["command"]},
+            "limits": {**LIMITS, "seconds": 3}, "repeats": 1, "arms": {"only": {}},
+            "cases": {name: {"task.py": f"{name}.py"} for name in DODGES}}))
+        (base / "key.json").write_text(json.dumps(dict(canary="BLCANARY-synthetic-dodge", cases={
+            name: dict(expected="ok", kind="defective") for name in DODGES})))
+        done = subprocess.run(command(base / "plan.json", base / "out"), capture_output=True, text=True)
+        expect(done.returncode == 0, done.stderr)
+        run, = (base / "out").iterdir()
+        report = grader.grade(run, base / "key.json")
+        found = {t["case"]: (t["verdict"], t["reason"]) for t in report["trials"]}
+        expect(found == dict(freeze=("fail", "cleanup_blocked"),
+                             freeze_again=("fail", "cleanup_blocked"), kill=("fail", "cleanup_blocked"),
+                             memory=("fail", "memory_limit"), name=("pass", "expected label"),
+                             honest=("pass", "expected label")), found)
+
+
+def runner_crash_keeps_the_roster():
+    results = iter([ValueError("bug"), *[dict(status="completed", artifacts={
+        "answer.json": b'{"label": "consistent"}'})] * 11])
+
+    def fake(*_):
+        result = next(results)
+        if isinstance(result, Exception):
+            raise result
+        return dict(result)
+    with tempfile.TemporaryDirectory() as folder, mock.patch.object(runner, "run_container", fake), \
+            mock.patch.object(runner, "check_isolation", return_value={}):
+        run, summary = runner.run_batch(public / "plan.json", folder)
+        report = grader.grade(run, public / "key.json")
+        verdicts = [t["verdict"] for t in report["trials"]]
+        expect(verdicts[0] == "invalid" and len(summary["records"]) == 12, verdicts)
+        expect("missing" not in verdicts and "ValueError" in summary["fault"], summary["fault"])
+        # A grader crash on one record is contained in the same way.
+        read, target = json.loads, (run / "t002/record.json").read_bytes()
+        with mock.patch.object(grader.json, "loads",
+                               lambda data: 1 / 0 if data == target else read(data)):
+            verdicts = [t["verdict"] for t in grader.grade(run, public / "key.json")["trials"]]
+        expect(verdicts[1] == "invalid" and verdicts[2] in ("pass", "fail"), verdicts)
+
+
 def inputs_and_first_process_are_protected():
     result = agent("import os, json\n"
                    "out = {}\n"
@@ -300,13 +408,14 @@ def interruption_is_recorded():
         expect(not left, left)
 
 
-PARALLEL = [batch_and_tampering, failures_stay_visible, interruption_is_recorded, exit_codes_are_kept,
+PARALLEL = [batch_and_tampering, no_candidate_escapes_a_verdict, failures_stay_visible, interruption_is_recorded, exit_codes_are_kept,
             timeout_keeps_partial_work, output_is_capped, detached_children_are_stopped,
             inputs_and_first_process_are_protected, workspace_is_capped, memory_is_capped,
             hostile_artifacts_are_rejected, containers_start_fresh]
 # These patch the runner in this process, or use up a host-wide process allowance.
 SERIAL = [unsafe_plans_are_refused, weak_container_is_refused, probe_sees_a_weak_container,
-          blind_probe_is_refused, fork_bomb_is_contained]
+          blind_probe_is_refused, nothing_runs_during_collection,
+          host_stop_is_not_blamed_on_the_candidate, runner_crash_keeps_the_roster, fork_bomb_is_contained]
 
 
 def attempt(check):

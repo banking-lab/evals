@@ -3,6 +3,7 @@
 The runner never reads an answer key. grade.py does that after the containers are gone.
 """
 import argparse
+import contextlib
 import hashlib
 import io
 import itertools
@@ -27,6 +28,9 @@ STAGER, AGENT = "10000:10000", "10001:10001"
 LIMIT_KEYS = {"seconds", "memory_mb", "workspace_mb", "output_kb"}
 MAX_FILES = 1000
 DOCKER_TIMEOUT = 60
+SWEEP_TIMEOUT = 15
+# Docker reads its client settings from here. The folder stays empty, private and unpredictable.
+NO_CONFIG = tempfile.TemporaryDirectory(prefix="trial-docker-")
 SECURITY = ["--network=none", "--read-only", "--cap-drop=ALL", "--ipc=none",
             "--security-opt=no-new-privileges", "--pids-limit=128", "--ulimit=core=0:0",
             "--ulimit=msgqueue=0:0", "--dns=127.0.0.1", "--dns-search=."]
@@ -41,6 +45,10 @@ class PlanError(Exception):
 
 class RunnerFault(Exception):
     """The runner or its isolation failed. The trial says nothing about the candidate."""
+
+
+class DockerTimeout(RunnerFault):
+    """Docker did not answer in time."""
 
 
 def digest(data):
@@ -58,15 +66,16 @@ def docker_env():
     host = os.environ.get("DOCKER_HOST", "unix:///var/run/docker.sock")
     if not host.startswith("unix://"):
         raise PlanError("Only a local Docker socket is supported.")
-    config = Path(tempfile.gettempdir()) / "banking-lab-no-docker-config"
-    return {"PATH": os.environ["PATH"], "DOCKER_HOST": host, "DOCKER_CONFIG": str(config)}
+    return {"PATH": os.environ["PATH"], "DOCKER_HOST": host, "DOCKER_CONFIG": NO_CONFIG.name}
 
 
 def docker(*args, data=None, timeout=DOCKER_TIMEOUT):
     try:
         result = subprocess.run(["docker", *args], input=data, capture_output=True,
                                 env=docker_env(), timeout=timeout)
-    except (OSError, subprocess.TimeoutExpired) as error:
+    except subprocess.TimeoutExpired as error:
+        raise DockerTimeout(f"docker {args[0]}: {error}") from error
+    except OSError as error:
         raise RunnerFault(f"docker {args[0]}: {error}") from error
     if result.returncode:
         raise RunnerFault(f"docker {args[0]}: {result.stderr.decode(errors='replace').strip()}")
@@ -125,7 +134,7 @@ def load_files(base, mapping):
         if not inside(target):
             raise PlanError(f"Unsafe staged path: {target}")
         files[target] = read_source(base, source)
-        if MARK.encode() in files[target]:
+        if MARK.encode() in files[target] or MARK in target:
             raise PlanError(f"Protected marker found in staged file: {source}")
     return files
 
@@ -169,7 +178,7 @@ def capture(process, limit, overflow):
 
 
 def execute(container, user, command, seconds, limit):
-    """Run a command in the container. Return its ending, exit code and capped output."""
+    """Run a command in the container. Return its ending, exit code, capped output and cleanup result."""
     overflow = threading.Event()
     process = subprocess.Popen(
         ["docker", "exec", "--user", user, "--workdir=/work", "--env=HOME=/work",
@@ -189,7 +198,7 @@ def execute(container, user, command, seconds, limit):
     finally:
         # Every process of the candidate ends here, including detached children.
         try:
-            sweep(container)
+            cleanup = sweep(container)
         finally:
             try:
                 process.wait(timeout=10)
@@ -200,25 +209,60 @@ def execute(container, user, command, seconds, limit):
         thread.join(timeout=10)
     if ending == "exited" and overflow.is_set():
         ending = "output_limit"
-    return ending, process.returncode, bytes(kept["stdout"]), bytes(kept["stderr"])
+    return ending, process.returncode, bytes(kept["stdout"]), bytes(kept["stderr"]), cleanup
+
+
+def state(container):
+    """Return whether the container runs and whether the kernel stopped anything for memory."""
+    running, memory = docker("inspect", "--format={{.State.Running}} {{.State.OOMKilled}}",
+                             container).split()
+    return running == b"true", memory == b"true"
+
+
+def idle(container):
+    """Report whether only the first process remains."""
+    try:
+        return len(docker("top", container, "-eo", "pid", timeout=SWEEP_TIMEOUT).split()) == 2
+    except DockerTimeout:
+        raise
+    except RunnerFault:
+        if state(container)[0]:
+            raise
+        return False
 
 
 def sweep(container):
-    """Stop all candidate processes and confirm that only the idle first process remains."""
-    for _ in range(3):
-        # kill exits nonzero when there is nothing left to stop.
-        subprocess.run(["docker", "exec", "--user", AGENT, container, "kill", "-9", "-1"],
-                       capture_output=True, env=docker_env(), timeout=DOCKER_TIMEOUT)
-        if len(docker("top", container, "-eo", "pid").split()) == 2:
-            return
-        time.sleep(0.2)
-    raise RunnerFault("Candidate processes survived cleanup")
+    """Stop all candidate processes. Return "clean", "blocked" or "stopped".
+
+    The cleanup command shares the candidate's user, so a candidate can kill or freeze it.
+    A frozen command can also hang docker top. The host then stops the container, which the
+    candidate cannot prevent. That is "blocked".
+    "stopped" means that the container had already ended without the runner's help.
+    """
+    with contextlib.suppress(subprocess.TimeoutExpired, DockerTimeout):
+        for _ in range(3):
+            if idle(container):
+                return "clean"
+            if not state(container)[0]:
+                return "stopped"
+            # kill exits nonzero when there is nothing left to stop.
+            subprocess.run(["docker", "exec", "--user", AGENT, container, "kill", "-9", "-1"],
+                           capture_output=True, env=docker_env(), timeout=SWEEP_TIMEOUT)
+        if idle(container):
+            return "clean"
+    try:
+        docker("kill", container)
+    except RunnerFault:
+        if state(container)[0]:
+            raise
+        return "stopped"
+    return "blocked"
 
 
 def collect(container, limits):
     """Copy regular files out of the workspace. Treat the archive as hostile."""
     cap = (limits["workspace_mb"] + 2) << 20
-    ending, code, data, _ = execute(container, AGENT, ["tar", "-c", "-f", "-", "-C", "/work", "."],
+    ending, code, data, *_ = execute(container, AGENT, ["tar", "-c", "-f", "-", "-C", "/work", "."],
                                     DOCKER_TIMEOUT, cap)
     if ending != "exited" or code:
         return {}, [f"workspace could not be read ({ending}, exit {code})"]
@@ -231,6 +275,11 @@ def collect(container, limits):
                     break
                 name = str(PurePosixPath(entry.name))
                 if entry.isdir():
+                    continue
+                try:
+                    name.encode()
+                except UnicodeEncodeError:
+                    rejected.append(f"unreadable name {name!r}")
                     continue
                 if not entry.isreg() or not inside(name) or name in files:
                     rejected.append(f"unsafe entry {name!r}")
@@ -260,12 +309,21 @@ def run_container(image, command, files, limits, run_id):
         docker("exec", "--interactive", f"--user={STAGER}", name,
                "tar", "-x", "-f", "-", "-C", "/input", data=payload)
         clock = time.monotonic()
-        ending, code, out, err = execute(name, AGENT, [*BOUNDED, *command], limits["seconds"],
+        ending, code, out, err, cleanup = execute(name, AGENT, [*BOUNDED, *command], limits["seconds"],
                                          limits["output_kb"] << 10)
         seconds = time.monotonic() - clock
-        artifacts, rejected = collect(name, limits)
-        if docker("inspect", "--format={{.State.Running}}", name).strip() != b"true":
-            raise RunnerFault("The container stopped before evidence was collected")
+        artifacts, rejected = {}, ["workspace was lost with the container"]
+        if cleanup == "clean":
+            artifacts, rejected = collect(name, limits)
+        running, memory = state(name)
+        if cleanup == "blocked":
+            ending = "cleanup_blocked"
+        elif not running:
+            # The candidate cannot signal the first process. Using up memory is its only way to end
+            # the container. A stop for any other reason came from the host.
+            if not memory:
+                raise RunnerFault("The container stopped before evidence was collected")
+            ending = "memory_limit"
     finally:
         # Succeeds without a match, so an interrupted creation is covered too.
         docker("rm", "--force", "--volumes", name)
@@ -335,6 +393,8 @@ def load_plan(path):
     limits = plan["limits"]
     if set(limits) != LIMIT_KEYS or not all(type(v) is int and v > 0 for v in limits.values()):
         raise PlanError("Limits must be positive integers: " + ", ".join(sorted(LIMIT_KEYS)))
+    if MARK in json.dumps(plan["agent"]["command"]):
+        raise PlanError("Protected marker found in the agent command")
     if limits["memory_mb"] < 2 * limits["workspace_mb"] + 32:
         raise PlanError("Memory must leave room for a full workspace")
     if type(plan["repeats"]) is not int or plan["repeats"] < 1 or not plan["cases"] or not plan["arms"]:
@@ -422,6 +482,9 @@ def run_batch(plan_path, output):
                                            limits, run_id)
                 except RunnerFault as error:
                     result = dict(status="invalid", reason=str(error))
+                except Exception as error:  # One trial must never erase the rest of the roster.
+                    result = dict(status="invalid", reason=f"unexpected {error!r}")
+                    summary["fault"] = f"{trial['id']} ended with unexpected {error!r}"
                 except KeyboardInterrupt:
                     stop = summary["interrupted"] = True
                     result = dict(status="cancelled", reason="Interrupted while running")

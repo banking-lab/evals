@@ -6,7 +6,7 @@ The [runner](../../frameworks/trials/runner.py) gives each trial a new container
 
 ## Run it
 
-Use Linux with a local Docker daemon, Python 3.13 and make.
+Use Linux with a local Docker daemon, Python 3.13, make and a C compiler. The checks compile one small attack for x86-64.
 
 | Command | Expected result |
 |---|---|
@@ -37,6 +37,7 @@ A run folder holds the frozen manifest, one record per trial with evidence diges
 | What happened | Verdict |
 |---|---|
 | Wrong or unreadable answer, error, timeout or excess output | Fail |
+| Candidate blocks its own cleanup or uses up memory until the container ends | Fail, without artifacts |
 | Runner or isolation fault, altered evidence or leaked key | Invalid |
 | Run interrupted | Cancelled |
 | No record | Missing |
@@ -46,6 +47,7 @@ Any invalid, cancelled or missing trial withholds the comparison.
 ## Limits
 
 - Containers share the host kernel. Use a separate virtual machine without private data for an untrusted agent.
+- The probe searches the first 8 MB of each file. It tests the paths it knows and cannot prove that no other path exists.
 - The canary catches copied keys, not paraphrased or encoded answers. The runner cannot tell whether a staged file gives the answer away in other words.
 - A live agent needs a model connection, credentials outside the container and spending limits. None of these exist here. Adding them opens the network boundary and needs new tests and owner approval.
 - Plans use local files. Staging a skill from a pinned brain commit is not implemented.
