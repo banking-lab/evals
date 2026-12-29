@@ -29,6 +29,8 @@ TOKEN_NAME = "CLAUDE_CODE_OAUTH_TOKEN"
 SERVER, TOOL = "box", "mcp__box__run"
 SETTINGS = {"id", "effort", "claude_code", "max_turns", "command_seconds"}
 EFFORTS = {"low", "medium", "high", "xhigh", "max"}
+MANAGED = ("/etc/claude-code", "/Library/Application Support/ClaudeCode")  # These load whatever the flags say.
+PATIENCE = 60  # Seconds without the start of an answer that count as a fault of the API, not of the model.
 MAX_LOG = 32 << 20  # Bytes that one trial may write to its log.
 # Needed on a machine that reaches the internet through a proxy. They never enter the container.
 PROXY = ("HTTPS_PROXY", "https_proxy", "NO_PROXY", "no_proxy", "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE")
@@ -57,8 +59,17 @@ def check_settings(model):
         raise PlanError("Pin the Claude Code version")
 
 
+def check_prompt(prompt):
+    """Refuse a prompt that Claude Code would expand on the host instead of passing it on."""
+    if not isinstance(prompt, str) or not prompt.strip() or "@" in prompt or prompt.lstrip()[0] in "/!#":
+        raise PlanError("A prompt needs text without @, and may not start with /, ! or #")
+
+
 def check_program(model):
-    """Refuse to start with another version of Claude Code, because its tools could differ."""
+    """Refuse another version of Claude Code, because its tools could differ, and settings we can't turn off."""
+    found = [path for path in MANAGED if os.path.exists(path)]
+    if found:
+        raise PlanError(f"This computer has managed Claude Code settings: {found[0]}")
     try:
         done = subprocess.run([PROGRAM, "--version"], capture_output=True, text=True, timeout=60,
                               env=dict(PATH=os.environ["PATH"], HOME="/nonexistent"))
@@ -71,9 +82,7 @@ def check_program(model):
 def take_account():
     """Take the token out of the environment, so that no other child process can inherit it."""
     token = os.environ.pop(TOKEN_NAME, "").strip()
-    if not token:
-        raise PlanError(f"Set {TOKEN_NAME} to run a model. Create it with claude setup-token.")
-    return Account(token)
+    return Account(token) if token else None
 
 
 class Conversation:
@@ -86,6 +95,8 @@ class Conversation:
         self.asked, self.ran, self.refused = 0, 0, []
         self.command_seconds, self.gone, self.fault, self.over = 0.0, None, None, False
         self.checked, self.final = threading.Event(), None
+        self.waiting = None  # When the model was last asked, until it starts to answer.
+        self.retried, self.stop = False, None
 
     def note(self, kind, **details):
         line = json.dumps(dict(at=round(time.monotonic() - self.started, 3), kind=kind, **details)).encode() + b"\n"
@@ -131,12 +142,18 @@ class Conversation:
     def serve(self, listener, shell):
         """Answer the tool program, one command at a time."""
         def answer(line):
-            with line, self.calling:
+            with line:
                 try:
+                    line.settimeout(10)  # A silent caller must not hold up the end of the trial.
                     with line.makefile("rb") as source:
                         given = json.loads(source.readline())
-                    line.sendall(json.dumps(self.act(shell, given)).encode() + b"\n")
                 except (OSError, ValueError):
+                    return
+                try:
+                    with self.calling:
+                        text = self.act(shell, given)
+                    line.sendall(json.dumps(text).encode() + b"\n")
+                except OSError:
                     pass  # Claude Code went away. Its own ending is reported.
                 except Exception as error:
                     self.fault = f"A command could not be passed on: {error!r}"
@@ -166,6 +183,14 @@ class Conversation:
         kind = event.get("type")
         if kind == "system" and event.get("subtype") == "init":
             self.check_start(event)
+            self.waiting = time.monotonic()
+        elif kind == "system" and event.get("subtype") == "api_retry":
+            self.waiting, self.retried = self.waiting or time.monotonic(), True
+        elif kind == "stream_event":
+            self.waiting, self.retried = None, False
+            self.stop = (event["event"].get("delta") or {}).get("stop_reason") or self.stop
+        elif kind == "user":
+            self.waiting = time.monotonic()
         elif kind == "assistant":
             message = event["message"]
             if not self.checked.is_set() or event.get("parent_tool_use_id"):
@@ -189,8 +214,12 @@ class Conversation:
                 return "turn_limit"
             if event.get("stop_reason") == "refusal":
                 return "refused"
+            if self.stop in ("max_tokens", "model_context_window_exceeded"):
+                return "answer_limit"  # Claude Code reports this as an API error.
             if event["subtype"] != "success" or event["is_error"]:
                 raise RunnerFault(f"Claude Code failed: {str(event.get('result') or event['subtype'])[:300]}")
+            if not event.get("modelUsage"):
+                raise RunnerFault("Claude Code finished without asking the model")
             return "completed"
         return None
 
@@ -201,7 +230,7 @@ class Conversation:
                 "--allowedTools", TOOL, "--permission-mode", "dontAsk", "--setting-sources", "",
                 "--disable-slash-commands", "--no-chrome", "--no-session-persistence",
                 "--system-prompt", SYSTEM, "--max-turns", str(self.model["max_turns"]),
-                "--output-format", "stream-json", "--verbose"]
+                "--output-format", "stream-json", "--verbose", "--include-partial-messages"]
 
     def environment(self, home):
         """Pass nothing from the caller but the search path and proxy settings."""
@@ -258,6 +287,8 @@ class Conversation:
             if self.gone:
                 return "shell_gone"
             if time.monotonic() - self.started > self.seconds:
+                if self.waiting and (self.retried or time.monotonic() - self.waiting > PATIENCE):
+                    raise RunnerFault("The model was not answering when the time ran out")
                 return "timeout"
             try:
                 line = lines.get(timeout=0.1)
@@ -269,7 +300,8 @@ class Conversation:
                 event = json.loads(line)
             except ValueError as error:
                 raise RunnerFault("Claude Code wrote something unreadable") from error
-            self.note("event", event=event)
+            if event.get("type") != "stream_event":  # Fragments repeat what the whole message says.
+                self.note("event", event=event)
             status = self.read(event)
             if status:
                 if not self.checked.is_set():

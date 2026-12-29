@@ -302,21 +302,22 @@ def refuse_host_kill(container, since):
 
 
 class Shell:
-    """Send commands to shell.py in a container and read its signed replies.
+    """Send signed commands to shell.py in a container and read its signed replies.
 
-    The candidate can break this channel, which ends its own trial. It cannot forge a reply.
+    The candidate can write to both ends of this channel and break it, which ends its own trial. It has
+    no key, so it can neither plant a command nor forge a reply. Each reply is bound to its command.
     """
 
     def __init__(self, container, limits):
         self.process = subprocess.Popen(["docker", "start", "--attach", "--interactive", container],
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         stderr=subprocess.DEVNULL, env=docker_env())
-        self.key, self.count, self.overflow = secrets.token_bytes(32), 0, False
+        self.key, self.count, self.overflow, self.ended = secrets.token_bytes(32), 0, False, False
         self.room, self.lines = limits["output_kb"] << 10, queue.Queue()
         threading.Thread(target=self.pump, daemon=True).start()
         self.send(self.key.hex())
         try:
-            ready = self.receive(DOCKER_TIMEOUT) == "ready"
+            ready = self.receive("start", DOCKER_TIMEOUT) == "ready"
         except ShellGone as error:
             raise RunnerFault(f"The shell did not start: {error}") from error
         if not ready:
@@ -345,23 +346,28 @@ class Shell:
                 pass  # The missing reply reports it.
         threading.Thread(target=write, daemon=True).start()
 
-    def receive(self, seconds):
+    def sign(self, *parts):
+        return hmac.new(self.key, b" ".join(parts), hashlib.sha256).hexdigest()
+
+    def receive(self, asked, seconds):
         try:
             line = self.lines.get(timeout=seconds)
         except queue.Empty:
             raise ShellGone("no reply in time") from None
         if line is None:
+            self.ended = True
             raise ShellGone("too much output" if self.overflow else "the program ended")
         mark, _, body = line.partition(b" ")
-        wanted = hmac.new(self.key, b"%d %s" % (self.count, body), hashlib.sha256).hexdigest()
-        if not hmac.compare_digest(mark, wanted.encode()):
+        if not hmac.compare_digest(mark, self.sign(b"reply", asked.encode(), body).encode()):
             raise ShellGone("a reply was forged or damaged")
-        self.count += 1
         return json.loads(body)
 
     def run(self, command, seconds):
-        self.send(json.dumps(dict(command=command, seconds=seconds)))
-        return self.receive(seconds + 15)
+        body = json.dumps(dict(command=command, seconds=seconds))
+        mark = self.sign(b"run", str(self.count).encode(), body.encode())
+        self.count += 1
+        self.send(f"{mark} {body}")
+        return self.receive(mark, seconds + 15)
 
 
 def run_live(container, limits, talk):
@@ -376,6 +382,8 @@ def run_live(container, limits, talk):
             time.sleep(0.1)
             current = state(container)
         refuse_host_kill(container, since)
+        if ending == "shell_gone" and shell.ended and not shell.overflow and current["Running"]:
+            raise RunnerFault("Docker closed the connection to a running container")
         if ending == "shell_gone":
             ending = "output_limit" if shell.overflow else "memory_limit" if current["OOMKilled"] else "agent_error"
     finally:
@@ -569,6 +577,7 @@ def load_plan(path):
         raise PlanError("Unexpected or missing plan fields")
     if live:
         subscription.check_settings(plan["model"])
+        subscription.check_prompt(plan["agent"].get("prompt"))
     elif plan["agent_kind"] != "scripted":
         raise PlanError("Only scripted agents and models on a subscription are supported")
     if not re.fullmatch(r"[a-z0-9./_-]+@sha256:[0-9a-f]{64}", plan["image"]):
@@ -773,11 +782,14 @@ def main():
 
     signal.signal(signal.SIGTERM, stop)
     try:
+        account = subscription.take_account()  # First, so that no other program can inherit the token.
         plan, trials = load_plan(args.plan)
-        account = None
         if plan["agent_kind"] == "subscription":
             authorize(trials, args.approve_trials)
-            account = subscription.take_account()
+            if not account:
+                raise PlanError(f"Set {subscription.TOKEN_NAME} to run a model. Create it with claude setup-token.")
+        else:
+            account = None
         folder, summary = run_batch(args.plan, args.output, account)
     except (PlanError, RunnerFault) as error:
         raise SystemExit(f"Nothing was run. {error}")

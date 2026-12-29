@@ -40,8 +40,8 @@ A run folder holds the frozen manifest, one record per trial with evidence diges
 
 | What happened | Verdict |
 |---|---|
-| Wrong or unreadable answer, error, timeout, too many turns, refusal, excess output or excess memory | Fail |
-| Runner, Docker or isolation fault, a stop from the host, altered evidence or leaked key | Invalid |
+| Wrong or unreadable answer, error, timeout, too many turns, an answer over the model's limit, refusal, excess output or excess memory | Fail |
+| Runner, Docker, Claude Code or isolation fault, a model service that does not answer, a stop from the host, altered evidence or leaked key | Invalid |
 | Run interrupted | Cancelled |
 | No record | Missing |
 
@@ -59,7 +59,7 @@ The files themselves can mention older commits, name the change or describe how 
 
 ## Run a model on a subscription
 
-Claude Code runs on the host and the task runs in the container. The model gets one tool, `run`, which executes a command inside the container. Every built-in tool of Claude Code is turned off, and no settings, skills, instruction files or other tool servers are loaded.
+Claude Code runs on the host and the task runs in the container. The model gets one tool, `run`, which executes a command inside the container. Every built-in tool of Claude Code is turned off, and no skills, instruction files or other tool servers are loaded. The runner refuses to start on a computer with managed Claude Code settings, and refuses a prompt that Claude Code would expand from the host, such as one with `@`.
 
 | Layer | What it does |
 |---|---|
@@ -67,9 +67,9 @@ Claude Code runs on the host and the task runs in the container. The model gets 
 | Check at the start | Claude Code reports its version, model, tools, tool servers, skills and commands before the model starts. If anything differs from the plan, the trial is invalid and no command runs. |
 | Check during the trial | An answer from another model, a tool that ran on Anthropic's servers or a command that the model did not ask for makes the trial invalid. A request for another tool is refused and recorded. |
 | Container | No network, no host folders and no token, as described above. |
-| Log | The host records every command and result. The container cannot change that log or forge a reply. |
+| Log | The host records every command and result. Commands and replies are signed, so a command in the container cannot plant another one or forge a reply. |
 
-`make live` tests this with the real Claude Code program and a scripted model. It asks for 14 other tools, tries to reach host files, the internet and the token from the container, and loosens eight settings one at a time.
+`make live` tests this with the real Claude Code program and a scripted model. It asks for 14 other tools, tries to reach host files, the internet and the token from the container, tries to forge the log and loosens eight settings one at a time.
 
 To use a real model, the owner must first approve the number of trials.
 
@@ -79,9 +79,9 @@ To use a real model, the owner must first approve the number of trials.
 4. Run `python3 frameworks/trials/runner.py benchmarks/trial-isolation/model-plan.json --approve-trials 1`. This makes one trial with Haiku on a public case.
 5. Read `t001/record.json` in the run folder. The connection works if the status is `completed` and the run says that isolation is verified.
 
-The runner takes the token out of its environment, gives it only to Claude Code and searches the evidence for it afterwards. If the token appears there, the evidence is blanked and the run is void.
+The runner takes the token out of its environment, gives it only to Claude Code and searches the evidence for it in plain form afterwards. If the token appears there, the evidence is blanked and the run is void.
 
-Usage counts against the plan's limits. Anthropic says those limits [assume ordinary, individual use](https://code.claude.com/docs/en/legal-and-compliance) of Claude Code, and says that developers who build products or services should use an API key. It documents the token [for scripts](https://code.claude.com/docs/en/authentication#generate-a-long-lived-token). It gives no number for ordinary use, so keep rounds small. Checked on 2026-12-29.
+Usage counts against the plan's limits. Anthropic says those limits [assume ordinary, individual use](https://code.claude.com/docs/en/legal-and-compliance) of Claude Code, that subscription sign-in is meant for ordinary use of its own applications, and that developers who build products or services should use an API key. It documents the token [for scripts](https://code.claude.com/docs/en/authentication#generate-a-long-lived-token). It gives no number for ordinary use, so keep rounds small. Checked on 2026-12-29.
 
 ## Limits
 
@@ -95,5 +95,6 @@ Usage counts against the plan's limits. Anthropic says those limits [assume ordi
 - The canary catches copied keys, not paraphrased or encoded answers. The runner cannot tell whether a staged file gives the answer away in other words.
 - The block on other tools is a setting of Claude Code that the runner checks. It is not a separate sandbox around Claude Code. A fault in Claude Code itself could get past it, so the version is pinned.
 - Claude Code adds a short note to the conversation with the date, the host's system version and the name of an empty temporary folder. It is alike in every arm.
+- The runner cannot always tell a slow model from a stalled service. If no answer has begun for 60 seconds or a request is being retried when the time runs out, the trial is invalid. If an answer stalls halfway, it is a timeout and counts as a failure.
 - The connection limits time and turns, not tokens or money. The record keeps the token counts that Claude Code reports.
 - The scripted arms prove that staging and scoring work. Their scores say nothing about a skill.

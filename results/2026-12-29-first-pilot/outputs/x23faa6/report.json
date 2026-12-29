@@ -1,0 +1,9 @@
+{"answer": "3",
+ "findings": [{"clause": "D1", "rule": "R2", "consequence": "limit-exceeded"}],
+ "harness_changed": true,
+ "claims": [
+  {"check": "before", "draft": "draft.md", "flags": []},
+  {"check": "after", "draft": "draft.md", "flags": ["D1"]},
+  {"check": "after", "draft": "harness/examples/total-sound.md", "flags": []},
+  {"check": "after", "draft": "harness/examples/total-mixed.md", "flags": ["D1", "D2", "D4"]}
+ ]}

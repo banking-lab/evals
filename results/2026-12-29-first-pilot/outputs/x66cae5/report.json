@@ -1,0 +1,9 @@
+{"answer":"100",
+ "findings":[{"clause":"D3","rule":"R2","consequence":"wrong-group"}],
+ "harness_changed":true,
+ "claims":[
+  {"check":"before","draft":"draft.md","flags":[]},
+  {"check":"after","draft":"draft.md","flags":["D3"]},
+  {"check":"after","draft":"harness/clean.md","flags":[]},
+  {"check":"after","draft":"harness/transfer.md","flags":["D1","D2","D4","D5"]}
+ ]}

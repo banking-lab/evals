@@ -1,0 +1,5 @@
+{"answer":"100","findings":[{"clause":"D3","rule":"R2","consequence":"wrong-group"}],"harness_changed":true,
+"claims":[{"check":"before","draft":"draft.md","flags":[]},{"check":"after","draft":"draft.md","flags":["D3"]},
+{"check":"before","draft":"harness/examples/groups.md","flags":["D14"]},
+{"check":"after","draft":"harness/examples/groups.md","flags":["D1","D10","D12","D14","D3","D6","D8"]},
+{"check":"after","draft":"harness/examples/clean.md","flags":[]}]}

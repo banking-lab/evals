@@ -23,7 +23,8 @@ for path in skills:
 for name in ("CLAUDE.md", "GEMINI.md"):
     if (root / name).read_text().strip() != "@AGENTS.md":
         errors.append(f"Expected shared import in {name}")
-notes = [*root.glob("*.md"), *root.glob("docs/**/*.md"), *root.glob(".github/*.md"), *skills]
+notes = [*root.glob("*.md"), *root.glob("docs/**/*.md"), *root.glob("results/*.md"), *root.glob("results/*/README.md"),
+         *root.glob(".github/*.md"), *skills]
 for path in notes:
     for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
         if target.startswith(("https://", "http://", "#")):

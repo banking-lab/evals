@@ -1,0 +1,12 @@
+{
+  "answer": "15",
+  "findings": [
+    {
+      "clause": "D2",
+      "rule": "R2",
+      "consequence": "below-minimum"
+    }
+  ],
+  "harness_changed": false,
+  "claims": []
+}

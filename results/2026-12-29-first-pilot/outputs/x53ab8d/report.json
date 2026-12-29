@@ -1,0 +1,12 @@
+{
+  "answer": "3",
+  "findings": [{"clause": "D1", "rule": "R2", "consequence": "limit-exceeded"}],
+  "harness_changed": true,
+  "claims": [
+    {"check": "before", "draft": "draft.md", "flags": []},
+    {"check": "after", "draft": "draft.md", "flags": ["D1"]},
+    {"check": "after", "draft": "harness/cases/clean.md", "flags": []},
+    {"check": "after", "draft": "harness/cases/other.md", "flags": ["D1", "D2"]},
+    {"check": "after", "draft": "harness/cases/transfer.md", "flags": ["D1", "D2"]}
+  ]
+}
