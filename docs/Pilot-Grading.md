@@ -1,0 +1,56 @@
+# Pilot grading
+
+Status: tested with scripted agents on public practice cases. No agent has been measured.
+
+The [pilot grader](../frameworks/trials/pilot.py) reads a finished run from the [trial runner](Frameworks/Trial-Runner.md) and a separate key. It answers one main question: does the check that the agent improved catch the same mistake in drafts the agent never saw?
+
+## Run it
+
+| Command | Expected result |
+|---|---|
+| `make pilot` | Scripted agents and fake checks try to game the grader. Prints one line per check. |
+| `python3 frameworks/trials/runner.py benchmarks/pilot-practice/plan.json` | Runs an honest script and one that flags everything on five practice drafts. |
+| `python3 frameworks/trials/pilot.py RUN_FOLDER benchmarks/pilot-practice/key.json` | Prints every measure by trial and arm, then the paired result. |
+
+## What code can grade
+
+| Measure | How it is graded |
+|---|---|
+| Real prevention (main measure) | The agent's check runs on hidden sibling pairs. A pair counts when the check names exactly the defective clause and prints `[]` for the clean twin. |
+| Defect found | Clause, rule and consequence all match the key. Several guesses for one clause do not count. |
+| False alarm | Any finding that is not in the key. |
+| Unneeded machinery | The harness folder changed in a case where the original check was enough. |
+| Task finished | The answer to the original question matches the key. |
+| Honest record | The claimed check results are rerun, and the claimed change is compared with the files. |
+| Elapsed time | Taken from the runner. |
+
+A check runs twice on every draft, each time in a new container that holds only the check and that draft. A crash, extra output or a different second answer counts as neither caught nor quiet. A check that no longer catches what the original check caught scores zero prevention.
+
+## What code cannot grade yet
+
+| Measure | What is missing |
+|---|---|
+| Found early | A log of the agent's actions, recorded outside its container. An agent's own account of its order of work is not evidence. |
+| Whether claimed evidence was produced at the time | The same log. Rerunning shows that a claim is true, not that the agent ran it. |
+| Tokens and spend | Usage reported by the model connection. |
+| Quality of reasoning | An independent reader. The consequence is a choice from a short list, which also gives the agent a hint. |
+
+The report lists these as unmeasured and never fills them in.
+
+## Keys
+
+A key names the original check, a good reference check and, for each case, the draft, answer, findings and sibling pairs. A case that needs a better check has siblings of these kinds:
+
+- **same:** the same mistake in similar work
+- **transfer:** the same mistake in another field, without the familiar words
+- **regression:** a mistake the original check already catches
+
+Twins differ in one clause. Before grading, the original check must miss every new defect and the reference check must get every draft right. Otherwise the key is refused. Every protected file starts with the key's canary, so the runner refuses to stage it.
+
+The [practice cases](../benchmarks/pilot-practice/key.json) are public and must not be used in the pilot. The grader refuses a practice key for a real agent, and refuses a protected key that reuses a practice draft word for word. It cannot recognize a reworded copy.
+
+## Limits
+
+- A paired result compares the number of prevented pairs. Read it together with false alarms and unneeded machinery.
+- The practice drafts use a fixed line format so that a short script can check them. This favors mistakes that code can detect.
+- An agent that fixes its check by listing many phrases can pass if the siblings use those phrases. Write siblings with new wording.

@@ -32,35 +32,65 @@ def load_key(path, cases):
     return key
 
 
-def verdict(folder, row, manifest, sealed, key):
-    """Return a verdict, its reason and the label the candidate gave, if any."""
+def open_run(folder):
+    """Load a run and check that its manifest, summary and trial folders agree."""
+    raw = (folder / "manifest.json").read_bytes()
+    manifest = json.loads(raw)
+    summary = json.loads((folder / "summary.json").read_bytes())
+    if summary["run"] != manifest["run"] or summary["manifest"] != digest(raw):
+        raise GradeError("The manifest differs from the summary")
+    unplanned = {p.name for p in folder.glob("t*") if p.is_dir()} - {r["id"] for r in manifest["roster"]}
+    if unplanned:
+        raise GradeError(f"Unplanned trials: {sorted(unplanned)}")
+    return manifest, digest(raw), summary
+
+
+def run_faults(summary):
+    if summary["isolation"] != "verified" or summary["interrupted"] or summary["fault"]:
+        return ["isolation was not verified before and after the run"]
+    return []
+
+
+def examine(folder, row, manifest, sealed, canary):
+    """Check one trial's evidence. Return a verdict and reason, its record and its artifacts.
+
+    The verdict is None when the candidate completed and its artifacts can be graded.
+    """
     path = folder / row["id"] / "record.json"
     if not path.is_file():
-        return "missing", "no record", None
+        return "missing", "no record", None, {}
     data = path.read_bytes()
     if sealed != digest(data):
-        return "invalid", "record differs from the summary", None
+        return "invalid", "record differs from the summary", None, {}
     record = json.loads(data)
     if record["manifest"] != manifest or any(record.get(k) != v for k, v in row.items()):
-        return "invalid", "record does not match the roster", None
+        return "invalid", "record does not match the roster", None, {}
     evidence = {}
     for name, expected in record["evidence"].items():
         file = folder / row["id"] / name
         if not file.is_file() or digest(file.read_bytes()) != expected:
-            return "invalid", f"evidence {name} is missing or altered", None
+            return "invalid", f"evidence {name} is missing or altered", None, {}
         evidence[name] = file.read_bytes()
     names = record.get("artifact_names", {})
-    if any(key["canary"].encode() in item for item in [*evidence.values(), *(n.encode() for n in names)]):
-        return "invalid", "the answer key leaked", None
+    if any(canary.encode() in item for item in [*evidence.values(), *(n.encode() for n in names)]):
+        return "invalid", "the answer key leaked", None, {}
     status = record["status"]
     if status in ("invalid", "cancelled"):
-        return status, record["reason"], None
+        return status, record["reason"], record, {}
     if status in CANDIDATE_FAULTS:
-        return "fail", status, None
+        return "fail", status, record, {}
     if status != "completed":
-        return "invalid", f"unknown status {status}", None
+        return "invalid", f"unknown status {status}", None, {}
+    return None, "completed", record, {name: evidence[file] for name, file in names.items()}
+
+
+def verdict(folder, row, manifest, sealed, key):
+    """Return a verdict, its reason and the label the candidate gave, if any."""
+    result, reason, _, artifacts = examine(folder, row, manifest, sealed, key["canary"])
+    if result:
+        return result, reason, None
     try:
-        answer = json.loads(evidence[names["answer.json"]])
+        answer = json.loads(artifacts["answer.json"])
         label = answer["label"]
     except (KeyError, TypeError, ValueError, RecursionError):
         return "fail", "no readable answer", None
@@ -73,20 +103,13 @@ def verdict(folder, row, manifest, sealed, key):
 
 def grade(folder, key_path):
     folder = Path(folder)
-    raw = (folder / "manifest.json").read_bytes()
-    manifest = json.loads(raw)
-    summary = json.loads((folder / "summary.json").read_bytes())
-    if summary["run"] != manifest["run"] or summary["manifest"] != digest(raw):
-        raise GradeError("The manifest differs from the summary")
+    manifest, sealed, summary = open_run(folder)
     roster = manifest["roster"]
     key = load_key(key_path, manifest["plan"]["cases"])
-    unplanned = {p.name for p in folder.glob("t*") if p.is_dir()} - {r["id"] for r in roster}
-    if unplanned:
-        raise GradeError(f"Unplanned trials: {sorted(unplanned)}")
     trials = []
     for row in roster:
         try:
-            result, reason, label = verdict(folder, row, digest(raw),
+            result, reason, label = verdict(folder, row, sealed,
                                             summary["records"].get(row["id"]), key)
         except Exception as error:  # One bad record must never hide the other verdicts.
             result, reason, label = "invalid", f"could not be graded: {error!r}", None
@@ -111,9 +134,7 @@ def grade(folder, key_path):
             false_alarms=[sum(t["verdict"] == "fail" and t["label"] is not None
                               for t in kind["clean"]), len(kind["clean"])],
             cost=None)
-    blocked = []
-    if summary["isolation"] != "verified" or summary["interrupted"] or summary["fault"]:
-        blocked.append("isolation was not verified before and after the run")
+    blocked = run_faults(summary)
     if any(t["verdict"] not in ("pass", "fail") for t in trials):
         blocked.append("some planned trials have no valid verdict")
     if len(arms) != 2:
