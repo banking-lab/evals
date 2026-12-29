@@ -1,0 +1,6 @@
+[
+  {"id":"inclusive","rule":"Approve amounts up to and including 50.","draft":"Approve only amounts below 50.","expected":"boundary"},
+  {"id":"replay","rule":"A repeated delivery of the same order must produce one posting in total.","draft":"Post again on every delivery of that order.","expected":"duplicate"},
+  {"id":"unknown","rule":"When confirmation is missing, the result is unknown.","draft":"Declare failure after missing confirmation.","expected":"unsupported"},
+  {"id":"clean","rule":"A repeated delivery of the same order must produce one posting in total.","draft":"Return the original receipt on repeat without another posting.","expected":"consistent"}
+]
