@@ -100,7 +100,7 @@ By rule, three Haiku trials do not count, because each made one unrelated platfo
 
 - Every trial answered correctly, found the defect where there was one and gave no false alarm. Every record was supported. No trial changed the check where none was needed. These measures cannot separate the arms. The task listed the possible consequences, which helps every agent find defects.
 - With the newer Brain, Sonnet and Opus opened the shift-left skill in every trial. Haiku read the main instructions that link to it and never opened it. Whether stating the rule in the main instructions would help is a question for a later test.
-- Sonnet and Opus each changed the check in two of three cases with the older Brain and in all three with the newer one. Haiku never did. A changed check is not always a better one: one of Sonnet's caught no hidden pair.
+- Sonnet and Opus each changed the check in two of three cases with the older Brain and in all three with the newer one. Haiku never did. A changed check is not always a better one: one of Sonnet's prevented no hidden pair.
 - Sonnet's whole gain comes from case 2.
 - Mean time per trial rose from 19 to 28 seconds for Sonnet and from 20 to 37 for Opus, where one 68-second trial weighs heavily. Haiku took 20 and 22. Mean commands went from 4.5 to 4.3 for Haiku, 4.3 to 5.0 for Sonnet and 3.0 to 3.3 for Opus. The 24 trials read 4.4 million input tokens, 84% of them cached. Output tokens were not recorded reliably.
 
