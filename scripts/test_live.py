@@ -342,6 +342,15 @@ def only_checked_events_count():
         case.read(dict(type="user", message=dict(content=[dict(type="tool_result", tool_use_id=name)])))
         waits.append(case.waiting)
     expect(waits[:2] == [None, None] and waits[2], waits)
+    case.read(dict(type="stream_event", event=dict(type="message_stop")))
+    expect(case.waiting, "The end of an old message hid that the model is silent")
+    case = talk()
+    case.read(start)
+    for event in (dict(type="message_start"), dict(type="message_delta", delta=dict(stop_reason="max_tokens"))):
+        case.read(dict(type="stream_event", event=event))
+    case.read(dict(type="system", subtype="api_retry"))
+    with rejects(runner.RunnerFault, "Claude Code failed"):
+        case.read(dict(end, is_error=True, result="Connection refused"))
     case = talk()
     with mock.patch.object(case.checked, "wait", lambda _: False):
         expect(case.act(None, dict(command="true"))[1] and not case.ran, "A command ran before the check")
@@ -386,11 +395,11 @@ def a_batch_needs_approval_and_keeps_evidence():
             with mock.patch.object(sys, "argv", ["runner.py", str(path), "--output", str(folder / "runs"), *approved]), \
                     rejects(SystemExit, "--approve-trials 1"):
                 runner.main()
-        with mock.patch.dict(os.environ, {subscription.TOKEN_NAME: ""}), rejects(SystemExit, "setup-token"), \
+        with mock.patch.dict(os.environ, {subscription.SOURCE: ""}), rejects(SystemExit, "setup-token"), \
                 mock.patch.object(sys, "argv", ["runner.py", str(path), "--output", str(folder / "runs"), "--approve-trials", "1"]):
             runner.main()
-        with mock.patch.dict(os.environ, {subscription.TOKEN_NAME: TOKEN}):
-            expect(subscription.take_account().token == TOKEN and subscription.TOKEN_NAME not in os.environ, "The token stayed")
+        with mock.patch.dict(os.environ, {subscription.SOURCE: TOKEN}):
+            expect(subscription.take_account().token == TOKEN and subscription.SOURCE not in os.environ, "The token stayed")
         expect(TOKEN not in repr(subscription.Account(TOKEN)), "An account shows its token")
         with rejects(runner.PlanError, "needs an account"):
             runner.run_batch(path, folder / "runs")

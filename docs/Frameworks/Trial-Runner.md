@@ -74,7 +74,7 @@ Claude Code runs on the host and the task runs in the container. The model gets 
 To use a real model, the owner must first approve the number of trials.
 
 1. On your own computer, run `claude setup-token` and approve it in the browser. It prints a token that uses your subscription and lasts one year. Treat it like a password and never paste it into a chat, a file in this repository or a pull request.
-2. In the terminal that will run the trial, enter `read -rs CLAUDE_CODE_OAUTH_TOKEN && export CLAUDE_CODE_OAUTH_TOKEN`, paste the token and press Enter. Nothing is shown or saved.
+2. In the terminal that will run the trial, enter `read -rs EVALS_CLAUDE_TOKEN && export EVALS_CLAUDE_TOKEN`, paste the token and press Enter. Nothing is shown or saved. For a cloud session, add `EVALS_CLAUDE_TOKEN` as an environment variable in the environment's settings instead. Everyone who uses that environment, and every command in its sessions, can read it there.
 3. Run `make trial-image claude`.
 4. Run `python3 frameworks/trials/runner.py benchmarks/trial-isolation/model-plan.json --approve-trials 1`. This makes one trial with Haiku on a public case.
 5. Read `t001/record.json` in the run folder. The connection works if the status is `completed` and the run says that isolation is verified.
@@ -95,7 +95,7 @@ Usage counts against the plan's limits. Anthropic says those limits [assume ordi
 - The canary catches copied keys, not paraphrased or encoded answers. The runner cannot tell whether a staged file gives the answer away in other words.
 - The block on other tools is a setting of Claude Code that the runner checks. It is not a separate sandbox around Claude Code. A fault in Claude Code itself could get past it, so the version is pinned.
 - Claude Code adds a short note to the conversation with the date, the host's system version and the name of an empty temporary folder. It is alike in every arm.
-- The runner cannot always tell a slow model from a stalled service. If no answer has begun for 60 seconds or a request is being retried when the time runs out, the trial is invalid. If an answer stalls halfway, it is a timeout and counts as a failure.
+- The runner cannot always tell a slow model from a stalled service. If no answer has begun for 60 seconds or a request is being retried when the time runs out, the trial is invalid. If an answer stalls halfway, it is a timeout and counts as a failure. If a cut-off answer is followed by a lost connection, that can also count as a failure.
 - The runner looks for managed settings on the computer. It does not check for settings that a Team or Enterprise account sends from the server.
 - The connection limits time and turns, not tokens or money. The record keeps the token counts that Claude Code reports.
 - The scripted arms prove that staging and scoring work. Their scores say nothing about a skill.

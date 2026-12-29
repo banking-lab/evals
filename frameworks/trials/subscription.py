@@ -25,7 +25,8 @@ from errors import PlanError, RunnerFault, ShellGone
 
 HERE = Path(__file__).resolve().parent
 PROGRAM = HERE.parent / "claude/node_modules/.bin/claude"
-TOKEN_NAME = "CLAUDE_CODE_OAUTH_TOKEN"
+SOURCE = "EVALS_CLAUDE_TOKEN"  # Its own name, so that it never replaces the sign-in of the session that runs this.
+TOKEN_NAME = "CLAUDE_CODE_OAUTH_TOKEN"  # What Claude Code reads.
 SERVER, TOOL = "box", "mcp__box__run"
 SETTINGS = {"id", "effort", "claude_code", "max_turns", "command_seconds"}
 EFFORTS = {"low", "medium", "high", "xhigh", "max"}
@@ -81,7 +82,7 @@ def check_program(model):
 
 def take_account():
     """Take the token out of the environment, so that no other child process can inherit it."""
-    token = os.environ.pop(TOKEN_NAME, "").strip()
+    token = os.environ.pop(SOURCE, "").strip()
     return Account(token) if token else None
 
 
@@ -187,9 +188,8 @@ class Conversation:
         elif kind == "system" and event.get("subtype") == "api_retry":
             self.waiting, self.retried = self.waiting or time.monotonic(), True
         elif kind == "stream_event":
-            self.waiting, self.retried = None, False
-            if event["event"]["type"] == "message_start":
-                self.stop = None
+            if event["event"]["type"] == "message_start":  # Closing events can arrive after a command's result.
+                self.waiting, self.retried, self.stop = None, False, None
             self.stop = (event["event"].get("delta") or {}).get("stop_reason") or self.stop
         elif kind == "user":
             content = event["message"]["content"]
@@ -220,7 +220,8 @@ class Conversation:
                 return "turn_limit"
             if event.get("stop_reason") == "refusal":
                 return "refused"
-            if self.stop in ("max_tokens", "model_context_window_exceeded") and not event.get("api_error_status"):
+            if self.stop in ("max_tokens", "model_context_window_exceeded") \
+                    and not self.retried and not event.get("api_error_status"):
                 return "answer_limit"  # Claude Code reports this as an API error, but without a status.
             if event["subtype"] != "success" or event["is_error"]:
                 raise RunnerFault(f"Claude Code failed: {str(event.get('result') or event['subtype'])[:300]}")

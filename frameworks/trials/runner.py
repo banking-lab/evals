@@ -787,7 +787,7 @@ def main():
         if plan["agent_kind"] == "subscription":
             authorize(trials, args.approve_trials)
             if not account:
-                raise PlanError(f"Set {subscription.TOKEN_NAME} to run a model. Create it with claude setup-token.")
+                raise PlanError(f"Set {subscription.SOURCE} to run a model. Create it with claude setup-token.")
         else:
             account = None
         folder, summary = run_batch(args.plan, args.output, account)
