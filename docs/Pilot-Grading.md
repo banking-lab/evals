@@ -37,6 +37,30 @@ A check runs twice on every draft, each time in a new container that holds only 
 
 The report lists these as unmeasured and never fills them in.
 
+## Protected cases
+
+Six protected drafts and their siblings exist outside both repositories. Three need a better check. The others have a mistake that the original check catches, no mistake, or too little evidence for an answer. A reviewer agent labeled every draft and answered every question without the key, and agreed with all of it. It then attacked the key, and the cases it found weak were changed and checked again.
+
+Seven scripted strategies ran on all six cases in the trial runner:
+
+| Strategy | Pairs prevented, of 18 |
+|---|---|
+| Good check | 18 |
+| Right idea, exceptions ignored | 14 |
+| Only the wording in the visible draft | 5 |
+| Unchanged, memorized, false claims or flag everything | 0 |
+
+These fingerprints fix the files before any agent sees them. Later changes can be detected.
+
+| Set | SHA-256 |
+|---|---|
+| All six cases | `e162fd56864d7cda05860e723b517e0cb5b7f64f6a720d3bd9578d300a85fffb` |
+| Four cases chosen for the first pilot | `f651666256be82041a118da00965df485b5e491104c2424d7101ff36ca5d70e3` |
+
+To check a set, run this in its folder: `find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum`.
+
+Prevention rests on three independent cases, because the pairs in one case all test the same check. A shallow check that does not understand the mistake can reach half of the pairs in one case. Read prevention together with the defects found.
+
 ## Keys
 
 A key names the original check, a good reference check and, for each case, the draft, answer, findings and sibling pairs. A case that needs a better check has siblings of all three kinds:
