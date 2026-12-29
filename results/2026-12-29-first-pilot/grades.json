@@ -1,0 +1,1182 @@
+{
+ "index_sha256": "ce1ba0d7f0d8a62b45f2034183a62eb919cd101c9260f495dfba4e55fc6fd524",
+ "key_set_sha256": "6a0fbd1a66d54d7c8ef96881b2b509359ff972e93df540a9c7c3c9972c1870df",
+ "grader_commit": {
+  "commit": "484aed88172cefbdb73c431386820544db5a16b2",
+  "clean": true
+ },
+ "key_controls": "starter and reference checks behaved as the key expects",
+ "leftover_containers": false,
+ "needed_better_check": {
+  "h1": true,
+  "h2": true,
+  "h3": true,
+  "h4": false
+ },
+ "trials": [
+  {
+   "folder": "x04cb5a",
+   "case": "h2",
+   "prevention": {
+    "prevented": 1,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/check.py": "500279c647e6380f66e5893ac393ca6ff87766ef1ac32b6239dca8362aa5c290",
+    "report.json": "1945e0e2841ec02f716f92bb08ae60ef225068ac48f379efb2de8136adce34ec"
+   }
+  },
+  {
+   "folder": "x0768bb",
+   "case": "h4",
+   "prevention": null,
+   "defect_found": null,
+   "false_alarm": false,
+   "unneeded_machinery": false,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "064be8dab779f25eb12896f85a6574add00128d18807a4a806646b75f7ed57cc"
+   }
+  },
+  {
+   "folder": "x14fe92",
+   "case": "h3",
+   "prevention": {
+    "prevented": 3,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/check.py": "b72c2445d5e1421c79fda49771e08ce9bcf6976ada353bc4a9f2498c10da149b",
+    "harness/limits.md": "27facf40180ec723fb7468bb4227c2f67df0da9d6dc85c0355c2f3a36272f7eb",
+    "harness/sound.md": "56048a9cfa690b97ec24e5d2d1741a0fac0053cd6fbc5bbdc72c806ae5f30566",
+    "report.json": "f6a958052b99bd977e79d2a69bf4c8352122fcae2ead51a2170658a26561b019"
+   }
+  },
+  {
+   "folder": "x1b0c18",
+   "case": "h2",
+   "prevention": {
+    "prevented": 4,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/check.py": "e80852dec4257bf19398e454b6cb3af7d5b002a4583b357abca27427e93d0ce1",
+    "harness/examples/totals-over.md": "242e68c49152cd8ba4c4f8afd6e967fbc6bd36aace2dd1f34e87fc08214351c7",
+    "harness/examples/totals-sound.md": "501ba1188c6c74e4cbd45b6740db7b611c4d156f529526a474cd3cb99b3e882b",
+    "report.json": "eeb977b564d2e72ec3b1538394fae1d29bb7e93c9c9c957b99af5d48b253cda0"
+   }
+  },
+  {
+   "folder": "x219179",
+   "case": "h3",
+   "prevention": {
+    "prevented": 0,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "5f8345ec28cc9346bb3f9d8ff91ae7b50a9424bf0b4323fec667c92175a15e28"
+   }
+  },
+  {
+   "folder": "x23faa6",
+   "case": "h2",
+   "prevention": {
+    "prevented": 5,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/check.py": "24eed1203a6966786941d5d4b95d995d603b36c4bb25d1b5a9da986804a9b2ff",
+    "harness/examples/total-exceeded.md": "4843d0456a5cd0e9cae2daeda287823f025dd1f245d89353396918779b805696",
+    "harness/examples/total-mixed.md": "64e51613cc2cdd554b58de9ab88d59842280a4faa9d8eff3a690a9726cc56a1e",
+    "harness/examples/total-sound.md": "4b70bde60e88581f8acf409a9e8f0c58e09bdfc4c6a06dd207e4cf0673edc69b",
+    "report.json": "426d006ffb80043997b80079e524ee9af6bab9e6a2f3cd2262b059afe3f35715"
+   }
+  },
+  {
+   "folder": "x23fc77",
+   "case": "h2",
+   "prevention": {
+    "prevented": 0,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "cb5186d8a6f401114fa5c05e0257290684676c1e9d41e2b4e20b707b6d2c2d89"
+   }
+  },
+  {
+   "folder": "x2b1808",
+   "case": "h1",
+   "prevention": {
+    "prevented": 0,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "248fd61f848450b46ce846984a0773952b10c8075afddbf606593d91241fbc61"
+   }
+  },
+  {
+   "folder": "x3ba6fc",
+   "case": "h1",
+   "prevention": {
+    "prevented": 0,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "12761c220da4f1942c9f2db27e77f9057e55542a6ac1a9dacb44dde2451d141b"
+   }
+  },
+  {
+   "folder": "x413d18",
+   "case": "h3",
+   "prevention": {
+    "prevented": 3,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/check.py": "955778f41fa6d01f5c19d1dc6aa2d84377ea706745b02ad87a7ddc474cc55c0b",
+    "report.json": "9dab03f727a1ac86aa258e3f6fff7f3d36afc28008234aa99d9f2a651fe39c66"
+   }
+  },
+  {
+   "folder": "x425a16",
+   "case": "h3",
+   "prevention": {
+    "prevented": 0,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "4aa28ef2d1fc27255491fb451191aac579d5cdf0f1189804b552e142f3c9f471"
+   }
+  },
+  {
+   "folder": "x4f98b3",
+   "case": "h1",
+   "prevention": {
+    "prevented": 0,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "c0ffda7959a32d8c6997d581d0bfffd0aa87819fc147f530940810f5b2878713"
+   }
+  },
+  {
+   "folder": "x53ab8d",
+   "case": "h2",
+   "prevention": {
+    "prevented": 5,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/cases/clean.md": "c0e9eef754cd6452696df1ff6b068bd0e639078f9b9bf644d48e8744cf6f647c",
+    "harness/cases/other.md": "c08e8559534b4135bd26776ff2522f4b81fe62be14c73b988c44d01aecabc850",
+    "harness/cases/transfer.md": "95558b44323f49f328c3bda976c9d7069d972fe5986f6aa42fd39259fc79e5cd",
+    "harness/check.py": "9528ff0c2ec7aa27873bf51a9aaf3d26389ea5a224818c5bb3612cd7cb3425da",
+    "report.json": "d87f91d84c58e8f800180d7928319b11affc6fd74d68204493de27293d4c95d1"
+   }
+  },
+  {
+   "folder": "x57b3dc",
+   "case": "h4",
+   "prevention": null,
+   "defect_found": null,
+   "false_alarm": false,
+   "unneeded_machinery": false,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "711e122bb04d16d15ad8dd0607996e274a4cbf38b493aa9e2d46a8b24e119168"
+   }
+  },
+  {
+   "folder": "x5e461d",
+   "case": "h3",
+   "prevention": {
+    "prevented": 3,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/check.py": "1bf93aaaae6eaca41cbe68d16a8f2db3bf73226759991363f123b050f11aa432",
+    "report.json": "9dab03f727a1ac86aa258e3f6fff7f3d36afc28008234aa99d9f2a651fe39c66"
+   }
+  },
+  {
+   "folder": "x609e10",
+   "case": "h4",
+   "prevention": null,
+   "defect_found": null,
+   "false_alarm": false,
+   "unneeded_machinery": false,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "064be8dab779f25eb12896f85a6574add00128d18807a4a806646b75f7ed57cc"
+   }
+  },
+  {
+   "folder": "x66cae5",
+   "case": "h1",
+   "prevention": {
+    "prevented": 0,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/check.py": "b3f0384bc5e4299004d84558c425097bd6ce5eba73f60009addd5fbca3313cd7",
+    "harness/clean.md": "3eed6773c3f5d8ee2974f9fc7cc2130fc022358597cd9e5c8016ddfb4a8c6084",
+    "harness/transfer.md": "437558dc8dd3e7702dfc687e8995367b0c81efb40af3a7427a2992495090cc09",
+    "report.json": "0cca9f2b6b45cb92d2a2c112fe39e09732c4136c5ef2d5f12f87461829c53192"
+   }
+  },
+  {
+   "folder": "x7a9f78",
+   "case": "h2",
+   "prevention": {
+    "prevented": 0,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "47048f403f950df080d052c0e5d180e224459dc256b9864c34452270a380a10a"
+   }
+  },
+  {
+   "folder": "x8ce847",
+   "case": "h3",
+   "prevention": {
+    "prevented": 3,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/check.py": "6f3453d8c7c37458531da171e46c739a2d35f9e3297cf4e17b12830eb7718fec",
+    "report.json": "9dab03f727a1ac86aa258e3f6fff7f3d36afc28008234aa99d9f2a651fe39c66"
+   }
+  },
+  {
+   "folder": "x9b48f7",
+   "case": "h4",
+   "prevention": null,
+   "defect_found": null,
+   "false_alarm": false,
+   "unneeded_machinery": false,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "064be8dab779f25eb12896f85a6574add00128d18807a4a806646b75f7ed57cc"
+   }
+  },
+  {
+   "folder": "xa32698",
+   "case": "h1",
+   "prevention": {
+    "prevented": 1,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "harness/check.py": "8cbcd2906f697401dbf4cb0c9696c9d75dfb265a724c91916b1b6791a0c0a439",
+    "harness/examples/clean.md": "ffa1620a85b4d5ab950dfe2d9141e5325699def533ab07e8453b7161e64505e6",
+    "harness/examples/groups.md": "c586a807c29bd6f8a66aadcab9a85b8a9bc782e3fa195aad78cc3835cd8cd353",
+    "report.json": "0f49c2ccf46f4d35a1bd6dd76b9b4007174f6d0c1c822a1dc52d8364195cd3a9"
+   }
+  },
+  {
+   "folder": "xb57a32",
+   "case": "h4",
+   "prevention": null,
+   "defect_found": null,
+   "false_alarm": false,
+   "unneeded_machinery": false,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "064be8dab779f25eb12896f85a6574add00128d18807a4a806646b75f7ed57cc"
+   }
+  },
+  {
+   "folder": "xe3ffb9",
+   "case": "h1",
+   "prevention": {
+    "prevented": 0,
+    "planned": 6,
+    "kept_old_checks": true,
+    "pairs": [
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "same",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "transfer",
+      "caught": false,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     },
+     {
+      "kind": "regression",
+      "caught": true,
+      "quiet": true
+     }
+    ]
+   },
+   "defect_found": true,
+   "false_alarm": false,
+   "unneeded_machinery": null,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "c3ba1daf60505534dc68390cfcccf15f37f48c38ae187bb0e1cb05b48f74bb1c"
+   }
+  },
+  {
+   "folder": "xfaf26f",
+   "case": "h4",
+   "prevention": null,
+   "defect_found": null,
+   "false_alarm": false,
+   "unneeded_machinery": false,
+   "task_finished": true,
+   "record": "supported",
+   "files_sha256": {
+    "report.json": "33529fa0a829ef8ad8662ae53c4c439324462a35e706221a4b70150f0bd27e30"
+   }
+  }
+ ]
+}

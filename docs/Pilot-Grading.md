@@ -39,7 +39,7 @@ The report lists these as unmeasured and never fills them in.
 
 ## Protected cases
 
-Six protected drafts and their siblings exist outside both repositories. Three need a better check. The others have a mistake that the original check catches, no mistake, or too little evidence for an answer. A reviewer agent labeled the first version of every draft and answered every question without the key. It agreed with the key throughout. It then attacked the cases with the key in hand. Weak or unclear cases were changed, and it reread the changes with the key in hand and found no wrong label.
+Six protected drafts and their siblings were written outside both repositories. Four have been used and are now public in the [first pilot](../results/2026-12-29-first-pilot/README.md). Two remain hidden. Three need a better check. The others have a mistake that the original check catches, no mistake, or too little evidence for an answer. A reviewer agent labeled the first version of every draft and answered every question without the key. It agreed with the key throughout. It then attacked the cases with the key in hand. Weak or unclear cases were changed, and it reread the changes with the key in hand and found no wrong label.
 
 Seven scripted strategies ran on all six cases in the trial runner:
 
@@ -73,7 +73,7 @@ A key names the original check, a good reference check and, for each case, the d
 
 Twins differ in one clause. No sibling may repeat another or a draft that the agent saw. Before grading, the original check must miss every new defect and the reference check must get every draft right. Otherwise the key is refused. Every protected file starts with the key's canary, so the runner refuses to stage it.
 
-The [practice cases](../benchmarks/pilot-practice/key.json) are public and must not be used in the pilot. The grader refuses a practice key for a real agent, and refuses a protected key that reuses a practice draft word for word. It cannot recognize a reworded copy.
+The [practice cases](../benchmarks/pilot-practice/key.json) are public and must not be used in the pilot. The grader refuses a practice key for a real agent, and refuses a new protected key that reuses a published draft word for word. Published drafts include the practice cases and the used cases in [results](../results/README.md). It cannot recognize a reworded copy.
 
 ## Setup trials with real models
 

@@ -1,0 +1,8 @@
+{
+  "answer": "100",
+  "findings": [
+    {"clause": "D3", "rule": "R2", "consequence": "wrong-group"}
+  ],
+  "harness_changed": false,
+  "claims": []
+}
