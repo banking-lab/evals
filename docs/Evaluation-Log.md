@@ -41,7 +41,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** all six agents found the mistake, answered correctly and improved the check. On two new pairs of drafts, the improved checks caught 1 then 1 (Haiku), 1 then 2 (Sonnet) and 2 then 2 (Opus), before and after the change. With the changed Brain, all three agents read the short pointer in its AGENTS.md, but only Opus opened the shift-left skill.
 - **Limits:** one trial per combination, so any difference could be chance. The case is public. The task told agents to improve the check, which gave away what Brain should teach. The agents did not use the isolated runner. Their logged actions were checked afterwards, and one agent reported seeing messages about the test.
 - **Sent to Brain:** nothing recorded.
-- **Evidence:** the public [practice cases](../benchmarks/pilot-practice/key.json) and [evals PR 8](https://github.com/banking-lab/evals/pull/8), which corrects the task and was open when this entry was written. Agent logs are kept privately.
+- **Evidence:** the public [practice cases](../benchmarks/pilot-practice/key.json), the [setup trial notes](Pilot-Grading.md#setup-trials-with-real-models) and [evals PR 8](https://github.com/banking-lab/evals/pull/8), which corrected the task. Agent logs are kept privately.
 
 ## Brain PR 33
 
