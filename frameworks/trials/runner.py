@@ -27,6 +27,7 @@ STAGER, AGENT = "10000:10000", "10001:10001"
 LIMIT_KEYS = {"seconds", "memory_mb", "workspace_mb", "output_kb"}
 MAX_FILES = 1000
 DOCKER_TIMEOUT = 60
+UNREADABLE = 42  # Separates a hostile workspace from a failure of Docker itself.
 # Docker reads its client settings from here. The folder stays empty, private and unpredictable.
 NO_CONFIG = tempfile.TemporaryDirectory(prefix="trial-docker-")
 SECURITY = ["--network=none", "--read-only", "--cap-drop=ALL", "--ipc=none",
@@ -247,6 +248,8 @@ def run_candidate(container, limits):
                        f"--filter=container={container}", "--filter=event=kill")
         if kills.strip():
             raise RunnerFault("Something on the host stopped the candidate")
+        # Docker does not report every memory kill, so memory_limit is a best-effort label.
+        # Without it the same event is an agent_error. Both are failures.
         ending = "completed" if code == 0 else "memory_limit" if final["OOMKilled"] else "agent_error"
     return dict(status=ending, stdout=out, stderr=err, agent_seconds=round(seconds, 3),
                 exit_code=code if ending in ("completed", "agent_error") else None)
@@ -256,10 +259,14 @@ def collect(keeper, limits):
     """Copy regular files out of the workspace after the candidate has ended. Treat the archive as hostile."""
     cap = (limits["workspace_mb"] + 2) << 20
     ending, code, data, _ = supervise(
-        ["exec", "--user", AGENT, keeper, "tar", "-c", "-f", "-", "-C", "/work", "."],
+        ["exec", "--user", AGENT, "--workdir=/", keeper,
+         "sh", "-c", f"tar -c -f - -C /work . || exit {UNREADABLE}"],
         keeper, DOCKER_TIMEOUT, cap)
     if ending == "timeout" or ending == "exited" and not state(keeper)["Running"]:
         raise RunnerFault("The workspace could not be read in time")
+    if ending == "exited" and code not in (0, UNREADABLE):
+        # The candidate controls what tar sees, but not whether Docker can run it.
+        raise RunnerFault(f"The workspace could not be collected (exit {code})")
     if ending != "exited" or code:
         return {}, [f"workspace could not be read ({ending}, exit {code})"]
     files, rejected = {}, []
@@ -513,8 +520,13 @@ def run_batch(plan_path, output):
     except KeyboardInterrupt:
         summary["interrupted"] = True
     finally:
-        if remove_leftovers(run_id):
-            summary.update(isolation="unverified", fault="Containers or volumes outlived their trials")
+        try:
+            if remove_leftovers(run_id):
+                summary.update(isolation="unverified",
+                               fault="Containers or volumes outlived their trials")
+        except RunnerFault as error:
+            summary.update(isolation="unverified", fault=(
+                f"Cleanup failed. Remove containers and volumes labeled {LABEL}={run_id}. {error}"))
         summary["records"] = {p.parent.name: digest(p.read_bytes())
                               for p in sorted(folder.glob("t*/record.json"))}
         (folder / "summary.json").write_bytes(dump(summary))

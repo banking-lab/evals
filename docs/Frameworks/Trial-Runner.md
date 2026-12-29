@@ -50,6 +50,9 @@ Any invalid, cancelled or missing trial withholds the comparison.
 ## Limits
 
 - Containers share the host kernel. Use a separate virtual machine without private data for an untrusted agent.
+- A stop from the host is recognized from Docker's recent event history. If Docker restarts or is very busy, such a stop can look like an agent error.
+- Docker does not report every memory kill. The record then says `agent_error` instead of `memory_limit`. Both are failures.
+- If the runner itself is killed or loses Docker, its containers and volumes can remain. Find them with the label `banking-lab.trial-run=RUN_ID`, where RUN_ID is the name of the run folder.
 - A slow host still slows the candidate down after it starts. Compare the recorded times between arms.
 - The probe searches the first 8 MB of each file. It tests the paths it knows and cannot prove that no other path exists.
 - The canary catches copied keys, not paraphrased or encoded answers. The runner cannot tell whether a staged file gives the answer away in other words.
