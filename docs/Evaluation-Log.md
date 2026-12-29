@@ -4,6 +4,8 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-29 | [Brain PR 54](#brain-pr-54) | No | Does what it claims, review rule weaker, four findings | None yet |
+| 2026-12-29 | [Brain PR 53](#brain-pr-53) | No | Change reviewed, effect unmeasured, trial proposed | None yet |
 | 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion adopted, effect untested |
 | 2026-12-29 | [Six practice trials](#six-practice-trials) | Yes | Setup works, no result about Brain | None recorded |
 | 2026-12-29 | [Brain PR 33](#brain-pr-33) | No | Earlier findings fixed | Fixed |
@@ -26,6 +28,26 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PR 54
+
+- **Date:** 2026-12-29. **Model run:** none.
+- **Compared:** [`d8eb997dd51ef368cff548320910aa45127df688`](https://github.com/banking-lab/brain/commit/d8eb997dd51ef368cff548320910aa45127df688) with [`a42fe429d405df7d3359343e49704858b40506c5`](https://github.com/banking-lab/brain/commit/a42fe429d405df7d3359343e49704858b40506c5), [brain PR 54](https://github.com/banking-lab/brain/pull/54).
+- **Result:** no reason to revert. No local check was skipped for changed files that can be committed. The `update` command agreed with a real merge on 103 of 103 past updates and refused all 12 kinds of manual change we tried. The merge code and hosted check are unchanged, but an automatic update from main now needs a reviewer's confirmation instead of a repeated review.
+- **Limits:** one evaluator wrote the probes after reading the code. Unusual local Git settings can still make an edited merge look automatic. Whether a confirmation finds what a full review finds is unmeasured.
+- **Sent to Brain:** the list of meeting places misses ranges of IDs and rules named on unchanged lines, confirmations leave no record and two deliberate breakages passed the tests.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-54/README.md).
+
+## Brain PR 53
+
+- **Date:** 2026-12-29. **Model run:** none.
+- **Compared:** [`9f9d2edcef40d02cad66b7683c5a5f5b21783131`](https://github.com/banking-lab/brain/commit/9f9d2edcef40d02cad66b7683c5a5f5b21783131) with [`779fc5673a4f57064b612a1c46ecfd62728b9b6e`](https://github.com/banking-lab/brain/commit/779fc5673a4f57064b612a1c46ecfd62728b9b6e), [brain PR 53](https://github.com/banking-lab/brain/pull/53), by reading only.
+- **Result:** a reasonable provisional step whose effect is unknown. Brain's own test cannot separate the program from the list of events that its readers were given.
+- **Limits:** this is a review of the text. Whether the step finds more defects, how many gaps are false and what it costs need an authorized trial.
+- **Sent to Brain:** five findings on the wording, first that the skill does not ask for a count of false gaps, and a proposed trial of 16 runs, or 24 to separate the list from the program.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report and proposed trial](../results/2026-12-29-brain-pr-53/README.md).
 
 ## Pilot, 24 trials
 
