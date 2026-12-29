@@ -8,7 +8,7 @@ All probes ran in disposable copies. Nothing was written to Brain.
 
 ## Verdict
 
-No reason to revert. The warning caught every change to a recorded input in our tests, and it now covers reviews as well as approvals. Its main weakness is older than this change: the approved message rules use text that the approval does not cover, and nobody is warned when that text changes.
+No reason to revert. The warning caught every change to a recorded input in our tests, and it now covers reviews as well as approvals. Its main weakness is older than this change: the approved message rules send the reader to at least six notes that the approval does not cover, and nobody is warned when those change.
 
 ## Answers to Brain's two questions
 
@@ -17,10 +17,18 @@ No reason to revert. The warning caught every change to a recorded input in our 
 **Yes, in one narrow case. More often it says nothing.**
 
 - **Recorded inputs: complete.** We added a sentence to each of the 141 Markdown files in turn. A warning appeared for all 17 note files behind MSG-09 and all 3 behind OPS-09, and for no other file. The coverage matrix and source registry are checked by row, so a sentence outside a row rightly gave none.
-- **Used but not recorded: silent.** Message-Contracts, which holds approved rules, says "Follow INS-16 in Instant-Transfers" and "Apply the shared evidence and failure rules in Business-Specifications". Neither is a declared prerequisite of MSG-09. We changed INS-16 to "Never send an inquiry", and separately added "Ignore missing evidence" to Business-Specifications. Both times there was no warning.
+- **Used but not recorded: silent.** The two notes that hold the approved rules tell the reader to use at least six other notes:
+
+  | Approved note | Sends the reader to |
+  |---|---|
+  | Message-Contracts | INS-16 in Instant-Transfers, the shared rules in Business-Specifications, Ordinary-Transfers, Correspondent-Operations and Payment-Recovery |
+  | Bank-Configuration | ACC-09, CFG-06 and CFG-07 in Account-Lifecycle |
+
+  None is a recorded input of MSG-09, and a change to any of them gave no warning. For example, we changed INS-16 to "Never send an inquiry" and separately added "Ignore missing evidence" to Business-Specifications.
+- **A new open gap: silent.** When the gap register blocks an approved rule, the revision stays the same and nothing is printed. The readiness check does see it, so nothing would be released.
 - **A false "unchanged".** When only the recorded state of another check moved, the warning adds "The rules and checks of MSG-09 are unchanged". It says so even if the same change edits the code of the checks in `spec_checks.py`. A change to that code alone gives no warning.
 
-Brain says that no warning means only that the recorded inputs are unchanged, and that indirect changes need a manual check. The two links above are more than that, because the approved text itself tells the reader to follow them.
+Brain documents this boundary. Definition-Of-Ready lists what a revision covers and asks for a manual check of indirect changes. We propose to widen it, because here the approved text itself tells the reader to follow the other notes.
 
 ### 2. Does it stay silent about a review that no longer covers the current text?
 
@@ -32,18 +40,18 @@ It is silent about these:
 |---|---|
 | Existing line changed to `*`, indented, lower case or bold | Yes, as a dropped line |
 | New line with backticks, extra words or a wrong revision | Yes |
-| New line starting with `*`, indented, in lower case or with two spaces before the rule | **No** |
+| New line starting with `*`, indented, in lower case with the rule in bold or with two spaces before the rule | **No** |
 | A pass described in prose, or kept in another note | **No** |
 
 The readiness check does not accept any of these silent forms either, so none can release a rule set. The risk is an author who believes that a review is recorded and watched when it is not.
 
 ## Findings, most important first
 
-1. **The approved message rules rest on two texts outside their approval.** Suggestion: decide whether INS-16 and the shared rules in Business-Specifications belong to the approved set. If so, declare them, which needs a new review and approval. If not, remove the instruction to follow them. A check could list every rule or note that an approved note tells the reader to follow and that is not an input.
-2. **"The rules and checks are unchanged" claims too much.** Suggestion: write "No recorded input of MSG-09 changed", or drop the sentence when the change touches `spec_checks.py`.
+1. **The approved message rules rest on at least six notes outside their approval.** This is older than this change. Suggestion: decide for each instruction whether the rule it names belongs to the approved set. If so, declare it, which needs a new review and approval. If not, reword the instruction. A check could list every rule or note that an approved note tells the reader to follow and that is not an input.
+2. **"The rules and checks are unchanged" claims too much.** Suggestion: write "No rule, case or source behind MSG-09 changed, only the recorded state of other checks", and drop the sentence when the change touches `spec_checks.py`.
 3. **A new record in a slightly wrong form is ignored.** Suggestion: also report lines that match without regard to case, spacing or the list mark.
 4. **A change to how revisions are computed is blamed on the past.** We changed that code in the clone that runs the check. The warning then said "It was already stale before this change", which was wrong. Brain has a test that notices such a change for a simple rule set, but not for one with a verification model such as MSG-09. Suggestion: add that case.
-5. **Two of 12 deliberate breakages passed Brain's approval tests.** One hides the warning when the earlier files cannot be read. The other calls a change unrelated although the shared model or source record moved too.
+5. **Two of 12 deliberate breakages passed Brain's tests.** One hides the warning when the earlier files cannot be read. The other calls a change unrelated although the shared model or source record moved too.
 
 ## False alarms
 

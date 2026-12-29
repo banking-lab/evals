@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use two texts outside it, five findings | None yet |
+| 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | None yet |
 | 2026-12-29 | [Brain PR 54](#brain-pr-54) | No | Does what it claims, review rule weaker, five findings | None yet |
 | 2026-12-29 | [Brain PR 53](#brain-pr-53) | No | Change reviewed, effect unmeasured, trial proposed | None yet |
 | 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion adopted, effect untested |
@@ -34,9 +34,9 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-29. **Model run:** none.
 - **Compared:** [`f9552badb431204e3e5fa02af2e9e0093014c635`](https://github.com/banking-lab/brain/commit/f9552badb431204e3e5fa02af2e9e0093014c635) with [`ce155094254a57d93d98030cadd9ab268b6b3ec4`](https://github.com/banking-lab/brain/commit/ce155094254a57d93d98030cadd9ab268b6b3ec4), [brain PR 61](https://github.com/banking-lab/brain/pull/61).
-- **Result:** no reason to revert. The warning appeared for every changed note behind the two approved rule sets and for no other of 141 files. It stays silent when INS-16 or Business-Specifications changes, although the approved message rules tell the reader to follow both.
+- **Result:** no reason to revert. The warning appeared for every changed note behind the two approved rule sets and for no other of 141 files. It stays silent when at least six other notes change, although the approved message rules send the reader to them. Brain documents that boundary.
 - **Limits:** one evaluator wrote the probes after reading the code. Only two rule sets are approved, so there is little real history.
-- **Sent to Brain:** those two texts are outside the approval, "rules and checks are unchanged" can be wrong when the check code changes, new review lines in a slightly wrong form are ignored, a change to the revision code is reported as an older problem and two deliberate breakages passed the tests.
+- **Sent to Brain:** those six notes are outside the approval, "rules and checks are unchanged" can be wrong when the check code changes, new review lines in a slightly wrong form are ignored, a change to the revision code is reported as an older problem and two deliberate breakages passed the tests.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-61/README.md).
 
