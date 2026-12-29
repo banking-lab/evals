@@ -24,7 +24,7 @@ Setup installs the locked packages into separate Python 3.13 environments. Run i
 | `make controls` | Inspect prints four correct grades for known answers and one correct grade for the always-agree reviewer. |
 | `make challenge` | Eight altered copies of the Inspect fixture must be rejected. Synthetic checkers and altered cases challenge the draft scorer. |
 | `make benchmark` | Two pinned Brain draft checkers must match their recorded results, including known misses and false alarms. |
-| `make candidate` | The same, plus the lifecycle checker. |
+| `make candidate` | The same, plus the lifecycle checker and its later revision. |
 | `make trials` | Scripted hostile agents challenge the [isolated trial runner](docs/Frameworks/Trial-Runner.md). Needs local Docker. |
 | `make docs` | Verify shared instructions, skill pointers and local Markdown links. |
 
