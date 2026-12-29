@@ -38,7 +38,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-29.
 - **Compared:** Brain before [`6e380948ff8f0dacdb2a2840d15026468ce7e4b5`](https://github.com/banking-lab/brain/commit/6e380948ff8f0dacdb2a2840d15026468ce7e4b5) and after [`272888fdc533693a9e98f22c70f10d4f8238e0c5`](https://github.com/banking-lab/brain/commit/272888fdc533693a9e98f22c70f10d4f8238e0c5) its shift-left change, one trial each with `claude-haiku-5-5`, `claude-sonnet-5-6` and `claude-opus-5-6`.
-- **Result:** all six agents found the mistake, answered correctly and improved the check. On two new pairs of drafts, the improved checks caught 1 then 1 (Haiku), 1 then 2 (Sonnet) and 2 then 2 (Opus), before and after the change. With the changed Brain, all three agents read the short pointer in its AGENTS.md, but only Opus opened the shift-left skill.
+- **Result:** all six agents found the mistake, answered correctly and improved the check. On two new pairs of drafts, the improved checks caught 1 then 1 (Haiku), 1 then 2 (Sonnet) and 2 then 2 (Opus), before and after the change. With the changed Brain, all three agents read the short pointer in its AGENTS.md, but only Opus opened the shift-left skill. In two later Haiku rehearsals on another public case, with the corrected task, both agents reported the gap and left the check alone. The setup trial notes do not give their Brain commits.
 - **Limits:** one trial per combination, so any difference could be chance. The case is public. The task told agents to improve the check, which gave away what Brain should teach. The agents did not use the isolated runner. Their logged actions were checked afterwards, and one agent reported seeing messages about the test.
 - **Sent to Brain:** nothing recorded.
 - **Evidence:** the public [practice cases](../benchmarks/pilot-practice/key.json), the [setup trial notes](Pilot-Grading.md#setup-trials-with-real-models) and [evals PR 8](https://github.com/banking-lab/evals/pull/8), which corrected the task. Agent logs are kept privately.
@@ -78,7 +78,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Date:** 2026-12-29. **Model run:** none.
 - **Compared:** [`ceafb0bfa422d2f97bac92ea4f8ef7d73c5c10fd`](https://github.com/banking-lab/brain/commit/ceafb0bfa422d2f97bac92ea4f8ef7d73c5c10fd) with [`6c519e9468d92cb4098cb7b6fe1a4bfc9c7212b8`](https://github.com/banking-lab/brain/commit/6c519e9468d92cb4098cb7b6fe1a4bfc9c7212b8), [brain PR 21](https://github.com/banking-lab/brain/pull/21).
 - **Result:** no reason to revert. Sources with a missing open gap fell from 52 of 309 to 0. The merge guard was safe in 22 simulated situations.
-- **Limits:** 52 of the 86 added links point to one gap, G015, that most of these sources reach only through prerequisites, so part of the gain is noise. GitHub's answers were simulated.
+- **Limits:** 52 of the 86 added links point to one gap, G015, which those sources reach only through prerequisites, so part of the gain is noise. GitHub's answers were simulated.
 - **Sent to Brain:** separate direct gaps from prerequisites, record which sources are scans (only 1 of 188 rule reviews asked about page images) and test a merge after the branch goes stale.
 - **Brain's answer:** fixed in [brain PR 24](https://github.com/banking-lab/brain/pull/24) and rechecked in that entry.
 - **Evidence:** the pull requests above. The full report is kept privately.
