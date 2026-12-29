@@ -1,0 +1,115 @@
+# Evaluation log
+
+Every evaluation we have reported, newest first. Each entry says what was compared, what we found, what limits the result, what we told Brain and where the evidence is. An evaluation belongs here even when it found nothing or was inconclusive.
+
+| Date | Evaluation | Model run | Result | Brain follow-up |
+|---|---|---|---|---|
+| 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | **Pending** | None yet |
+| 2026-12-29 | [Six practice trials](#six-practice-trials) | Yes | Setup works, no result about Brain | None recorded |
+| 2026-12-29 | [Brain PR 33](#brain-pr-33) | No | Earlier findings fixed | Fixed |
+| 2026-12-29 | [Brain PRs 29 and 30](#brain-prs-29-and-30) | No | Do what they claim, five gaps | Fixed |
+| 2026-12-29 | [Brain PR 24](#brain-pr-24) | No | Earlier findings fixed, three gaps | Fixed, one part left as is |
+| 2026-12-29 | [Brain PR 21](#brain-pr-21) | No | Fixes the missing links, three gaps | Fixed |
+| 2026-12-29 | [Brain PR 15](#brain-pr-15) | No | Fixes all five reported failures, 12 findings | Seven fixed, two partly, three minor ones left |
+| 2026-12-29 | [Draft prompts](#draft-prompts) | No | Finds familiar wording, misses most paraphrases | Coverage added, detection unchanged |
+
+**No entry yet shows that Brain's changes make an agent or a researcher work better.** The entries without a model run test Brain's scripts and instructions only. In those, one evaluator wrote and labelled the cases, many after reading the code, so their counts show what can happen and not how often.
+
+## Add an entry
+
+An evaluation is a comparison of Brain revisions or any run with a model. Routine `make` checks do not need an entry. For a read-only request, put the proposed entry in the report instead.
+
+Whoever reports an evaluation adds it, in the same pull request as the evaluation or in one opened before the result is reported. When a trial with a model starts, add a pending entry first, so that a failed or abandoned run also stays visible.
+
+1. Add a row at the top of the table and a section below. Give the date, whether a model ran, what was compared, the result, its limits, what was sent to Brain, Brain's answer and the evidence.
+2. Give full commit SHAs, and exact model IDs when a model ran.
+3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
+4. Link public evidence. For private evidence, say only that it is kept privately. Leave out private cases, answer keys, agent transcripts and any detail that would reveal them.
+5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Pilot, 24 trials
+
+- **Date:** 2026-12-29. **Status:** pending, being graded.
+- **Compared:** Brain before [`6e380948ff8f0dacdb2a2840d15026468ce7e4b5`](https://github.com/banking-lab/brain/commit/6e380948ff8f0dacdb2a2840d15026468ce7e4b5) and after [`272888fdc533693a9e98f22c70f10d4f8238e0c5`](https://github.com/banking-lab/brain/commit/272888fdc533693a9e98f22c70f10d4f8238e0c5) its shift-left change, with a Haiku, a Sonnet and an Opus model on four protected cases, one trial per combination. The exact model IDs will be added from the trial records when grading ends.
+- **Limits:** one trial per combination shows a signal at most.
+- **Evidence:** [Pilot grading](Pilot-Grading.md) describes the grader and the fingerprints of the cases. The plan and results are kept privately until grading ends.
+
+## Six practice trials
+
+- **Date:** 2026-12-29.
+- **Compared:** Brain before [`6e380948ff8f0dacdb2a2840d15026468ce7e4b5`](https://github.com/banking-lab/brain/commit/6e380948ff8f0dacdb2a2840d15026468ce7e4b5) and after [`272888fdc533693a9e98f22c70f10d4f8238e0c5`](https://github.com/banking-lab/brain/commit/272888fdc533693a9e98f22c70f10d4f8238e0c5) its shift-left change, one trial each with `claude-haiku-5-5`, `claude-sonnet-5-6` and `claude-opus-5-6`.
+- **Result:** all six agents found the mistake, answered correctly and improved the check. On two new pairs of drafts, the improved checks caught 1 then 1 (Haiku), 1 then 2 (Sonnet) and 2 then 2 (Opus), before and after the change. With the changed Brain, all three agents read the short pointer in its AGENTS.md, but only Opus opened the shift-left skill. In two later Haiku rehearsals on another public case, with the corrected task, both agents reported the gap and left the check alone. The setup trial notes do not give their Brain commits.
+- **Limits:** one trial per combination, so any difference could be chance. The case is public. The task told agents to improve the check, which gave away what Brain should teach. The agents did not use the isolated runner. Their logged actions were checked afterwards, and one agent reported seeing messages about the test.
+- **Sent to Brain:** nothing recorded.
+- **Evidence:** the public [practice cases](../benchmarks/pilot-practice/key.json), the [setup trial notes](Pilot-Grading.md#setup-trials-with-real-models) and [evals PR 8](https://github.com/banking-lab/evals/pull/8), which corrected the task. Agent logs are kept privately.
+
+## Brain PR 33
+
+- **Date:** 2026-12-29. **Model run:** none.
+- **Compared:** [`9d58897b9d177f0850d788a4948805539084ac1b`](https://github.com/banking-lab/brain/commit/9d58897b9d177f0850d788a4948805539084ac1b) with [`632dbda928ccc9dc6321d4d0e5f4ac7a9728b63b`](https://github.com/banking-lab/brain/commit/632dbda928ccc9dc6321d4d0e5f4ac7a9728b63b), [brain PR 33](https://github.com/banking-lab/brain/pull/33).
+- **Result:** the findings on PRs 29 and 30 are resolved and there is no reason to revert. Invalid gap challenges no longer read as usable. Of 16 copied renewals, 12 were refused or named. A replay of 21 changes on main and 29 pull requests refused no challenge renewal, and refused one pull request that edited attempts in place.
+- **Limits:** we wrote and labelled the probes ourselves. Two honest edits are refused until a sentence is added.
+- **Sent to Brain:** an author's name with "(agent)" or a full stop counted as another reviewer, some ID ranges were not recognized and the instructions did not mention objected challenges.
+- **Brain's answer:** fixed in [brain PR 39](https://github.com/banking-lab/brain/pull/39). We rechecked the reported names, ranges and wording at [`e718982e29e2c88f7623fdec24c3e67de8728244`](https://github.com/banking-lab/brain/commit/e718982e29e2c88f7623fdec24c3e67de8728244), not the rest of that change.
+- **Evidence:** the pull requests above. The full report is kept privately.
+
+## Brain PRs 29 and 30
+
+- **Date:** 2026-12-29. **Model run:** none.
+- **Compared:** [`c6c158864b29a85f729e014316d267d5911257e0`](https://github.com/banking-lab/brain/commit/c6c158864b29a85f729e014316d267d5911257e0) with [`645e87e9166c3fb5d1cf21d13565d3a197a98b13`](https://github.com/banking-lab/brain/commit/645e87e9166c3fb5d1cf21d13565d3a197a98b13) ([brain PR 29](https://github.com/banking-lab/brain/pull/29)) and [`531f2cc274b6ada5bba1c1cbdcee2cba961c9f01`](https://github.com/banking-lab/brain/commit/531f2cc274b6ada5bba1c1cbdcee2cba961c9f01) ([brain PR 30](https://github.com/banking-lab/brain/pull/30)).
+- **Result:** no reason to revert. The new `changes` command hid no change in 234 valid edits. No entry was lost in 21 trial merges. All 27 unmarked PDF sources were listed.
+- **Limits:** the edits and merges were made in disposable copies, not by people working in parallel.
+- **Sent to Brain:** `changes` reported success for invalid challenges, deleted IDs could be offered again, duplicates that differ only in punctuation passed, copied revisions went unnoticed and only one of three instructions said that stale gaps block conclusions.
+- **Brain's answer:** fixed in [brain PR 33](https://github.com/banking-lab/brain/pull/33) and rechecked in that entry.
+- **Evidence:** the pull requests above. The full report is kept privately.
+
+## Brain PR 24
+
+- **Date:** 2026-12-29. **Model run:** none.
+- **Compared:** [`d5a6325f8b2c1541002ace7503256a1ca077e1e2`](https://github.com/banking-lab/brain/commit/d5a6325f8b2c1541002ace7503256a1ca077e1e2) with [`4add3424e4facac6fa871d085d575450ce25999d`](https://github.com/banking-lab/brain/commit/4add3424e4facac6fa871d085d575450ce25999d), [brain PR 24](https://github.com/banking-lab/brain/pull/24).
+- **Result:** the findings on PR 21 are resolved. All 27 expected reviews ask for page images. The lists of open gaps match a separate check of 509 keys. The merge guard behaved the same in 22 simulated situations.
+- **Limits:** GitHub's answers were simulated for the merge guard. We did not measure whether reviewers look at the page images.
+- **Sent to Brain:** nine PDF links without `.pdf` were not flagged, a check refused ordinary phrases and the "direct" label was unclear.
+- **Brain's answer:** fixed in [brain PR 30](https://github.com/banking-lab/brain/pull/30). Some ordinary wording is still refused, which we advised leaving as is.
+- **Evidence:** the pull requests above. The full report is kept privately.
+
+## Brain PR 21
+
+- **Date:** 2026-12-29. **Model run:** none.
+- **Compared:** [`ceafb0bfa422d2f97bac92ea4f8ef7d73c5c10fd`](https://github.com/banking-lab/brain/commit/ceafb0bfa422d2f97bac92ea4f8ef7d73c5c10fd) with [`6c519e9468d92cb4098cb7b6fe1a4bfc9c7212b8`](https://github.com/banking-lab/brain/commit/6c519e9468d92cb4098cb7b6fe1a4bfc9c7212b8), [brain PR 21](https://github.com/banking-lab/brain/pull/21).
+- **Result:** no reason to revert. Sources with a missing open gap fell from 52 of 309 to 0. The merge guard was safe in 22 simulated situations.
+- **Limits:** 52 of the 86 added links point to one gap, G015, which those sources reach only through prerequisites, so part of the gain is noise. GitHub's answers were simulated.
+- **Sent to Brain:** separate direct gaps from prerequisites, record which sources are scans (only 1 of 188 rule reviews asked about page images) and test a merge after the branch goes stale.
+- **Brain's answer:** fixed in [brain PR 24](https://github.com/banking-lab/brain/pull/24) and rechecked in that entry.
+- **Evidence:** the pull requests above. The full report is kept privately.
+
+## Brain PR 15
+
+- **Date:** 2026-12-29. **Model run:** none.
+- **Compared:** [`9448c70b1b123fb4ee971a3c158ec027093abfdb`](https://github.com/banking-lab/brain/commit/9448c70b1b123fb4ee971a3c158ec027093abfdb) with [`b7a09e79edac6dc2c3e68213ccbdf6718c29c6fc`](https://github.com/banking-lab/brain/commit/b7a09e79edac6dc2c3e68213ccbdf6718c29c6fc), then with the follow-up [`e7aaa8897ef5ac11b698a2c357930a1814c2c0a4`](https://github.com/banking-lab/brain/commit/e7aaa8897ef5ac11b698a2c357930a1814c2c0a4), [brain PR 15](https://github.com/banking-lab/brain/pull/15).
+- **Result:** safe to merge. All five reported failures were fixed.
+
+| Measure | Before | `b7a09e7` | `e7aaa88` |
+|---|---:|---:|---:|
+| Rules whose lookup omits rules from the same note | 177 of 178 | 0 of 178 | not reported |
+| Correct answers from a damaged index | 3 of 16 | 16 of 16 | 16 of 16 |
+| Changes without a record refused | 3 of 8 | 8 of 8 | not reported |
+| Empty or copied records refused | 0 of 11 | 7 of 11 | 10 of 11 |
+| Plausible genuine records wrongly refused | 2 of 25 | 15 of 25 | 8 of 25 |
+| Fresh genuine records accepted | not run | 5 of 15 | 15 of 15 |
+| Fresh filler records refused | not run | 7 of 15 | 10 of 15 |
+
+- **Limits:** the follow-up still refused more plausible genuine records than the original did, 8 of 25 against 2. A sentence elsewhere in Brain's START.md can still contradict its work queue unnoticed.
+- **Sent to Brain:** seven findings on `b7a09e7`, first that the handoff check refused ordinary text such as SHA-256, then that the record check accepted filler and refused genuine evidence. Five more on `e7aaa88`, of which we advised fixing two.
+- **Brain's answer:** of the first seven, five were fixed and two partly. The two we advised fixing later were fixed in the merged revision [`26310bebb0fa1c62e1d7be4c22792340167914b5`](https://github.com/banking-lab/brain/commit/26310bebb0fa1c62e1d7be4c22792340167914b5), which we confirmed. The three minor ones were left to the reviewer, as we suggested.
+- **Evidence:** the pull request above and the [draft review benchmark](../benchmarks/draft-review/README.md). Both reports are kept privately.
+
+## Draft prompts
+
+- **Date:** 2026-12-29. **Model run:** none.
+- **Compared:** Brain's draft checker at [`caa380ffda85226bc67cb1116f41c0337855f5ad`](https://github.com/banking-lab/brain/commit/caa380ffda85226bc67cb1116f41c0337855f5ad), [`6e380948ff8f0dacdb2a2840d15026468ce7e4b5`](https://github.com/banking-lab/brain/commit/6e380948ff8f0dacdb2a2840d15026468ce7e4b5), [`272888fdc533693a9e98f22c70f10d4f8238e0c5`](https://github.com/banking-lab/brain/commit/272888fdc533693a9e98f22c70f10d4f8238e0c5) and [`26310bebb0fa1c62e1d7be4c22792340167914b5`](https://github.com/banking-lab/brain/commit/26310bebb0fa1c62e1d7be4c22792340167914b5).
+- **Result:** the last two both detect 6 of 6 familiar cues and 1 of 13 paraphrases, and misfire on 10 of 12 unrelated texts. The merged revision also asks four of the five questions about every draft, at 309 words instead of 146.
+- **Limits:** the texts were written to be difficult and are public, so these are counterexamples and not failure rates. Nothing shows whether an agent acts on the questions.
+- **Sent to Brain:** harder lifecycle examples and the weakness of wording cues.
+- **Brain's answer:** [brain PR 15](https://github.com/banking-lab/brain/pull/15) asks four of the five questions about every draft. Detection by wording is unchanged.
+- **Evidence:** [results and cases](../benchmarks/draft-review/README.md), [evals PR 3](https://github.com/banking-lab/evals/pull/3) and [evals PR 5](https://github.com/banking-lab/evals/pull/5). Run `make candidate` to repeat it.
