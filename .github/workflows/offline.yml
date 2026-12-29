@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: banking-lab/brain
-          ref: 9448c70b1b123fb4ee971a3c158ec027093abfdb
+          ref: 26310bebb0fa1c62e1d7be4c22792340167914b5
           path: brain
           fetch-depth: 0
           persist-credentials: false

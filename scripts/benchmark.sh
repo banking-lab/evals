@@ -13,4 +13,5 @@ compare caa380ffda85226bc67cb1116f41c0337855f5ad
 compare 6e380948ff8f0dacdb2a2840d15026468ce7e4b5
 if [ "${1:-}" = candidate ]; then
   compare 272888fdc533693a9e98f22c70f10d4f8238e0c5
+  compare 26310bebb0fa1c62e1d7be4c22792340167914b5
 fi
