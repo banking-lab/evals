@@ -94,7 +94,8 @@ def grade(folder, key_path):
                            verdict=result, reason=reason, label=label))
     arms = list(manifest["plan"]["arms"])
     report = dict(run=manifest["run"], agent_kind=manifest["plan"]["agent_kind"],
-                  key=digest(Path(key_path).read_bytes()), trials=trials, arms={})
+                  key=digest(Path(key_path).read_bytes()), trials=trials, arms={},
+                  brain=manifest["plan"].get("brain"))
     for arm in arms:
         rows = [t for t in trials if t["arm"] == arm]
         count = Counter(t["verdict"] for t in rows)

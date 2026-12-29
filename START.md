@@ -10,7 +10,7 @@ Repository evaluations are limited to Banking Lab. Only the fixed brain adapter 
 
 NVIDIA schema checks and Inspect scripted controls run locally. The six skills are workflows for the evaluator. They do not belong in the candidate workspace. Promptfoo and Harbor are design notes only.
 
-Next proposed work is a [paired specification review experiment](docs/Experiment-Protocol.md). Consult the sibling brain’s Agent-Evaluation note for trial constraints. Start by building clean and defective synthetic drafts and a protected key. The [trial runner](docs/Frameworks/Trial-Runner.md) isolates and grades scripted agents. Run `make trials` with local Docker. A model connection and staging from pinned brain commits are still needed. No behavioral trial has run.
+Next proposed work is a [paired specification review experiment](docs/Experiment-Protocol.md). Consult the sibling brain’s Agent-Evaluation note for trial constraints. Start by building clean and defective synthetic drafts and a protected key. The [trial runner](docs/Frameworks/Trial-Runner.md) isolates and grades scripted agents. Run `make trials` with local Docker. It can give each arm its own pinned Brain commit. A model connection is still needed. No behavioral trial has run.
 
 Run `make benchmark` for the two pinned historical checkers, or `make candidate` with brain PR 13 and PR 15 available in the sibling history. See [draft review](benchmarks/draft-review/README.md) for the metrics and limits. Update the pins after a reviewed change to brain.
 

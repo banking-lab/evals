@@ -1,0 +1,1 @@
+Freeze the account during a reservation.

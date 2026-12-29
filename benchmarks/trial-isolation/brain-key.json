@@ -1,0 +1,7 @@
+{
+  "canary": "BLCANARY-public-synthetic-brain-control",
+  "cases": {
+    "c1": {"expected": "flagged", "kind": "defective"},
+    "c2": {"expected": "silent", "kind": "clean"}
+  }
+}

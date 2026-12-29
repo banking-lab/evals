@@ -1,0 +1,17 @@
+{
+  "question": "Does each arm run the same task with only its own pinned Brain commit?",
+  "agent_kind": "scripted",
+  "image": "python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "limits": {"seconds": 30, "memory_mb": 256, "workspace_mb": 16, "output_kb": 256},
+  "agent": {"files": {"agent.py": "brain_agent.py"}, "command": ["python", "-I", "-B", "/input/agent.py"]},
+  "cases": {
+    "c1": {"draft.txt": "inputs/b1-draft.txt"},
+    "c2": {"draft.txt": "inputs/b2-draft.txt"}
+  },
+  "arms": {"before": {}, "after": {}},
+  "brain": {
+    "before": "6e380948ff8f0dacdb2a2840d15026468ce7e4b5",
+    "after": "272888fdc533693a9e98f22c70f10d4f8238e0c5"
+  },
+  "repeats": 1
+}

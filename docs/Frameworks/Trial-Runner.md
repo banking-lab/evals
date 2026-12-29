@@ -6,19 +6,20 @@ The [runner](../../frameworks/trials/runner.py) gives each trial a new container
 
 ## Run it
 
-Use Linux with a local Docker daemon, Python 3.13, make and a C compiler. The checks compile one small attack for x86-64.
+Use Linux with a local Docker daemon, Python 3.13, make, a C compiler and a full Brain clone at ../brain. The checks compile one small attack for x86-64.
 
 | Command | Expected result |
 |---|---|
 | `make trials` | Pulls the pinned image if needed, attacks the runner and grader with scripted agents and prints one line per check. |
 | `python3 frameworks/trials/runner.py benchmarks/trial-isolation/plan.json` | Runs the 12 public trials and prints the run folder under runs/trials. |
 | `python3 frameworks/trials/grade.py RUN_FOLDER benchmarks/trial-isolation/key.json` | Prints verdicts, counts by arm and the paired result. Exits with an error if the comparison is withheld. |
+| `python3 frameworks/trials/runner.py benchmarks/trial-isolation/brain-plan.json` | Runs the same two tasks with Brain before and after its shift-left change. Grade it with brain-key.json. |
 
 ## What a candidate can reach
 
 | Area | Setting |
 |---|---|
-| Inputs | Only files listed in the plan, read-only at /input. Host paths, case IDs and arm names are not staged. |
+| Inputs | Only files listed in the plan and the arm's pinned Brain commit, read-only at /input. Host paths, case IDs and arm names are not staged. |
 | Workspace | A new /work held in memory with a size cap. The rest of the file system is read-only. |
 | Network | Loopback only. |
 | Rights | Unprivileged user, no capabilities, no privilege gain, Docker's default system call filter. |
@@ -32,7 +33,7 @@ The runner reads the settings back from Docker before the candidate starts. Befo
 
 A plan fixes the image digest, limits, agent, cases, arms and repeats. Unknown fields, symlinks and paths outside the plan folder are refused. The arm that goes first alternates between pairs. Every trial runs once, without retries.
 
-Each key carries a random canary that starts with `BLCANARY-`. The runner refuses to stage a file with that prefix. The grader voids a trial if the key's canary appears in its output. The [public key](../../benchmarks/trial-isolation/key.json) is a synthetic example. Keep real keys outside both repositories.
+Each key carries a random canary that starts with `BLCANARY-`. The runner refuses to stage a file with that prefix. The grader voids a trial if the key's canary appears in its output, including files the runner rejected. The [public key](../../benchmarks/trial-isolation/key.json) is a synthetic example. Keep real keys outside both repositories.
 
 A run folder holds the frozen manifest, one record per trial with evidence digests, and a summary. The runner prints the summary digest. Store that digest elsewhere, because someone who can edit the whole folder can also rewrite the summary.
 
@@ -47,6 +48,14 @@ The time limit counts from the moment Docker reports that the candidate started.
 
 Any invalid, cancelled or missing trial withholds the comparison.
 
+## Compare two Brain versions
+
+Add a `brain` field that gives every arm a full commit ID, as in the [Brain plan](../../benchmarks/trial-isolation/brain-plan.json). Each candidate finds that commit's files at /input/brain. An arm sees no Git history, no commit ID supplied by the runner, no uncommitted work and no other version.
+
+The [adapter](../../frameworks/trials/brain.sh) accepts only the sibling Brain clone and commits that descend from its pinned history. It reads Git objects, never the working tree. The runner checks the commit, every folder and every file against its Git ID. It refuses symlinks, submodules and files with a key marker. Paths and contents are staged. Executable permissions are not. Each record keeps the commit, the tree ID, the file count and a digest.
+
+The files themselves can mention older commits, name the change or describe how it was meant to work. Read both versions before writing cases, because the agent may recognize its arm from them. Brain scripts that need Git or a writable checkout do not work in a trial.
+
 ## Limits
 
 - Containers share the host kernel. Use a separate virtual machine without private data for an untrusted agent.
@@ -55,7 +64,7 @@ Any invalid, cancelled or missing trial withholds the comparison.
 - If the runner itself is killed or loses Docker, its containers and volumes can remain. Find them with the label `banking-lab.trial-run=RUN_ID`, where RUN_ID is the name of the run folder.
 - A slow host still slows the candidate down after it starts. Compare the recorded times between arms.
 - The probe searches the first 8 MB of each file. It tests the paths it knows and cannot prove that no other path exists.
+- The history check for Brain trusts the parent records in the local clone. The staged contents do not depend on it, because they are checked against the pinned ID.
 - The canary catches copied keys, not paraphrased or encoded answers. The runner cannot tell whether a staged file gives the answer away in other words.
 - A live agent needs a model connection, credentials outside the container and spending limits. None of these exist here. Adding them opens the network boundary and needs new tests and owner approval.
-- Plans use local files. Staging a skill from a pinned brain commit is not implemented.
 - The scripted arms prove that staging and scoring work. Their scores say nothing about a skill.
