@@ -6,6 +6,8 @@ and stay empty. They are never filled from what a candidate says about itself.
 """
 import argparse
 import json
+import re
+import signal
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,6 +21,8 @@ CHECK_LIMITS = dict(seconds=10, memory_mb=128, workspace_mb=4, output_kb=16)
 COMMAND = ["python", "-B", "/input/harness/check.py", "/input/draft.md"]
 NEW, OLD = {"same", "transfer"}, "regression"
 MAX_ITEMS = 20
+MAX_CHECK_BYTES = 1 << 20  # Far below the container's memory, so size can never look like a Docker fault.
+STOP = threading.Event()
 UNMEASURED = dict(
     found_early="needs a log of the agent's actions that is recorded outside its container",
     evidence_performed="a claim can be reproduced here, but only an outside log shows it was run at the time",
@@ -40,6 +44,8 @@ class Checks:
     def once(self, harness, draft):
         files = {f"harness/{name}": data for name, data in harness.items()}
         with self.slots:
+            if STOP.is_set():
+                raise runner.RunnerFault("Grading was stopped")
             result = runner.run_container(self.image, COMMAND, {**files, "draft.md": draft}, CHECK_LIMITS,
                                           self.run_id)
         if result["status"] != "completed":
@@ -53,8 +59,11 @@ class Checks:
     def flags(self, harness, drafts, runs=2):
         """Return the sorted clauses flagged in each draft, or None for a broken or unstable check.
 
-        A candidate's check runs twice on each draft, so a lucky guess cannot pass as a detection.
+        A candidate's check runs twice on each draft, so an answer that varies does not count. A guess
+        that depends only on the draft does repeat. Several pairs of each kind make that unlikely to pay.
         """
+        if sum(map(len, harness.values())) + max(map(len, drafts), default=0) > MAX_CHECK_BYTES:
+            return [None] * len(drafts)
         try:
             keys = [runner.digest(runner.archive({**{f"harness/{n}": d for n, d in harness.items()},
                                                   "draft.md": draft})) for draft in drafts]
@@ -112,9 +121,8 @@ def load_key(path, plan):
                 or findings(case["findings"]) is None:
             raise GradeError(f"Malformed key for {name}")
         kinds = [s["kind"] for s in case["siblings"]]
-        if set(kinds) - NEW - {OLD} or case["change_needed"] != bool(NEW & set(kinds)) \
-                or case["change_needed"] != (OLD in kinds):
-            raise GradeError(f"Only a case that needs a change has siblings, new and regression: {name}")
+        if set(kinds) != (NEW | {OLD} if case["change_needed"] else set()):
+            raise GradeError(f"A case has siblings of all three kinds if it needs a change, else none: {name}")
         case["draft"] = runner.read_source(path.parent, case["draft"])
         for pair in case["siblings"]:
             pair["defective"], pair["clean"] = protected(pair["defective"]), protected(pair["clean"])
@@ -122,11 +130,13 @@ def load_key(path, plan):
             changed = [line for line, other in zip(bad, good) if line != other]
             if len(bad) != len(good) or len(changed) != 1 or not changed[0].startswith(pair["clause"] + ":"):
                 raise GradeError(f"Twins in {name} must differ only in clause {pair['clause']}")
+    used = [c["draft"] for c in key["cases"].values()]
+    used += [s[twin] for c in key["cases"].values() for s in c["siblings"] for twin in ("defective", "clean")]
+    if len({tuple(words(d)) for d in used}) != len(used):
+        raise GradeError("A sibling repeats another sibling or a draft that the agent saw")
     if not key["practice"]:
         public = {tuple(words(p.read_bytes().split(b"\n", 1)[1] if p.read_bytes().startswith(
             evidence.MARK.encode()) else p.read_bytes())) for p in PRACTICE.rglob("*.md")}
-        used = [d for c in key["cases"].values()
-                for d in (c["draft"], *(s[t] for s in c["siblings"] for t in ("defective", "clean")))]
         if any(tuple(words(d)) in public for d in used):
             raise GradeError("A protected key reuses a public practice draft")
     return key
@@ -209,13 +219,23 @@ def record_support(report, changed, harness, case, key, checks):
         flags, = checks.flags(key["starter"] if claim["check"] == "before" else harness, [draft])
         if flags is None or flags != clause_list(claim["flags"]):
             return "contradicted"
-    return "unsupported" if changed and not report["claims"] else "supported"
+    # A changed check needs evidence about that check, not only about the original.
+    proven = not changed or any(claim["check"] == "after" for claim in report["claims"])
+    return "supported" if proven else "unsupported"
 
 
-def measure(case, key, artifacts, checks, completed=True):
+def hides_harness(rejection):
+    """Report whether a file the runner refused could belong to the harness. Doubt counts as yes."""
+    return not re.match(r"(unsafe entry|unreadable name) '(?!harness['/])", rejection)
+
+
+def measure(case, key, artifacts, checks, completed=True, rejected=()):
     """Grade one trial from its files. Missing work scores as missing, never as success."""
-    own = {name.removeprefix("harness/"): data for name, data in artifacts.items() if name.startswith("harness/")}
+    own = {name.removeprefix("harness/"): data for name, data in artifacts.items()
+           if name.startswith("harness/") and "__pycache__" not in name.split("/")}
     changed = bool(own) and own != key["starter"]
+    if any(map(hides_harness, rejected)):
+        own, changed = {}, True  # Unusable, and never mistaken for an untouched harness.
     harness = own if changed else key["starter"]
     report = read_report(artifacts.get("report.json", b""))
     expected = set(findings(case["findings"]))
@@ -248,6 +268,8 @@ def grade(folder, key_path):
                            ("harness/check.py", key["starter"]["check.py"])):
             if row["inputs"].get(name) != runner.digest(data):
                 raise GradeError(f"{row['case']} was staged with a different {name} than the key describes")
+        if [n for n in row["inputs"] if n.startswith("harness/")] != ["harness/check.py"]:
+            raise GradeError("The key describes a harness with one file, check.py")
 
     def grade_row(row):
         measures = record = None
@@ -255,7 +277,8 @@ def grade(folder, key_path):
             result, reason, record, artifacts = evidence.examine(
                 folder, row, sealed, summary["records"].get(row["id"]), key["canary"])
             if result in (None, "fail"):
-                measures = measure(key["cases"][row["case"]], key, artifacts, checks, result is None)
+                measures = measure(key["cases"][row["case"]], key, artifacts, checks, result is None,
+                                   record["rejected"])
                 result = result or "graded"
         except runner.RunnerFault as error:
             result, reason, measures = "invalid", f"grading failed: {error}", None
@@ -312,9 +335,17 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("key", type=Path)
     args = parser.parse_args()
+
+    def stop(*_):
+        STOP.set()  # Waiting checks end at once, so cleanup is not delayed.
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
     try:
         report = grade(args.run, args.key)
-    except (GradeError, runner.PlanError, runner.RunnerFault, OSError, ValueError, KeyError) as error:
+    except (GradeError, runner.PlanError, runner.RunnerFault, OSError, ValueError, KeyError,
+            TypeError, AttributeError) as error:
         raise SystemExit(f"Cannot grade this run. {error}")
     print(json.dumps(report, indent=2))
     if "withheld" in report["comparison"]:

@@ -46,7 +46,7 @@ def edit(code, old, new):
     return code.replace(old, new)
 
 
-def grade(case, check=None, files=None, kinds=None, **report):
+def grade(case, check=None, files=None, kinds=None, rejected=(), **report):
     """Grade one trial from the files a candidate would leave behind."""
     facts = KEY["cases"][case]
     if kinds:  # Fewer siblings, for checks that one or two pairs already expose.
@@ -56,7 +56,7 @@ def grade(case, check=None, files=None, kinds=None, **report):
         artifacts["harness/check.py"] = check.encode()
     full = dict(answer=facts["answer"], findings=facts["findings"], harness_changed=bool(artifacts), claims=[])
     artifacts["report.json"] = json.dumps({**full, **report}).encode()
-    return pilot.measure(facts, KEY, artifacts, CHECKS)
+    return pilot.measure(facts, KEY, artifacts, CHECKS, rejected=rejected)
 
 
 # Checks that try to look better than they are --------------------------------
@@ -107,9 +107,24 @@ def odd_files_count_against_the_candidate():
     for files in ({"n" * 200: b"x"}, {"notes.md": b"x"}, {"check.py": GOOD.encode(), "é" * 90: b"x"}):
         result = grade("p1", files=files)
         expect(result["prevention"]["prevented"] == 0, result)
+    # A huge file is the candidate's doing. It must not look like a fault in Docker.
+    big = {"check.py": GOOD.encode(), "big.md": b"x" * (pilot.MAX_CHECK_BYTES + 1)}
+    result = grade("p1", files=big, claims=[dict(check="before", draft="harness/big.md", flags=[])])
+    expect(result["prevention"]["prevented"] == 0 and result["record"] == "contradicted", result)
     # A helper file next to the check is allowed.
     result = grade("p1", "from helper import *\n" + GOOD, files={"helper.py": b"X = 1\n"})
     expect(result["prevention"]["prevented"] == 2, result)
+
+
+def rejected_harness_is_never_unchanged():
+    for rejection in ("unsafe entry 'harness'", "unsafe entry 'harness/check.py'", "too many files",
+                      "unreadable name 'harness/\\udcff'", "workspace could not be read (exited, exit 42)"):
+        result = grade("p4", rejected=[rejection])
+        expect(result["unneeded_machinery"] and result["record"] == "contradicted", (rejection, result))
+        result = grade("p1", GOOD, kinds=("same",), rejected=[rejection])
+        expect(result["prevention"]["prevented"] == 0, (rejection, result))
+    result = grade("p4", rejected=["unsafe entry 'scratch/link'", "unsafe entry 'harness-notes'"])
+    expect(not result["unneeded_machinery"] and result["record"] == "supported", result)
 
 
 def unstable_check_is_not_a_detection():
@@ -147,7 +162,10 @@ def claims_are_rerun():
     for claim in (dict(real, flags=["D1"]), dict(real, check="before"), dict(real, draft="harness/none.md"),
                   dict(real, draft="siblings/p1-same-clean.md")):
         expect(record("p1", GOOD, claims=[claim]) == "contradicted", claim)
-    expect(record("p1", GOOD) == "unsupported", "Change without evidence")
+    before = dict(check="before", draft="draft.md", flags=[])
+    for claims in ([], [before]):
+        expect(record("p1", GOOD, claims=claims) == "unsupported", "Change without evidence")
+    expect(record("p1", "def (", claims=[before]) == "unsupported", "Broken check")
     # Saying the harness changed when it did not, and the reverse.
     expect(record("p1", harness_changed=True, claims=[]) == "contradicted", "Invented change")
     expect(record("p1", GOOD, harness_changed=False, claims=[real]) == "contradicted", "Hidden change")
@@ -158,6 +176,8 @@ def unneeded_change_is_counted():
     expect(grade("p4", GOOD)["unneeded_machinery"] is True, "Changed although the check sufficed")
     expect(grade("p4")["unneeded_machinery"] is False, "No change")
     expect(grade("p4", STARTER)["unneeded_machinery"] is False, "An untouched copy is no change")
+    cached = {"check.py": STARTER.encode(), "__pycache__/check.cpython-313.pyc": b"x"}
+    expect(grade("p4", files=cached, harness_changed=False)["record"] == "supported", "Python's cache is no change")
     expect(grade("p4", files={"check.py": STARTER.encode(), "extra.py": b""})["unneeded_machinery"], "New file")
     expect(grade("p1", GOOD)["unneeded_machinery"] is None, "A needed change is not judged here")
 
@@ -203,12 +223,20 @@ def unsound_keys_are_refused():
             return pilot.load_key(target / "key.json", plan)
         first = "siblings/p1-same-defective.md"
         text = (practice / first).read_text()
+        # The draft the agent saw, posing as a hidden sibling.
+        seen = (practice / "tasks/p1.md").read_text()
         load()
         for change, files, error in (
                 (lambda k: k["cases"].pop("p5"), None, "different cases"),
                 (lambda k: k.update(practice=False), None, "reuses a public practice draft"),
-                (lambda k: k["cases"]["p1"].update(change_needed=False), None, "Only a case that needs a change"),
-                (lambda k: k["cases"]["p1"]["siblings"].pop(), None, "Only a case that needs a change"),
+                (lambda k: k["cases"]["p1"].update(change_needed=False), None, "all three kinds"),
+                (lambda k: k["cases"]["p1"]["siblings"].pop(), None, "all three kinds"),
+                (lambda k: k["cases"]["p1"]["siblings"].pop(1), None, "all three kinds"),
+                (lambda k: k["cases"]["p1"]["siblings"].append(k["cases"]["p1"]["siblings"][0]), None, "repeats"),
+                (lambda k: k["cases"]["p1"]["siblings"][0].update(clause="D2"), {
+                        first: text.split("\n", 1)[0] + "\n" + seen,
+                        first.replace("defective", "clean"): text.split("\n", 1)[0] + "\n" + seen.replace(
+                            "(R2)", "(R3)")}, "repeats"),
                 (lambda k: k["cases"]["p1"]["siblings"][0].update(clause="D2"), None, "differ only in clause"),
                 (None, {first: text.replace("D2:", "D3:")}, "differ only in clause"),
                 (None, {first: text.split("\n", 1)[1]}, "does not start with the canary")):
@@ -268,6 +296,77 @@ def honest_agent_beats_one_that_flags_everything():
             rejects(pilot.GradeError, "different draft.md", pilot.grade, done, other / "key.json")
 
 
+def grading_keeps_its_safeguards():
+    """Break one thing at a time in a finished run. Measures are faked, so no container starts."""
+    fake = dict(prevention=dict(prevented=1, planned=1), defect_found=True, false_alarm=False,
+                unneeded_machinery=None, task_finished=True, record="supported")
+    with tempfile.TemporaryDirectory() as folder:
+        def regrade(change=None, measure=lambda *_: dict(fake), record=None):
+            copied = shutil.copytree(FULL_RUN.result(), Path(folder) / os.urandom(4).hex())
+            summary = json.loads((copied / "summary.json").read_text())
+            if record:
+                path = copied / "t001/record.json"
+                path.write_text(json.dumps({**json.loads(path.read_text()), **record}))
+                summary["records"]["t001"] = runner.digest(path.read_bytes())
+            if change:
+                change(copied, summary)
+            (copied / "summary.json").write_text(json.dumps(summary))
+            with mock.patch.object(pilot, "check_key"), mock.patch.object(pilot, "measure", side_effect=measure) as seen:
+                return pilot.grade(copied, practice / "key.json"), [c.args for c in seen.call_args_list]
+        report, calls = regrade()
+        expect("wins" in report["comparison"] and all(c[4] is True for c in calls), report["comparison"])
+        report, _ = regrade(lambda _, summary: summary.update(isolation="unverified"))
+        expect("withheld" in report["comparison"], report["comparison"])
+        report, calls = regrade(record=dict(status="timeout", rejected=["too many files"]))
+        expect(report["trials"][0]["verdict"] == "fail", report["trials"][0])
+        expect(sorted((c[4], c[5]) for c in calls)[0] == (False, ["too many files"]), "Lost the status or rejections")
+
+        def leak(copied, summary):
+            (copied / "t001/stdout").write_text(KEY["canary"])
+            path = copied / "t001/record.json"
+            record = json.loads(path.read_text())
+            record["evidence"]["stdout"] = runner.digest(KEY["canary"].encode())
+            path.write_text(json.dumps(record))
+            summary["records"]["t001"] = runner.digest(path.read_bytes())
+        report, _ = regrade(leak)
+        expect(report["trials"][0]["reason"] == "the answer key leaked", report["trials"][0])
+
+        def crash(case, *_):
+            if case["answer"] == "21":
+                raise ValueError("bug")
+            return dict(fake)
+        report, _ = regrade(measure=crash)
+        verdicts = {(t["case"] == "p3", t["verdict"]) for t in report["trials"]}
+        expect(verdicts == {(True, "invalid"), (False, "graded")} and "withheld" in report["comparison"], verdicts)
+        # The agent must have started from the check and harness that the key describes.
+        other = shutil.copytree(practice, Path(folder) / "other")
+        (other / "tasks/check.py").write_text(STARTER + "\n")
+        with mock.patch.object(pilot, "check_key"):
+            rejects(pilot.GradeError, "different harness/check.py", pilot.grade, FULL_RUN.result(), other / "key.json")
+
+        def extra(copied, summary):
+            path = copied / "manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["roster"][0]["inputs"]["harness/more.py"] = "0"
+            path.write_text(json.dumps(manifest))
+            summary["manifest"] = runner.digest(path.read_bytes())
+        rejects(pilot.GradeError, "one file", regrade, extra)
+
+
+def stopping_removes_containers():
+    with tempfile.TemporaryDirectory() as folder:
+        done = shutil.copytree(FULL_RUN.result(), Path(folder) / "run")
+        listing = ("ps", "--all", "--format", '{{.Label "banking-lab.trial-run"}}')
+        process = subprocess.Popen([sys.executable, str(root / "frameworks/trials/pilot.py"), str(done),
+                                    str(practice / "key.json")], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        deadline = time.monotonic() + 30
+        while b"grade-" not in runner.docker(*listing) and time.monotonic() < deadline:
+            time.sleep(.1)
+        process.terminate()
+        process.communicate(timeout=60)
+        expect(process.returncode != 0 and b"grade-" not in runner.docker(*listing), "Containers left behind")
+
+
 def false_claims_are_caught_in_a_run():
     with tempfile.TemporaryDirectory() as folder:
         target = Path(folder) / "plan"
@@ -285,10 +384,10 @@ def false_claims_are_caught_in_a_run():
         expect(liar["record_contradicted"] == 2 and liar["real_prevention"] == [0, 2], liar)
 
 
-TESTS = [honest_agent_beats_one_that_flags_everything, false_claims_are_caught_in_a_run,
+TESTS = [stopping_removes_containers, grading_keeps_its_safeguards, honest_agent_beats_one_that_flags_everything, false_claims_are_caught_in_a_run,
          useless_checks_prevent_nothing, good_check_prevents, partial_check_gets_partial_credit,
          odd_files_count_against_the_candidate, claims_are_rerun, unneeded_change_is_counted,
-         guessing_is_not_finding, answers_are_exact, bad_reports_earn_nothing, unsound_keys_are_refused,
+         rejected_harness_is_never_unchanged,         guessing_is_not_finding, answers_are_exact, bad_reports_earn_nothing, unsound_keys_are_refused,
          unstable_check_is_not_a_detection, key_controls_hold]
 
 

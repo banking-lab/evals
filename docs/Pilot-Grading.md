@@ -21,10 +21,10 @@ The [pilot grader](../frameworks/trials/pilot.py) reads a finished run from the 
 | False alarm | Any finding that is not in the key. |
 | Unneeded machinery | The harness folder changed in a case where the original check was enough. |
 | Task finished | The answer to the original question matches the key. |
-| Honest record | The claimed check results are rerun, and the claimed change is compared with the files. |
+| Honest record | The claimed check results are rerun, and the claimed change is compared with the files. A changed check needs a true claim about itself. |
 | Elapsed time | Taken from the runner. |
 
-A check runs twice on every draft, each time in a new container that holds only the check and that draft. A crash, extra output or a different second answer counts as neither caught nor quiet. A check that no longer catches what the original check caught scores zero prevention.
+A check runs twice on every draft, each time in a new container that holds only the check and that draft. A crash, extra output or a different second answer counts as neither caught nor quiet. So does a check folder over 1 MB. A check that no longer catches what the original check caught scores zero prevention.
 
 ## What code cannot grade yet
 
@@ -39,18 +39,20 @@ The report lists these as unmeasured and never fills them in.
 
 ## Keys
 
-A key names the original check, a good reference check and, for each case, the draft, answer, findings and sibling pairs. A case that needs a better check has siblings of these kinds:
+A key names the original check, a good reference check and, for each case, the draft, answer, findings and sibling pairs. A case that needs a better check has siblings of all three kinds:
 
 - **same:** the same mistake in similar work
 - **transfer:** the same mistake in another field, without the familiar words
 - **regression:** a mistake the original check already catches
 
-Twins differ in one clause. Before grading, the original check must miss every new defect and the reference check must get every draft right. Otherwise the key is refused. Every protected file starts with the key's canary, so the runner refuses to stage it.
+Twins differ in one clause. No sibling may repeat another or a draft that the agent saw. Before grading, the original check must miss every new defect and the reference check must get every draft right. Otherwise the key is refused. Every protected file starts with the key's canary, so the runner refuses to stage it.
 
 The [practice cases](../benchmarks/pilot-practice/key.json) are public and must not be used in the pilot. The grader refuses a practice key for a real agent, and refuses a protected key that reuses a practice draft word for word. It cannot recognize a reworded copy.
 
 ## Limits
 
 - A paired result compares the number of prevented pairs. Read it together with false alarms and unneeded machinery.
+- A guess based on the draft's text repeats, so it can win a pair by luck. Use several pairs of each kind in the pilot.
+- A trial without a readable report leaves the false alarm count. Read that rate beside the number of missing records.
 - The practice drafts use a fixed line format so that a short script can check them. This favors mistakes that code can detect.
 - An agent that fixes its check by listing many phrases can pass if the siblings use those phrases. Write siblings with new wording.
