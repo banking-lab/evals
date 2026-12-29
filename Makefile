@@ -43,3 +43,10 @@ trials: trial-image
 .PHONY: pilot
 pilot: trial-image
 	python3 scripts/test_pilot.py
+
+.PHONY: claude live
+claude:
+	cd frameworks/claude && npm ci --no-audit --no-fund
+
+live: trial-image claude
+	python3 scripts/test_live.py

@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion sent, no answer yet |
+| 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion adopted, effect untested |
 | 2026-12-29 | [Six practice trials](#six-practice-trials) | Yes | Setup works, no result about Brain | None recorded |
 | 2026-12-29 | [Brain PR 33](#brain-pr-33) | No | Earlier findings fixed | Fixed |
 | 2026-12-29 | [Brain PRs 29 and 30](#brain-prs-29-and-30) | No | Do what they claim, five gaps | Fixed |
@@ -34,7 +34,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** similar mistakes prevented on the three cases that needed a better check, before and after the change: Haiku 0 of 18 and 0 of 18, Sonnet 4 of 18 and 8 of 18, Opus 8 of 18 and 8 of 18. All 24 trials answered correctly with no false alarm, and all 18 defects were found. With the newer Brain, Sonnet and Opus opened the shift-left skill in 8 of 8 trials and changed the check in 6 of 6 that needed it, against 4 of 6 before. One changed check prevented nothing. Haiku never opened the skill or changed the check.
 - **Limits:** one trial per combination and three relevant cases, so this is a signal at most. Sonnet's whole gain comes from one case. Isolation was checked afterwards, not enforced. Three Haiku trials are discarded because each made one unrelated platform call outside its container. The counts include them, and without them Haiku still prevents nothing.
 - **Sent to Brain:** a suggestion to state the rule in the main instructions instead of only linking to the skill, marked as untested.
-- **Brain's answer:** none yet.
+- **Brain's answer:** the main instructions now state the rule, since [`5c0c7070beeffcfcf5eba152b94d1b8737e4971b`](https://github.com/banking-lab/brain/commit/5c0c7070beeffcfcf5eba152b94d1b8737e4971b) in [brain PR 49](https://github.com/banking-lab/brain/pull/49). Its effect is untested. A [second round](Pilot-Grading.md#second-round) is prepared for that and has not run.
 - **Evidence:** [the pilot by case](Pilot-Grading.md#first-pilot) and the [results folder](../results/2026-12-29-first-pilot/README.md) with the cases, answers, task, rules, outputs and grades. Raw session logs are kept privately.
 
 ## Six practice trials

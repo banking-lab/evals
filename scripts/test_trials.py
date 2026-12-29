@@ -407,7 +407,7 @@ def unsafe_plans_are_refused():
                 (case("linked/c1-draft.txt"), "symlink"), (case("inputs"), "not a regular file"),
                 (case("inputs/c1-draft.txt", "../draft"), "Unsafe staged path"),
                 (case("inputs/c1-draft.txt", "agent.py"), "share a staged path"),
-                (dict(image="python:3.13"), "digest"), (dict(agent_kind="live"), "Only scripted"),
+                (dict(image="python:3.13"), "digest"), (dict(agent_kind="live"), "Only scripted"), (dict(agent_kind="subscription"), "plan fields"),
                 (dict(limits={**LIMITS, "seconds": 0}), "positive"), (dict(limits={**LIMITS, "workspace_mb": 64}), "leave room"), (dict(extra=1), "plan fields"))):
             target = copy_plan(Path(folder) / str(index), **changes)
             (target / "link").symlink_to("inputs/c1-draft.txt")

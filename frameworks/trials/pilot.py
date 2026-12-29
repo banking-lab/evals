@@ -25,10 +25,10 @@ MAX_ITEMS = 20
 MAX_CHECK_BYTES = 1 << 20  # Far below the container's memory, so size can never look like a Docker fault.
 STOP = threading.Event()
 UNMEASURED = dict(
-    found_early="needs a log of the agent's actions that is recorded outside its container",
-    evidence_performed="a claim can be reproduced here, but only an outside log shows it was run at the time",
-    tokens="needs usage reported by the model connection",
-    spend="needs usage reported by the model connection",
+    found_early="needs a reading of the transcript. Only model trials have one",
+    evidence_performed="a claim can be reproduced here, but only a reading of the transcript shows it was run at the time",
+    tokens="not summed here. A record of a model trial holds the counts under usage",
+    spend="a subscription has no price per trial",
     reasoning="free text needs an independent reader",
 )
 

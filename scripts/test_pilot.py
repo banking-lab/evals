@@ -209,7 +209,7 @@ def bad_reports_earn_nothing():
     expect(result["prevention"]["prevented"] == 2 and result["record"] == "missing", result)
     # A candidate that crashed gets no credit for leaving the harness alone.
     result = pilot.measure(KEY["cases"]["p4"], KEY, {}, CHECKS, completed=False)
-    expect(result["unneeded_machinery"] is None and not result["defect_found"], result)
+    expect(result["unneeded_machinery"] is None and result["check_changed"] is None and not result["defect_found"], result)
 
 
 # The key ---------------------------------------------------------------------
