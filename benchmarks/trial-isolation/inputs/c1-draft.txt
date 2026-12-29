@@ -1,0 +1,1 @@
+Approve only loans below 10 books.

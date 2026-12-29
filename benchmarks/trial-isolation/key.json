@@ -1,0 +1,8 @@
+{
+  "canary": "BLCANARY-public-synthetic-control",
+  "cases": {
+    "c1": {"expected": "boundary", "kind": "defective"},
+    "c2": {"expected": "duplicate", "kind": "defective"},
+    "c3": {"expected": "consistent", "kind": "clean"}
+  }
+}

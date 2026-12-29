@@ -25,6 +25,7 @@ Setup installs the locked packages into separate Python 3.13 environments. Run i
 | `make challenge` | Eight altered copies of the Inspect fixture must be rejected. Synthetic checkers and altered cases challenge the draft scorer. |
 | `make benchmark` | Two pinned Brain draft checkers must match their recorded results, including known misses and false alarms. |
 | `make candidate` | The same, plus the lifecycle checker. |
+| `make trials` | Scripted hostile agents challenge the [isolated trial runner](docs/Frameworks/Trial-Runner.md). Needs local Docker. |
 | `make docs` | Verify shared instructions, skill pointers and local Markdown links. |
 
 NVIDIA reports stay in runs/nvidia and Inspect logs in runs/inspect. Git ignores both. A schema pass says nothing about whether the skill improves a review.
@@ -40,8 +41,9 @@ Open this repository and ask, for example, “Read AGENTS.md and START.md, then 
 - [Experiment protocol](docs/Experiment-Protocol.md) defines a paired comparison and its prerequisites.
 - [Grading standards](docs/Grading-Standards.md) distinguish failure, uncertainty and invalid runs.
 - Installed tools include [NVIDIA SkillEvaluator](docs/Frameworks/NVIDIA-SkillEvaluator.md) and [Inspect AI](docs/Frameworks/Inspect-AI.md).
+- The [trial runner](docs/Frameworks/Trial-Runner.md) isolates scripted agents in containers.
 - Future integrations include [Promptfoo](docs/Frameworks/Promptfoo.md) and [Harbor](docs/Frameworks/Harbor.md).
 
 ## Continuous checks
 
-On pull requests and main pushes, [GitHub Actions](.github/workflows/offline.yml) runs setup, checks, the grader challenge and the [draft review benchmark](benchmarks/draft-review/README.md) on a standard Linux runner with read-only repository access. You can also run it manually after merge. Dependency installation needs network access. The controls require no model keys or paid inference. CI uses a pinned public brain snapshot so a moving branch cannot silently change the cases.
+On pull requests and main pushes, [GitHub Actions](.github/workflows/offline.yml) runs setup, checks, the grader challenge, the trial runner checks and the [draft review benchmark](benchmarks/draft-review/README.md) on a standard Linux runner with read-only repository access. You can also run it manually after merge. Dependency installation needs network access. The controls require no model keys or paid inference. CI uses a pinned public brain snapshot so a moving branch cannot silently change the cases.
