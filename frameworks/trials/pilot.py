@@ -16,7 +16,8 @@ import grade as evidence
 import runner
 from grade import GradeError
 
-PRACTICE = runner.ROOT / "benchmarks/pilot-practice"
+RESULTS = runner.ROOT / "results"  # Used cases, published after their round.
+PUBLIC = [runner.ROOT / "benchmarks", RESULTS]  # A candidate may have read anything here.
 CHECK_LIMITS = dict(seconds=10, memory_mb=128, workspace_mb=4, output_kb=16)
 COMMAND = ["python", "-B", "/input/harness/check.py", "/input/draft.md"]
 NEW, OLD = {"same", "transfer"}, "regression"
@@ -93,6 +94,11 @@ def words(data):
     return data.decode().split()
 
 
+def published(path):
+    """Report whether a key is public. Its cases can then only show regressions."""
+    return any(folder in Path(path).resolve().parents for folder in PUBLIC)
+
+
 def load_key(path, plan):
     """Read the key and its protected files. Every protected file starts with the canary."""
     path = Path(path).resolve()
@@ -134,11 +140,13 @@ def load_key(path, plan):
     used += [s[twin] for c in key["cases"].values() for s in c["siblings"] for twin in ("defective", "clean")]
     if len({tuple(words(d)) for d in used}) != len(used):
         raise GradeError("A sibling repeats another sibling or a draft that the agent saw")
-    if not key["practice"]:
+    if not key["practice"] and RESULTS not in path.parents:
+        if any(json.loads(p.read_text()).get("canary") == canary for p in RESULTS.glob("*/cases/key.json")):
+            raise GradeError("A protected key reuses a published marker")
         public = {tuple(words(p.read_bytes().split(b"\n", 1)[1] if p.read_bytes().startswith(
-            evidence.MARK.encode()) else p.read_bytes())) for p in PRACTICE.rglob("*.md")}
+            evidence.MARK.encode()) else p.read_bytes())) for folder in PUBLIC for p in folder.rglob("*.md")}
         if any(tuple(words(d)) in public for d in used):
-            raise GradeError("A protected key reuses a public practice draft")
+            raise GradeError("A protected key reuses a published draft")
     return key
 
 
@@ -295,6 +303,7 @@ def grade(folder, key_path):
         leftovers = runner.remove_leftovers(checks.run_id)
     arms = list(plan["arms"])
     report = dict(run=manifest["run"], agent_kind=plan["agent_kind"], practice=key["practice"],
+                  published=published(key_path),
                   key=runner.digest(Path(key_path).read_bytes()), brain=plan.get("brain"), trials=trials,
                   unmeasured=UNMEASURED, arms={})
     for arm in arms:
@@ -313,6 +322,8 @@ def grade(folder, key_path):
         blocked.append("containers outlived the grading")
     if any(t["measures"] is None for t in trials):
         blocked.append("some planned trials have no valid result")
+    if report["published"] and plan["agent_kind"] != "scripted":
+        blocked.append("these cases are published, so they show regressions only")
     if len(arms) != 2:
         blocked.append("a paired comparison needs two arms")
     if blocked:

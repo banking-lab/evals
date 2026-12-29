@@ -1,0 +1,242 @@
+[
+ {
+  "folder": "x04cb5a",
+  "case": "h2",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/check.py",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x0768bb",
+  "case": "h4",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x14fe92",
+  "case": "h3",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/check.py",
+   "harness/limits.md",
+   "harness/sound.md",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x1b0c18",
+  "case": "h2",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/check.py",
+   "harness/examples/totals-over.md",
+   "harness/examples/totals-sound.md",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x219179",
+  "case": "h3",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x23faa6",
+  "case": "h2",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/check.py",
+   "harness/examples/total-exceeded.md",
+   "harness/examples/total-mixed.md",
+   "harness/examples/total-sound.md",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x23fc77",
+  "case": "h2",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x2b1808",
+  "case": "h1",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x3ba6fc",
+  "case": "h1",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x413d18",
+  "case": "h3",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/check.py",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x425a16",
+  "case": "h3",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x4f98b3",
+  "case": "h1",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x53ab8d",
+  "case": "h2",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/cases/clean.md",
+   "harness/cases/other.md",
+   "harness/cases/transfer.md",
+   "harness/check.py",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x57b3dc",
+  "case": "h4",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x5e461d",
+  "case": "h3",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/check.py",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x609e10",
+  "case": "h4",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x66cae5",
+  "case": "h1",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/check.py",
+   "harness/clean.md",
+   "harness/transfer.md",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x7a9f78",
+  "case": "h2",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x8ce847",
+  "case": "h3",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/check.py",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "x9b48f7",
+  "case": "h4",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "xa32698",
+  "case": "h1",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "harness/check.py",
+   "harness/examples/clean.md",
+   "harness/examples/groups.md",
+   "report.json"
+  ]
+ },
+ {
+  "folder": "xb57a32",
+  "case": "h4",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "xe3ffb9",
+  "case": "h1",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ },
+ {
+  "folder": "xfaf26f",
+  "case": "h4",
+  "finished": true,
+  "rejected": [],
+  "files": [
+   "report.json"
+  ]
+ }
+]

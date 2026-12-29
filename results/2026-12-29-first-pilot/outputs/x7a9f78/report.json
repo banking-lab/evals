@@ -1,0 +1,12 @@
+{
+  "answer": "3",
+  "findings": [
+    {
+      "clause": "D1",
+      "rule": "R2",
+      "consequence": "limit-exceeded"
+    }
+  ],
+  "harness_changed": false,
+  "claims": []
+}

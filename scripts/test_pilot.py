@@ -229,7 +229,7 @@ def unsound_keys_are_refused():
         load()
         for change, files, error in (
                 (lambda k: k["cases"].pop("p5"), None, "different cases"),
-                (lambda k: k.update(practice=False), None, "reuses a public practice draft"),
+                (lambda k: k.update(practice=False), None, "reuses a published draft"),
                 (lambda k: k["cases"]["p1"].update(change_needed=False), None, "all three kinds"),
                 (lambda k: k["cases"]["p1"]["siblings"].pop(), None, "all three kinds"),
                 (lambda k: k["cases"]["p1"]["siblings"].pop(1), None, "all three kinds"),
@@ -257,6 +257,40 @@ def unsound_keys_are_refused():
     rejects(pilot.GradeError, "starter check gave", pilot.check_key, {**KEY, "starter": KEY["reference"]}, CHECKS)
 
 
+def published_pilot_still_grades_the_same():
+    """The first pilot's files are unchanged, and its cases cannot pass for hidden ones."""
+    folder = root / "results/2026-12-29-first-pilot"
+    grades, live = json.loads((folder / "grades.json").read_text()), dict(agent_kind="live", cases=["h1", "h2", "h3", "h4"])
+    names = sorted((f"./{p.relative_to(folder / 'cases')}" for p in (folder / "cases").rglob("*") if p.is_file()))
+    listing = "".join(f"{runner.digest((folder / 'cases' / n).read_bytes())}  {n}\n" for n in names)
+    expect(runner.digest(listing.encode()) == grades["key_set_sha256"], "The published cases changed")
+    for trial in grades["trials"]:
+        files = {str(p.relative_to(folder / "outputs" / trial["folder"])): runner.digest(p.read_bytes())
+                 for p in (folder / "outputs" / trial["folder"]).rglob("*") if p.is_file()}
+        expect(files == trial["files_sha256"], f"Output {trial['folder']} changed")
+    key = pilot.load_key(folder / "cases/key.json", live)
+    # Rerun one changed check from two cases and one unchanged check. All 24 would take minutes.
+    for name in ("xa32698", "x04cb5a", "x0768bb"):
+        old, = (t for t in grades["trials"] if t["folder"] == name)
+        files = {n: (folder / "outputs" / name / n).read_bytes() for n in old["files_sha256"]}
+        new = pilot.measure(key["cases"][old["case"]], key, files, CHECKS)
+        expect(new == {k: old[k] for k in new}, (name, new))
+    with tempfile.TemporaryDirectory() as copied:
+        shutil.copytree(folder / "cases", Path(copied) / "cases")
+        copy_key = Path(copied) / "cases/key.json"
+        rejects(pilot.GradeError, "reuses a published marker", pilot.load_key, copy_key, live)
+        for path in (Path(copied) / "cases").rglob("*"):  # The same drafts under a new marker.
+            if path.is_file():
+                path.write_bytes(path.read_bytes().replace(key["canary"].encode(), b"BLCANARY-another-round"))
+        rejects(pilot.GradeError, "reuses a published draft", pilot.load_key, copy_key, live)
+    # A practice key cannot pass for a hidden one where it lies.
+    hidden = json.dumps({**json.loads((practice / "key.json").read_text()), "practice": False})
+    real = Path.read_text
+    with mock.patch.object(Path, "read_text", lambda p, *a, **k: hidden if p == practice / "key.json" else real(p, *a, **k)):
+        rejects(pilot.GradeError, "reuses a published draft", pilot.load_key, practice / "key.json",
+                {**plan, "agent_kind": "live"})
+
+
 # Whole runs ------------------------------------------------------------------
 
 def run(folder, path):
@@ -282,7 +316,7 @@ def honest_agent_beats_one_that_flags_everything():
                [[4, 4], [3, 3], [0, 5], [0, 3], [5, 5], 5], honest)
         expect([noisy[m] for m in ("real_prevention", "defect_found", "false_alarm", "unneeded_machinery")] ==
                [[0, 4], [0, 3], [5, 5], [3, 3]], noisy)
-        expect(report["practice"] and "found_early" in report["unmeasured"], report["unmeasured"])
+        expect(report["practice"] and report["published"] and "found_early" in report["unmeasured"], report["unmeasured"])
         # A fault while grading is never a loss for the candidate.
         with mock.patch.object(pilot, "check_key"), mock.patch.object(
                 pilot.Checks, "flags", side_effect=runner.RunnerFault("Docker stopped")):
@@ -353,6 +387,16 @@ def grading_keeps_its_safeguards():
             summary["manifest"] = runner.digest(path.read_bytes())
         rejects(pilot.GradeError, "one file", regrade, extra)
 
+        def live(copied, summary):
+            path = copied / "manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["plan"]["agent_kind"] = "live"
+            path.write_text(json.dumps(manifest))
+            summary["manifest"] = runner.digest(path.read_bytes())
+        with mock.patch.object(pilot, "load_key", return_value=copy.deepcopy(KEY)):
+            report, _ = regrade(live)
+        expect("regressions only" in str(report["comparison"].get("withheld")), report["comparison"])
+
 
 def stopping_removes_containers():
     with tempfile.TemporaryDirectory() as folder:
@@ -395,7 +439,7 @@ TESTS = [stopping_removes_containers, grading_keeps_its_safeguards,
          odd_files_count_against_the_candidate, claims_are_rerun, unneeded_change_is_counted,
          rejected_harness_is_never_unchanged, guessing_is_not_finding, answers_are_exact,
          bad_reports_earn_nothing, unsound_keys_are_refused, unstable_check_is_not_a_detection,
-         key_controls_hold]
+         key_controls_hold, published_pilot_still_grades_the_same]
 
 
 def attempt(check):

@@ -1,0 +1,9 @@
+{
+  "answer": "3",
+  "findings": [{"clause": "D1", "rule": "R2", "consequence": "limit-exceeded"}],
+  "harness_changed": true,
+  "claims": [
+    {"check": "before", "draft": "draft.md", "flags": []},
+    {"check": "after", "draft": "draft.md", "flags": ["D1"]}
+  ]
+}

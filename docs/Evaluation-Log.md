@@ -24,7 +24,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 1. Add a row at the top of the table and a section below. Give the date, whether a model ran, what was compared, the result, its limits, what was sent to Brain, Brain's answer and the evidence.
 2. Give full commit SHAs, and exact model IDs when a model ran.
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
-4. Link public evidence. For private evidence, say only that it is kept privately. Leave out private cases, answer keys, agent transcripts and any detail that would reveal them.
+4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
 ## Pilot, 24 trials
@@ -35,7 +35,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Limits:** one trial per combination and three relevant cases, so this is a signal at most. Sonnet's whole gain comes from one case. Isolation was checked afterwards, not enforced. Three Haiku trials are discarded because each made one unrelated platform call outside its container. The counts include them, and without them Haiku still prevents nothing.
 - **Sent to Brain:** a suggestion to state the rule in the main instructions instead of only linking to the skill, marked as untested.
 - **Brain's answer:** none yet.
-- **Evidence:** [the pilot by case](Pilot-Grading.md#first-pilot). Agent logs are kept privately.
+- **Evidence:** [the pilot by case](Pilot-Grading.md#first-pilot) and the [results folder](../results/2026-12-29-first-pilot/README.md) with the cases, answers, task, rules, outputs and grades. Raw session logs are kept privately.
 
 ## Six practice trials
 
