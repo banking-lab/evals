@@ -88,6 +88,53 @@
         "text-block:lifecycle",
         "work-life:books"
       ]
+    },
+    "26310bebb0fa1c62e1d7be4c22792340167914b5": {
+      "sha256": "3d42ff5a0e5ae0513ef39f06e099526674299bd6d9fd92428c8cc68d093bc8fe",
+      "neutral_words": 309,
+      "absent": [],
+      "always_asked": [
+        "books",
+        "evidence",
+        "lifecycle",
+        "race"
+      ],
+      "hits": [
+        "authority:evidence",
+        "books:books",
+        "freeze:lifecycle",
+        "hold:capacity",
+        "mandate:lifecycle",
+        "race:race",
+        "suspended:lifecycle"
+      ],
+      "misses": [
+        "attorney:lifecycle",
+        "deceased:lifecycle",
+        "dormant:lifecycle",
+        "ledger-swap:books",
+        "locked:lifecycle",
+        "operator:lifecycle",
+        "reserved-funds:capacity",
+        "sanctions:lifecycle",
+        "seizure:lifecycle",
+        "sender:evidence",
+        "signatory:lifecycle",
+        "twice:race"
+      ],
+      "alarms": [
+        "cabinet:lifecycle",
+        "capitals:lifecycle",
+        "car-park:lifecycle",
+        "dialog:lifecycle",
+        "locked:evidence",
+        "noon:lifecycle",
+        "photo:evidence",
+        "speed:capacity",
+        "sport:race",
+        "text-block:lifecycle",
+        "work-life:books"
+      ]
     }
   }
 }

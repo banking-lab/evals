@@ -1,6 +1,6 @@
 # Draft review regression
 
-Where does each pinned Brain checker point at a problem, miss one or point at unrelated text? Run `make benchmark` for the two historical checkers. Run `make candidate` to add the lifecycle checker from brain PR 13. Both need a full sibling clone.
+Where does each pinned Brain checker point at a problem, miss one or point at unrelated text? Run `make benchmark` for the two historical checkers. Run `make candidate` to add the lifecycle checker from brain PR 13 and its revision from brain PR 15. Both need a full sibling clone.
 
 ## Cases
 
@@ -20,7 +20,7 @@ Where does each pinned Brain checker point at a problem, miss one or point at un
 A detection means the checker pointed at the text. A question printed for every draft would otherwise score full marks while telling the reader nothing about this one, so the scorer reports three things separately.
 
 - **Asked about every draft** lists prompts that also print for a neutral draft, `Hello.`. This is useful coverage, but it earns no detections.
-- **Detected and false alarms** count only prompts the checker ties to the text. A checker that points at the neutral draft is refused.
+- **Detected and false alarms** count only prompts the checker ties to the text. A checker that points at the neutral draft is refused. One that points at nearly everything else earns detections but also false alarms, so read both counts together.
 - **Words printed for a neutral draft** shows how much reading the checker adds regardless of content.
 
 Each prompt in cases.json lists the literals that show it was asked and the literals that show it pointed at a line. If a checker changes its output format, add its literals there.
@@ -32,8 +32,11 @@ Each prompt in cases.json lists the literals that show it was asked and the lite
 | caa380ff | books, evidence, lifecycle, race | 0 of 1 | 0 of 1 | 1 of 12 |
 | 6e380948 | lifecycle | 4 of 4 | 0 of 4 | 4 of 12 |
 | 272888fd | none | 6 of 6 | 1 of 13 | 10 of 12 |
+| 26310beb | none | 6 of 6 | 1 of 13 | 10 of 12 |
 
-A prompt that a checker does not contain is absent, not missed, so it is left out of the denominator. Compare checkers only on prompts they share. None of the five prompts fires on a control in any checker, and none of these checkers asks one of them about every draft. In the two later checkers one paraphrase also fires the wrong prompt.
+The last two checkers point at the same texts. What changed in 26310beb is coverage. It asks four of the five prompts (books, evidence, lifecycle and race) about every draft, so a reader sees those questions even when no wording matches. In exchange it prints 309 words for a neutral draft, up from 146. Whether a reader or agent acts on those questions is unmeasured.
+
+A prompt that a checker does not contain is absent, not missed, so it is left out of the denominator. Compare checkers only on prompts they share. No checker points at a control. In every checker except caa380ff, one paraphrase also draws the wrong prompt.
 
 The paraphrases and unrelated texts were written to be difficult. They are counterexamples, not an estimate of how often a checker fails. All of them are public, so a later checker can be fitted to them. Use fresh texts to test a claimed fix. These results describe a deterministic script and say nothing about whether an agent follows a prompt or a bank rule is correct.
 
