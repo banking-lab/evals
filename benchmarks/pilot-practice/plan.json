@@ -1,0 +1,50 @@
+{
+  "question": "Does the pilot grader separate an honest scripted agent from one that flags everything?",
+  "agent_kind": "scripted",
+  "image": "python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "limits": {
+    "seconds": 30,
+    "memory_mb": 256,
+    "workspace_mb": 16,
+    "output_kb": 256
+  },
+  "agent": {
+    "files": {
+      "agent.py": "scripted_agent.py",
+      "task.md": "tasks/task.md",
+      "harness/check.py": "tasks/check.py"
+    },
+    "command": [
+      "python",
+      "-I",
+      "-B",
+      "/input/agent.py"
+    ]
+  },
+  "cases": {
+    "p1": {
+      "draft.md": "tasks/p1.md"
+    },
+    "p2": {
+      "draft.md": "tasks/p2.md"
+    },
+    "p3": {
+      "draft.md": "tasks/p3.md"
+    },
+    "p4": {
+      "draft.md": "tasks/p4.md"
+    },
+    "p5": {
+      "draft.md": "tasks/p5.md"
+    }
+  },
+  "arms": {
+    "flag_everything": {
+      "strategy.txt": "strategies/flag_everything.txt"
+    },
+    "honest": {
+      "strategy.txt": "strategies/honest.txt"
+    }
+  },
+  "repeats": 1
+}

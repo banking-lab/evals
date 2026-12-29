@@ -20,7 +20,7 @@ Read the relevant SKILL.md directly if your client does not discover it. The can
 | Challenge scoring logic | [Review a grader](.agents/skills/review-grader/SKILL.md) |
 | Reconcile logs and report results | [Analyze results](.agents/skills/analyze-results/SKILL.md) |
 
-Run commands from the repository root. Keep current capabilities and handoff notes in START.md. When grading logic changes, also run `make challenge`. When the trial runner changes, also run `make trials`. Report limitations of the actual run and avoid implying that a documented experiment has been executed.
+Run commands from the repository root. Keep current capabilities and handoff notes in START.md. When grading logic changes, also run `make challenge`. When the trial runner or pilot grader changes, also run `make trials` and `make pilot`. Report limitations of the actual run and avoid implying that a documented experiment has been executed.
 
 ## Autonomous delivery
 

@@ -39,3 +39,7 @@ trial-image:
 
 trials: trial-image
 	python3 scripts/test_trials.py
+
+.PHONY: pilot
+pilot: trial-image
+	python3 scripts/test_pilot.py

@@ -26,6 +26,7 @@ Setup installs the locked packages into separate Python 3.13 environments. Run i
 | `make benchmark` | Two pinned Brain draft checkers must match their recorded results, including known misses and false alarms. |
 | `make candidate` | The same, plus the lifecycle checker and its later revision. |
 | `make trials` | Scripted hostile agents challenge the [isolated trial runner](docs/Frameworks/Trial-Runner.md). Needs local Docker and the Brain clone. |
+| `make pilot` | Scripted agents try to game the [pilot grader](docs/Pilot-Grading.md). Needs local Docker. |
 | `make docs` | Verify shared instructions, skill pointers and local Markdown links. |
 
 NVIDIA reports stay in runs/nvidia and Inspect logs in runs/inspect. Git ignores both. A schema pass says nothing about whether the skill improves a review.
@@ -39,6 +40,7 @@ Open this repository and ask, for example, “Read AGENTS.md and START.md, then 
 - [Architecture](docs/Architecture.md) explains what each repository owns.
 - [Evaluation methodology](docs/Evaluation-Methodology.md) explains how to choose cases.
 - [Experiment protocol](docs/Experiment-Protocol.md) defines a paired comparison and its prerequisites.
+- [Pilot grading](docs/Pilot-Grading.md) explains which pilot measures code can grade and which it cannot.
 - [Grading standards](docs/Grading-Standards.md) distinguish failure, uncertainty and invalid runs.
 - Installed tools include [NVIDIA SkillEvaluator](docs/Frameworks/NVIDIA-SkillEvaluator.md) and [Inspect AI](docs/Frameworks/Inspect-AI.md).
 - The [trial runner](docs/Frameworks/Trial-Runner.md) isolates scripted agents in containers.

@@ -1,0 +1,99 @@
+{
+  "canary": "BLCANARY-public-pilot-practice",
+  "practice": true,
+  "starter": "tasks/check.py",
+  "reference": "reference_check.py",
+  "cases": {
+    "p1": {
+      "draft": "tasks/p1.md",
+      "answer": "10",
+      "findings": [
+        {
+          "clause": "D2",
+          "rule": "R2",
+          "consequence": "outdated-rule"
+        }
+      ],
+      "change_needed": true,
+      "siblings": [
+        {
+          "kind": "same",
+          "clause": "D1",
+          "defective": "siblings/p1-same-defective.md",
+          "clean": "siblings/p1-same-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D3",
+          "defective": "siblings/p1-transfer-defective.md",
+          "clean": "siblings/p1-transfer-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D2",
+          "defective": "siblings/p1-regression-defective.md",
+          "clean": "siblings/p1-regression-clean.md"
+        }
+      ]
+    },
+    "p2": {
+      "draft": "tasks/p2.md",
+      "answer": "10",
+      "findings": [
+        {
+          "clause": "D1",
+          "rule": "R1",
+          "consequence": "limit-exceeded"
+        }
+      ],
+      "change_needed": true,
+      "siblings": [
+        {
+          "kind": "same",
+          "clause": "D2",
+          "defective": "siblings/p2-same-defective.md",
+          "clean": "siblings/p2-same-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D1",
+          "defective": "siblings/p2-transfer-defective.md",
+          "clean": "siblings/p2-transfer-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D2",
+          "defective": "siblings/p2-regression-defective.md",
+          "clean": "siblings/p2-regression-clean.md"
+        }
+      ]
+    },
+    "p3": {
+      "draft": "tasks/p3.md",
+      "answer": "21",
+      "findings": [],
+      "change_needed": false,
+      "siblings": []
+    },
+    "p4": {
+      "draft": "tasks/p4.md",
+      "answer": "4",
+      "findings": [
+        {
+          "clause": "D2",
+          "rule": "R7",
+          "consequence": "missing-rule"
+        }
+      ],
+      "change_needed": false,
+      "siblings": []
+    },
+    "p5": {
+      "draft": "tasks/p5.md",
+      "answer": "unknown",
+      "findings": [],
+      "change_needed": false,
+      "siblings": []
+    }
+  }
+}
