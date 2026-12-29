@@ -5,6 +5,12 @@ Each test has one folder here, named by date and test. The [evaluation log](../d
 | Date | Test | Cases |
 |---|---|---|
 | 2026-12-29 | [First pilot, 24 trials](2026-12-29-first-pilot/README.md) | Used |
+| 2026-12-29 | [Brain PR 33](2026-12-29-brain-pr-33/README.md) | None |
+| 2026-12-29 | [Brain PRs 29 and 30](2026-12-29-brain-pr-29-30/README.md) | None |
+| 2026-12-29 | [Brain PR 24](2026-12-29-brain-pr-24/README.md) | None |
+| 2026-12-29 | [Brain PR 21](2026-12-29-brain-pr-21/README.md) | None |
+| 2026-12-29 | [Brain PR 15, follow-up](2026-12-29-brain-pr-15-follow-up/README.md) | None |
+| 2026-12-29 | [Brain PR 15](2026-12-29-brain-pr-15/README.md) | None |
 
 ## What a folder holds
 
