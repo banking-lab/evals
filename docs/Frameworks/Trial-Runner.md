@@ -74,8 +74,8 @@ Claude Code runs on the host and the task runs in the container. The model gets 
 To use a real model, the owner must first approve the number of trials.
 
 1. On your own computer, run `claude setup-token` and approve it in the browser. It prints a token that uses your subscription and lasts one year. Treat it like a password and never paste it into a chat, a file in this repository or a pull request.
-2. In the terminal that will run the trial, enter `read -rs EVALS_CLAUDE_TOKEN && export EVALS_CLAUDE_TOKEN`, paste the token and press Enter. Nothing is shown or saved. For a cloud session, add `EVALS_CLAUDE_TOKEN` as an environment variable in the environment's settings instead. Everyone who uses that environment, and every command in its sessions, can read it there.
-3. Run `make trial-image claude`.
+2. In the terminal that will run the trial, run `make trial-image claude`.
+3. In the same terminal, enter `read -rs EVALS_CLAUDE_TOKEN && export EVALS_CLAUDE_TOKEN`, paste the token and press Enter. Nothing is shown or saved. For a cloud session, add `EVALS_CLAUDE_TOKEN` as an environment variable in the environment's settings instead. Everyone who uses that environment, and every command in its sessions, can read it there.
 4. Run `python3 frameworks/trials/runner.py benchmarks/trial-isolation/model-plan.json --approve-trials 1`. This makes one trial with Haiku on a public case.
 5. Read `t001/record.json` in the run folder. The connection works if the status is `completed` and the run says that isolation is verified.
 

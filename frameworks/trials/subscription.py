@@ -204,7 +204,9 @@ class Conversation:
                 return None  # Claude Code reports its own failure. The final event has the details.
             if message["model"] != self.model["id"]:
                 raise RunnerFault(f"Another model answered: {message['model']}")
-            self.open |= {block["id"] for block in message["content"] if block["type"] == "tool_use"}
+            calls = {block["id"] for block in message["content"] if block["type"] == "tool_use"}
+            if calls:  # The first command of a message can end before the model has written the second.
+                self.open, self.waiting = self.open | calls, None
             for block in message["content"]:
                 if block["type"] == "tool_use" and block["name"] == TOOL:
                     self.asked += 1

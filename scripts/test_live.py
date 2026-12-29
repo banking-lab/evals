@@ -342,6 +342,10 @@ def only_checked_events_count():
         case.read(dict(type="user", message=dict(content=[dict(type="tool_result", tool_use_id=name)])))
         waits.append(case.waiting)
     expect(waits[:2] == [None, None] and waits[2], waits)
+    # The first command ended before the model had written the second.
+    case.read(dict(type="assistant", message=dict(model=MODEL["id"], content=[dict(call, id="c")])))
+    expect(case.waiting is None, "A running command counted as waiting for the model")
+    case.read(dict(type="user", message=dict(content=[dict(type="tool_result", tool_use_id="c")])))
     case.read(dict(type="stream_event", event=dict(type="message_stop")))
     expect(case.waiting, "The end of an old message hid that the model is silent")
     case = talk()
