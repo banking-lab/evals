@@ -2,9 +2,13 @@
 
 This repository checks the structure of Banking Lab skills and tests the grading logic for specification review. Both checks run locally without a bank, model credentials or paid calls. Live Claude Code and Codex comparisons are still planned.
 
+## Project scope
+
+Both [brain](https://github.com/banking-lab/brain) and evals are intended for public release. This project evaluates Banking Lab only. Public specifications may be visible to agents, so use fresh held-out tasks and separate answer keys for blind trials.
+
 ## First run
 
-Use Git, make and uv. For NVIDIA checks, keep a checkout of the private brain next to evals or set BRAIN to its absolute path. Run from the evals directory.
+Use Git, make and uv. The only supported repository target is banking-lab/brain. For NVIDIA checks, place a full standalone clone at `../brain`. Without brain access, run `make setup`, then `make docs controls challenge` for the self-contained checks. Run from the evals directory.
 
 ```sh
 make setup

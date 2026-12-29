@@ -4,7 +4,7 @@ setup:
 	uv sync --project frameworks/nvidia --locked --python 3.13
 	uv sync --project frameworks/inspect --locked --python 3.13
 
-check: docs skill controls
+check: docs scope skill controls
 
 skill:
 	sh frameworks/nvidia/check.sh
@@ -19,3 +19,7 @@ docs:
 
 challenge:
 	frameworks/inspect/.venv/bin/python scripts/test_controls.py
+
+.PHONY: scope
+scope:
+	python3 scripts/test_scope.py

@@ -6,6 +6,8 @@ Read [AGENTS.md](AGENTS.md) and [README.md](README.md). Use the workflow table i
 
 ## 2026-12-29
 
+Repository evaluations are limited to Banking Lab. Only the fixed brain adapter is enabled. Without that sibling clone, use the self-contained checks in README.md.
+
 NVIDIA schema checks and Inspect scripted controls run locally. The six skills are workflows for the evaluator. They do not belong in the candidate workspace. Promptfoo and Harbor are design notes only.
 
 Next proposed work is a [paired specification review experiment](docs/Experiment-Protocol.md). Consult the sibling brain’s Agent-Evaluation note for trial constraints. Start by building clean and defective synthetic drafts and a protected key. A live runner and verified isolation are still needed. No behavioral trial has run.
