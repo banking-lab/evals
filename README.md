@@ -37,6 +37,7 @@ Open this repository and ask, for example, “Read AGENTS.md and START.md, then 
 
 ## Guides
 
+- [Evaluation log](docs/Evaluation-Log.md) lists every evaluation, its result and what Brain changed.
 - [Architecture](docs/Architecture.md) explains what each repository owns.
 - [Evaluation methodology](docs/Evaluation-Methodology.md) explains how to choose cases.
 - [Experiment protocol](docs/Experiment-Protocol.md) defines a paired comparison and its prerequisites.
