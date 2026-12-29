@@ -105,8 +105,11 @@ def verify_config(container, volumes):
 # Inputs ----------------------------------------------------------------------
 
 def inside(name):
+    """Accept a plain relative path. A control character could end or change a name in an archive."""
     path = PurePosixPath(name)
-    return bool(name) and not path.is_absolute() and ".." not in path.parts and str(path) == name
+    if any(ord(c) < 32 or ord(c) == 127 for c in name):
+        return False
+    return bool(path.parts) and not path.is_absolute() and ".." not in path.parts and str(path) == name
 
 
 def read_source(base, name):
@@ -137,8 +140,8 @@ def load_files(base, mapping):
 def load_brain(commit):
     """Read one Brain commit from Git objects. Return its files under brain/ and its identity.
 
-    Only file contents and paths leave this function. The candidate gets no Git data, and neither
-    the checkout, other branches nor uncommitted work can add anything.
+    Every object from the commit down is checked against its own ID, so the pinned ID alone decides
+    what is staged. Only file contents and paths leave this function. The candidate gets no Git data.
     """
     def adapter(*args, data=None):
         result = subprocess.run(["sh", str(HERE / "brain.sh"), *args], input=data, capture_output=True)
@@ -146,41 +149,58 @@ def load_brain(commit):
             raise PlanError(f"Brain: {result.stderr.decode(errors='replace').strip()}")
         return result.stdout
 
+    def read(kind, names):
+        """Return the verified content of each object ID."""
+        stream, found = io.BytesIO(adapter("read", data="".join(f"{n}\n" for n in names).encode())), {}
+        for name in names:
+            header = stream.readline().decode().split()
+            if len(header) != 3 or header[:2] != [name, kind]:
+                raise PlanError(f"Brain object is missing or has the wrong kind: {name}")
+            data = stream.read(int(header[2]))
+            stream.read(1)
+            if hashlib.sha1(b"%s %d\0" % (kind.encode(), len(data)) + data).hexdigest() != name:
+                raise PlanError(f"Brain object is damaged: {name}")
+            found[name] = data
+        return found
+
     if not isinstance(commit, str) or not re.fullmatch("[0-9a-f]{40}", commit):
         raise PlanError("Pin Brain by a full lowercase commit ID")
-    tree, _, listing = adapter("list", commit).partition(b"\n")
-    paths = []
-    for record in listing.split(b"\0")[:-1]:
-        entry, _, raw = record.partition(b"\t")
-        mode, kind, blob = entry.decode().split()
-        try:
-            name = raw.decode()
-        except UnicodeDecodeError as error:
-            raise PlanError(f"Brain has an unreadable path: {raw!r}") from error
-        if mode not in ("100644", "100755") or kind != "blob" or not inside(name):
-            raise PlanError(f"Brain has an entry that cannot be staged: {name}")
-        paths.append((name, blob))
-    stream = io.BytesIO(adapter("blobs", data="".join(f"{blob}\n" for _, blob in paths).encode()))
-    files = {}
-    for name, blob in paths:
-        header = stream.readline().decode().split()
-        if header[:2] != [blob, "blob"]:
-            raise PlanError(f"Brain object is missing: {name}")
-        data = stream.read(int(header[2]))
-        stream.read(1)
-        # Git names a file by its content, so this catches a damaged or edited object.
-        if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != blob:
-            raise PlanError(f"Brain object is damaged: {name}")
-        if MARK.encode() in data or MARK in name:
-            raise PlanError(f"Protected marker found in Brain file: {name}")
-        files[f"brain/{name}"] = data
-    if not files:
+    adapter("check", commit)
+    tree = read("commit", [commit])[commit][5:45].decode()
+    folders, blobs = [("", tree)], {}
+    while folders:
+        trees, below = read("tree", [t for _, t in folders]), []
+        for prefix, name in folders:
+            rest, seen = trees[name], set()
+            while rest:
+                entry, _, rest = rest.partition(b"\0")
+                mode, _, raw = entry.partition(b" ")
+                child, rest = rest[:20].hex(), rest[20:]
+                try:
+                    part = raw.decode()
+                except UnicodeDecodeError as error:
+                    raise PlanError(f"Brain has an unreadable path: {raw!r}") from error
+                if not inside(part) or "/" in part or part in seen \
+                        or mode not in (b"40000", b"100644", b"100755"):
+                    raise PlanError(f"Brain has an entry that cannot be staged: {prefix}{part!r}")
+                seen.add(part)
+                if mode == b"40000":
+                    below.append((f"{prefix}{part}/", child))
+                else:
+                    blobs[f"{prefix}{part}"] = child
+        folders = below
+    if not blobs:
         raise PlanError("The Brain commit has no files")
+    contents, files = read("blob", list(dict.fromkeys(blobs.values()))), {}
+    for name, blob in sorted(blobs.items()):
+        if MARK.encode() in contents[blob] or MARK in name:
+            raise PlanError(f"Protected marker found in Brain file: {name}")
+        files[f"brain/{name}"] = contents[blob]
     try:
         packed = archive(files)
     except ValueError as error:
         raise PlanError(f"A Brain path cannot be archived: {error}") from error
-    return files, dict(commit=commit, tree=tree.decode(), files=len(files), digest=digest(packed))
+    return files, dict(commit=commit, tree=tree, files=len(files), digest=digest(packed))
 
 
 def archive(files):
@@ -188,6 +208,8 @@ def archive(files):
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w", format=tarfile.USTAR_FORMAT) as tar:
         folders = {str(p) for name in files for p in PurePosixPath(name).parents} - {"."}
+        if folders & set(files):
+            raise ValueError(f"a file is also a folder: {sorted(folders & set(files))}")
         for name in sorted(folders):
             entry = tarfile.TarInfo(name)
             entry.type, entry.mode = tarfile.DIRTYPE, 0o755
@@ -356,7 +378,8 @@ def run_container(image, command, files, limits, run_id):
     and reads the workspace after the candidate has ended, so the two never run code together.
     """
     payload = archive(files)
-    room = (len(payload) >> 20) + 2
+    # Memory storage uses whole pages, so many small files need more room than their archive.
+    room = (sum(-(-len(data) // 4096) * 4096 for data in files.values()) >> 20) + 2
     # Names are fixed first, so cleanup works even if this process dies during creation.
     prefix = f"trial-{secrets.token_hex(8)}"
     keeper, candidate = f"{prefix}-keeper", f"{prefix}-candidate"
@@ -552,7 +575,9 @@ def run_batch(plan_path, output):
     manifest = dump(dict(
         run=run_id, plan=plan, roster=roster, retries=0, image_id=image_id, evals=revision(),
         docker=docker("version", "--format={{.Server.Version}}").decode().strip(),
-        security=security, code={p.name: digest(p.read_bytes()) for p in sorted([*HERE.glob("*.py"), *HERE.glob("*.sh")])}))
+        security=security, guard=digest((HERE.parents[1] / "scripts/brain.sh").read_bytes()),
+        code={p.name: digest(p.read_bytes())
+              for p in sorted([*HERE.glob("*.py"), *HERE.glob("*.sh")])}))
     (folder / "manifest.json").write_bytes(manifest)
     summary = dict(run=run_id, manifest=digest(manifest), isolation="unverified", interrupted=False,
                    controls={}, fault=None, records={})

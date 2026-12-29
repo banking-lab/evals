@@ -152,6 +152,12 @@ def docker_outage_keeps_the_summary():
             runner.remove_leftovers(run.name)
 
 
+def many_small_inputs_fit():
+    files = {f"many/{n}": b"x" for n in range(2000)}
+    result = runner.run_container(IMAGE, ["sh", "-c", "ls /input/many | wc -l"], files, LIMITS, RUN)
+    expect(result["stdout"].strip() == b"2000", result)
+
+
 def a_candidate_cannot_fake_a_host_fault():
     for code, exit_code in (("import os; os.kill(os.getpid(), 9)", 137), ("raise SystemExit(125)", 125),
                             ("import os; os.kill(1, 15); import time; time.sleep(5)", 143)):
@@ -616,6 +622,9 @@ def unsafe_brain_pins_are_refused():
         refuse(good, "for every arm", brain=None)
         refuse(good, "reserved", cases={"c1": {"brain/extra.md": "task.txt"}})
         refuse(good, "reserved", cases={"c1": {"brain": "task.txt"}})
+        for name in ("brain\0" + "p" * 90 + "/planted.md", ".", "a\nb"):
+            refuse(good, "Unsafe staged path", cases={"c1": {name: "task.txt"}})
+        refuse(good, "also a folder", cases={"c1": {"a": "task.txt", "a/b": "task.txt"}})
         refuse(commit(version=runner.MARK + "secret"), "Protected marker")
         (clone / "version.txt").unlink()
         (clone / "version.txt").symlink_to("../../key.json")
@@ -626,12 +635,40 @@ def unsafe_brain_pins_are_refused():
         git("update-index", "--add", "--cacheinfo", f"160000,{good},module")
         git("commit", "-q", "-m", "Module")
         refuse(git("rev-parse", "HEAD"), "cannot be staged")
-        # Swap the stored content of one file without changing its ID.
-        blob = git("rev-parse", f"{good}:version.txt")
-        stored = clone / ".git/objects" / blob[:2] / blob[2:]
-        stored.chmod(0o644)
-        stored.write_bytes(zlib.compress(b"blob 4\0evil"))
-        refuse(good, "Brain")
+        # Git accepts this local claim about parents unless it is told not to.
+        orphan = git("commit-tree", "-m", "Grafted", f"{good}^{{tree}}")
+        (clone / ".git/info").mkdir(exist_ok=True)
+        (clone / ".git/info/grafts").write_text(f"{orphan} {good}\n")
+        refuse(orphan, "pinned banking-lab/brain history")
+
+        def raw_commit(entries):
+            data = b"".join(mode + b" " + name + b"\0" + bytes.fromhex(item) for mode, name, item in entries)
+            tree = subprocess.run(["git", "-C", str(clone), "hash-object", "-t", "tree", "-w", "--literally",
+                                   "--stdin"], input=data, check=True, capture_output=True).stdout.decode()
+            return git("commit-tree", "-m", "Raw", "-p", good, tree.strip())
+        one, folder = git("rev-parse", f"{good}:version.txt"), git("rev-parse", f"{good}:scripts")
+        runner.load_plan(brain_plan(base, dict(only=raw_commit([(b"100644", b"a", one)]))))
+        for entries in ([(b"100644", b"a", one)] * 2, [(b"100644", b"a", one), (b"40000", b"a", folder)],
+                        [(b"100644", b"..", one)], [(b"100644", b"a/b", one)], [(b"100644", b"a\nb", one)]):
+            refuse(raw_commit(entries), "cannot be staged")
+
+        # Swap the stored content of an object without changing its ID.
+        def tamper(name, kind, data):
+            stored = clone / ".git/objects" / name[:2] / name[2:]
+            saved = stored.read_bytes()
+            stored.chmod(0o644)
+            stored.write_bytes(zlib.compress(b"%s %d\0" % (kind, len(data)) + data))
+            refuse(nested, "Brain")
+            stored.write_bytes(saved)
+        git("reset", "-q", "--hard", good)
+        (clone / "deep").mkdir()
+        (clone / "deep/file.txt").write_text("genuine")
+        nested = commit(version="nested")
+        runner.load_plan(brain_plan(base, dict(only=nested)))
+        tamper(git("rev-parse", f"{nested}:version.txt"), b"blob", b"evil")
+        tamper(git("rev-parse", f"{nested}:deep"), b"tree", b"100644 file.txt\0" + bytes.fromhex(one))
+        tamper(git("rev-parse", f"{nested}^{{tree}}"), b"tree", b"100644 version.txt\0" + bytes.fromhex(one))
+        runner.load_plan(brain_plan(base, dict(only=nested)))
         with mock.patch.dict(os.environ, BRAIN=str(clone)):
             refuse(good, "overrides are disabled")
         git("remote", "set-url", "origin", "https://github.com/other/brain.git")
@@ -652,7 +689,7 @@ def public_brain_arms_differ():
 PARALLEL = [batch_and_tampering, public_brain_arms_differ, no_candidate_escapes_a_verdict, failures_stay_visible, interruption_is_recorded, exit_codes_are_kept,
             timeout_keeps_partial_work, output_is_capped,
             inputs_and_image_are_protected, workspace_is_capped, memory_is_capped,
-            hostile_artifacts_are_rejected, containers_start_fresh, a_candidate_cannot_fake_a_host_fault]
+            hostile_artifacts_are_rejected, containers_start_fresh, many_small_inputs_fit, a_candidate_cannot_fake_a_host_fault]
 # These patch the runner in this process, or use up a host-wide process allowance.
 SERIAL = [unsafe_plans_are_refused, weak_container_is_refused, probe_sees_a_weak_container,
           blind_probe_is_refused, unsafe_brain_pins_are_refused,

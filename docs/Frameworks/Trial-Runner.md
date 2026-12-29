@@ -52,7 +52,7 @@ Any invalid, cancelled or missing trial withholds the comparison.
 
 Add a `brain` field that gives every arm a full commit ID, as in the [Brain plan](../../benchmarks/trial-isolation/brain-plan.json). Each candidate finds that commit's files at /input/brain. An arm sees no Git history, no commit ID supplied by the runner, no uncommitted work and no other version.
 
-The [adapter](../../frameworks/trials/brain.sh) accepts only the sibling Brain clone and commits that descend from its pinned history. It reads Git objects, never the working tree. The runner checks every file against its Git ID and refuses symlinks, submodules and files with a key marker. Each record keeps the commit, the tree ID, the file count and a digest.
+The [adapter](../../frameworks/trials/brain.sh) accepts only the sibling Brain clone and commits that descend from its pinned history. It reads Git objects, never the working tree. The runner checks the commit, every folder and every file against its Git ID. It refuses symlinks, submodules and files with a key marker. Paths and contents are staged. Executable permissions are not. Each record keeps the commit, the tree ID, the file count and a digest.
 
 The files themselves can mention older commits, name the change or describe how it was meant to work. Read both versions before writing cases, because the agent may recognize its arm from them. Brain scripts that need Git or a writable checkout do not work in a trial.
 
