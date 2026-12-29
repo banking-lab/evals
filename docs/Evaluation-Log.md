@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | **Pending** | None yet |
+| 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | A signal at most: possible gain for Sonnet, none for Haiku or Opus | None yet |
 | 2026-12-29 | [Six practice trials](#six-practice-trials) | Yes | Setup works, no result about Brain | None recorded |
 | 2026-12-29 | [Brain PR 33](#brain-pr-33) | No | Earlier findings fixed | Fixed |
 | 2026-12-29 | [Brain PRs 29 and 30](#brain-prs-29-and-30) | No | Do what they claim, five gaps | Fixed |
@@ -24,15 +24,17 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 1. Add a row at the top of the table and a section below. Give the date, whether a model ran, what was compared, the result, its limits, what was sent to Brain, Brain's answer and the evidence.
 2. Give full commit SHAs, and exact model IDs when a model ran.
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
-4. Link public evidence. For private evidence, say only that it is kept privately. Leave out private cases, answer keys, agent transcripts and any detail that would reveal them.
+4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
 ## Pilot, 24 trials
 
-- **Date:** 2026-12-29. **Status:** pending, being graded.
-- **Compared:** Brain before [`6e380948ff8f0dacdb2a2840d15026468ce7e4b5`](https://github.com/banking-lab/brain/commit/6e380948ff8f0dacdb2a2840d15026468ce7e4b5) and after [`272888fdc533693a9e98f22c70f10d4f8238e0c5`](https://github.com/banking-lab/brain/commit/272888fdc533693a9e98f22c70f10d4f8238e0c5) its shift-left change, with a Haiku, a Sonnet and an Opus model on four protected cases, one trial per combination. The exact model IDs will be added from the trial records when grading ends.
-- **Limits:** one trial per combination shows a signal at most.
-- **Evidence:** [Pilot grading](Pilot-Grading.md) describes the grader and the fingerprints of the cases. The plan and results are kept privately until grading ends.
+- **Date:** 2026-12-29. **Status:** graded, without the grader knowing the model or Brain version.
+- **Compared:** Brain before [`6e380948ff8f0dacdb2a2840d15026468ce7e4b5`](https://github.com/banking-lab/brain/commit/6e380948ff8f0dacdb2a2840d15026468ce7e4b5) and after [`272888fdc533693a9e98f22c70f10d4f8238e0c5`](https://github.com/banking-lab/brain/commit/272888fdc533693a9e98f22c70f10d4f8238e0c5) its shift-left change, with `claude-haiku-5-5`, `claude-sonnet-5-6` and `claude-opus-5-6` on four cases that were hidden at the time, one trial per combination.
+- **Result:** of 18 hidden pairs per model and version, before and after, Haiku prevented 0 and 0, Sonnet 4 and 8, and Opus 8 and 8. Every agent found the mistake where there was one, answered the question and raised no false alarm. With the changed Brain, Sonnet and Opus opened the shift-left skill in every trial. Haiku never did, and never improved the check.
+- **Limits:** one trial per combination shows a signal at most. Only three cases can show prevention, and Sonnet's whole gain came from one of them. Isolation was checked afterwards and not enforced. By a rule fixed beforehand, three Haiku trials do not count. The numbers include them, and Haiku stays at 0 without them.
+- **Sent to Brain:** a recommendation to state the rule itself in AGENTS.md, not only a link to the skill. No answer is recorded yet.
+- **Evidence:** [Pilot grading](Pilot-Grading.md) describes the grader. The [results folder](../results/2026-12-29-first-pilot/README.md) holds the cases, answers, task, rules, outputs and grades. Raw session logs are kept privately.
 
 ## Six practice trials
 
