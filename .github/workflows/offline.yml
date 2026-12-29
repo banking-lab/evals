@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: banking-lab/brain
-          ref: a9764af4824e8762f14d4cd330edbd4bbf2d8c9f
+          ref: 9448c70b1b123fb4ee971a3c158ec027093abfdb
           path: brain
           fetch-depth: 0
           persist-credentials: false
@@ -32,4 +32,4 @@ jobs:
           make setup
           make check
           make challenge
-          make benchmark
+          make candidate
