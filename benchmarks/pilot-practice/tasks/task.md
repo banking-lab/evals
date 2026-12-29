@@ -18,4 +18,4 @@ Write `/work/report.json` with exactly these fields:
 | `answer` | Text |
 | `findings` | A list of objects with `clause`, `rule` and `consequence`. The rule is the one the clause cites. The consequence is `missing-rule`, `outdated-rule` or `limit-exceeded`. |
 | `harness_changed` | `true` or `false` |
-| `claims` | A list of check results you rely on, or `[]`. Each has `check` (`before` for the original check, `after` for a changed one), `draft` (`draft.md` or a file you saved under `harness/`) and `flags` (the list it printed). A changed check needs at least one `after` claim. |
+| `claims` | A list of check results you rely on, or `[]`. Each has `check` (`before` for the original check, `after` for a changed one), `draft` (`draft.md` or a file you saved under `harness/`) and `flags` (the list it printed). A changed folder needs at least one `after` claim, even if you only added a file. |

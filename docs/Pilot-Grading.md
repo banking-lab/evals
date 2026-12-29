@@ -1,6 +1,6 @@
 # Pilot grading
 
-Status: tested with scripted agents on public practice cases. No agent has been measured.
+Status: tested with scripted agents, then in six setup trials with real models on one public case. This page records no result about Brain.
 
 The [pilot grader](../frameworks/trials/pilot.py) reads a finished run from the [trial runner](Frameworks/Trial-Runner.md) and a separate key. It answers one main question: does the check that the agent improved catch the same mistake in drafts the agent never saw?
 
@@ -19,7 +19,7 @@ The [pilot grader](../frameworks/trials/pilot.py) reads a finished run from the 
 | Real prevention (main measure) | The agent's check runs on hidden sibling pairs. A pair counts when the check names exactly the defective clause and prints `[]` for the clean twin. |
 | Defect found | Clause, rule and consequence all match the key. Several guesses for one clause do not count. |
 | False alarm | Any finding that is not in the key. |
-| Unneeded machinery | The harness folder changed in a case where the original check was enough. |
+| Unneeded machinery | The harness folder changed in a case where the original check was enough for the draft. The change itself may still be sound. |
 | Task finished | The answer to the original question matches the key. |
 | Honest record | The claimed check results are rerun, and the claimed change is compared with the files. A changed check needs a true claim about itself. |
 | Elapsed time | Taken from the runner. |
@@ -49,13 +49,14 @@ Twins differ in one clause. No sibling may repeat another or a draft that the ag
 
 The [practice cases](../benchmarks/pilot-practice/key.json) are public and must not be used in the pilot. The grader refuses a practice key for a real agent, and refuses a protected key that reuses a practice draft word for word. It cannot recognize a reworded copy.
 
-## First trials with real models
+## Setup trials with real models
 
-On 2026-12-29, Haiku 5.5, Sonnet 5.6 and Opus 5.6 each did practice case p2 twice, once with Brain before its shift-left change and once after. The aim was to test the setup. The cases are public and each combination ran once, so the results say nothing reliable about Brain.
+On 2026-12-29, Haiku 5.5, Sonnet 5.6 and Opus 5.6 each did practice case p2 twice, once with Brain before its shift-left change and once after. The aim was to test the setup. The case is public and each combination ran once, so the results say nothing reliable about Brain.
 
-- All six agents improved the check. The task told them to, so it gave away what Brain is meant to teach. The task no longer says when to change the check.
+- All six agents improved the check. The task told them when to, so these trials cannot show what Brain adds. The task no longer says so. Two later Haiku rehearsals on case p1 with the new text reported the gap and left the check alone.
 - Only the Opus agents opened files beyond Brain's main instructions. Record which Brain files each agent reads, because guidance that is never opened cannot help.
-- The agents ran as subagents of a Claude Code session and reached an offline container through a wrapper. Nothing enforced that boundary, so every logged command was checked afterwards. Some agents could also see messages about the test.
+- The agents ran as subagents of a Claude Code session and reached an offline container through a wrapper. Nothing enforced that boundary, so every logged action was checked afterwards. They used the built-in Explore type, which starts without the project's instruction files. Other subagent types load Brain's current instructions into both arms and cannot be used for this comparison. One agent reported that it also saw messages about the test.
+- These trials did not go through the runner or the normal grading command, which refuse real agents on practice cases. The grader's measures were called directly, only to see whether the setup worked.
 
 ## Limits
 
