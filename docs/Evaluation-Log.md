@@ -4,9 +4,10 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 135](#brain-pr-135) | No | All nine findings on PR 128 answered, announced events from outside can still be missed, one of five walks can mostly be repeated | None yet |
 | 2026-12-30 | [Brain PR 130](#brain-pr-130) | No | One sentence in the review skill: closes a real gap, needless reports likely, effect unmeasured | None yet |
 | 2026-12-30 | [Brain PR 133](#brain-pr-133) | No | Four findings on the skill closed in its text, warning and draft check work, two common wordings still missed, trial of 18 runs still recommended | None yet |
-| 2026-12-30 | [Brain PR 128](#brain-pr-128) | No | All 15 journeys on the map, none wrongly excluded, leaving one service has no task, effect of the method unmeasured | None yet |
+| 2026-12-30 | [Brain PR 128](#brain-pr-128) | No | All 15 journeys on the map, none wrongly excluded, leaving one service has no task, effect of the method unmeasured | All nine findings answered, two with a rest |
 | 2026-12-30 | [Brain PR 115](#brain-pr-115) | No | Two findings on PR 110 fixed, new warning works but any new task silences it | Only a named open task silences it, all tests added, phrases on our trials corrected |
 | 2026-12-30 | [Brain PR 121](#brain-pr-121) | No | No reason to revert, effect unmeasured, 15 of our 40 journeys not found in Brain, trial of 18 runs proposed | 15 journeys added to the map, method extended, skill corrected, trial not approved |
 | 2026-12-30 | [Brain PRs 110 and 114](#brain-prs-110-and-114) | No | No reason to revert, one needed notice became shorter, main fix of PR 110 untested, seven findings | Two fixed, one partly, three recorded as open, one without an answer |
@@ -41,6 +42,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 135
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`1c79468298edf29613eff545da484cb612c624e9`](https://github.com/banking-lab/brain/commit/1c79468298edf29613eff545da484cb612c624e9) with [`9c1d479416b890959765e9f0de6d741cf6ea9e8b`](https://github.com/banking-lab/brain/commit/9c1d479416b890959765e9f0de6d741cf6ea9e8b), [brain PR 135](https://github.com/banking-lab/brain/pull/135), by reading only. Each of the 17 rows was compared with its state, and the one walk with recorded steps was followed again.
+- **Result:** no reason to revert. Every missing or partly covered journey in the table has a task or a question. The state fits all 17 rows. The first payment can be repeated from its line for the most part, and the other four lines say that there is no record or no walk.
+- **Limits:** the evaluator who read the texts also suggested part of the new wording. Whether it leads a fresh reviewer further is unmeasured.
+- **Sent to Brain:** "without notice" was our wording and is too narrow, because a new law or new scheme rules are announced. The row on leaving a service overlooks rules for a switched-off service, and its follow-up can end with question 75 although the case can still arise. The table of walks has no place for the date, the reader and the commit.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-135/README.md).
+
 ## Brain PR 130
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -68,7 +79,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. All 15 journeys are on Brain's map, and no real omission is called excluded. The method now names a bank that leaves, closes or fails and the monthly and yearly work. Leaving one service or the account at FR is marked missing, but no task or question covers it.
 - **Limits:** the evaluator who read the texts also wrote the list of 40. Whether the new method leads a fresh reviewer to these places is unmeasured.
 - **Sent to Brain:** three findings on the method, first that rare requests and changes have no walk, and six on the table. We described a trial of 14 runs and do not recommend it now. It has not been approved or run.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 135](https://github.com/banking-lab/brain/pull/135) answers all nine findings. We [rechecked it](#brain-pr-135). Two leave a rest: the wording for events from outside, and the follow-up for leaving a service or the account at FR.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-128/README.md).
 
 ## Brain PR 115
