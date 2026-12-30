@@ -63,8 +63,8 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Date:** 2026-12-30. **Model run:** none.
 - **Compared:** the delivery check at [`9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867`](https://github.com/banking-lab/brain/commit/9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867), [brain PR 168](https://github.com/banking-lab/brain/pull/168), with made-up changes in throwaway clones and with the last 90 changes on main.
 - **Result:** no reason to revert. Changed rules, examples, sources, links and log lines are refused if they undo an approval. None of the 90 past changes would have been refused, among them two real renewals.
-- **Limits:** one evaluator chose the changes after reading the code. The replay covers changes as merged, not the steps before.
-- **Sent to Brain:** a gap that names an approved rule stops approvals from counting with only a notice, an old approval can come back, any reason and date will do, the scripts of the pull request do the check, a renewal cannot be pushed with the script before the owner answers, and a space at the end of a line is refused.
+- **Limits:** one evaluator chose the changes after reading the code. The replay covers changes as merged, not the steps before, and only two of them moved approved texts.
+- **Sent to Brain:** a gap that names an approved rule stops approvals from counting with only a notice, an old approval can come back, any reason and date will do, the scripts of the pull request do the check, so a change to them and their tests can remove it, a renewal cannot be pushed with the script before the owner answers, and a change of spacing alone is refused.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-168/README.md).
 
