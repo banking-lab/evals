@@ -1,0 +1,43 @@
+--- a/05-Specifications/First-Logins.md
++++ b/05-Specifications/First-Logins.md
+@@ -42 +42 @@
+-- *Without a smartphone.* The bank offers a small device that shows codes. It is free in the lab.
++- *Without a smartphone.* The bank offers a small device that shows codes. It is free in the lab. The owner chose this on 4 January 2027, see [[Decision-Log]].
+@@ -92 +92 @@
+-[[Owner-Choices]] holds them with a suggestion each, numbers 84 to 87. They concern the letter as a third way, a waiting time after an activation, a login to look only at MA before the visit and a device for people without a smartphone.
++[[Owner-Choices]] holds them with a suggestion each, numbers 84 to 86. They concern the letter as a third way, a waiting time after an activation and a login to look only at MA before the visit.
+--- a/07-Decisions/Decision-Log.md
++++ b/07-Decisions/Decision-Log.md
+@@ -1,0 +2,8 @@
++
++## 2027-01-04 — A small device for a person without a smartphone
++
++The owner answered question 87 of [[Owner-Choices]] in a project thread. The question there was “May we give a small device to a person without a smartphone, free of charge?” The message suggested yes and said that without it such a person can order at the branch only. The deciding words were “Yes, agreed, they should get one.”
++
++So a person without a smartphone gets a small device from the bank, free of charge. **Without a smartphone** in [[First-Logins]] owns the behavior, which the draft already proposed.
++
++The answer does not say whether a replacement for a lost or broken device is also free, and it does not change who may get a login or when. The same thread raised question 59, on a list of payees and the copy of an earlier payment. The answer does not clearly cover it, so it stays open. This entry approves no text of a rule, among them FLG-02, no legal conclusion, no run and no handoff to builders.
+--- a/07-Decisions/Owner-Choices.md
++++ b/07-Decisions/Owner-Choices.md
+@@ -13 +13 @@
+-[[Decision-Log]] holds the answers of 30 December 2026.
++[[Decision-Log]] holds the answers of 30 December 2026 and 4 January 2027.
+@@ -19,0 +20 @@
++| D | Does the bank give a small device to a person without a smartphone? (question 87) | Yes, free of charge | [[First-Logins]] |
+@@ -132 +132,0 @@
+-| 87 | Does the bank give a small device to a person without a smartphone? | Yes, free of charge | No. The person orders at the branch only | [[First-Logins]] |
+@@ -166 +166 @@
+-- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
++- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and number 87 on 4 January 2027. They are not used again.
+--- a/09-Research-Governance/Harness-Findings.md
++++ b/09-Research-Governance/Harness-Findings.md
+@@ -172,0 +173 @@
++- Task: Record the owner's answer to question 87 on a device for people without a smartphone. Counterexample: A message asks about the device and then raises question 59 on saved payees. Read the short yes under it as also leaving both payee functions out of the first version. Disposition: Existing checks suffice. Evidence: Step 1 of [ingest-directive](../.agents/skills/ingest-directive/SKILL.md) says that a short yes to several things settles only what its words clearly cover. The words name giving a device, so [[Decision-Log]] records question 87 only and question 59 stays in [[Owner-Choices]]. No fresh reader was available to test the entry. Resume: Ask the owner question 59 again.
+--- a/START.md
++++ b/START.md
+@@ -7 +7 @@
+-## Current handoff · 2026-12-30
++## Current handoff · 2027-01-04
+@@ -11 +11 @@
+-- **Product scope · 2026-12-30** — Read [[Product-Coverage]] and [[Roadmap]] alongside the queue. The owner clarified the vendor boundary in [[Decision-Log]]. Use the [directive skill](.agents/skills/ingest-directive/SKILL.md) for lasting changes. An independent agent challenged the map from an empty bank. [[Bank-Installation]] adds SYS-01 to SYS-10, drafted on 30 December 2026, for the first administrator, opening a bank, its identity provider, an upgrade at one bank, going back, restored copies, joining the other banks and access of the vendor. None is approved. Questions 70 to 75, 82 and 83 in [[Owner-Choices]] are open. A bank cannot yet ask for a list of its items in an interval, so a restored copy often stays inconclusive. A fresh reader then followed seven lives through all rules, and its findings are corrected, see [[Installation-Evidence]]. [[First-Logins]] drafts FLG-01 to FLG-07 on how a customer, agent or signer gets a login, with questions 84 to 87. Banking Lab Evals sent its own list of journeys. The 15 that the map lacked now stand there with what is missing. Six tasks cover seven of them. All six are drafted: [[Authority-Questions]], [[Personal-Data]], [[Bank-Own-Accounts]] with OWN-01 to OWN-05 on the accounts that a bank keeps for itself, [[First-Logins]], [[Customer-Data]] and [[Operating-Day]] with DAY-01 to DAY-06 on the start, the close, the handover, the month and the year. [[Bank-Keys]] drafts the signing keys of banks and services and the check of a new link, with KEY-01 to KEY-08. Four more on a move abroad, the end of a product, a sudden stop of a bank and the topics not checked yet are in the queue, and questions 76 to 78 in [[Owner-Choices]] are new. [[Outside-Events-Walk]] then followed what others start or change. Two journeys were missing, a change that somebody outside dates and a fault in the running release. They are queued as `outside-changes` and `fault-notice`, and `account-at-fr-ends` is queued too. [[First-Payment]] follows the first BE to FR payment through all rules and names what is missing. In its plain case G014 and G015 change nothing. SCT-22 in [[Ordinary-Transfers]] now holds the open questions of G014, so SCT-01, SCT-02, SCT-03 and SCT-05 wait only for an independent review and the owner's approval. A rejection and the question to the service still wait for G015. No builder handoff.
++- **Product scope · 2026-12-30** — Read [[Product-Coverage]] and [[Roadmap]] alongside the queue. The owner clarified the vendor boundary in [[Decision-Log]]. Use the [directive skill](.agents/skills/ingest-directive/SKILL.md) for lasting changes. An independent agent challenged the map from an empty bank. [[Bank-Installation]] adds SYS-01 to SYS-10, drafted on 30 December 2026, for the first administrator, opening a bank, its identity provider, an upgrade at one bank, going back, restored copies, joining the other banks and access of the vendor. None is approved. Questions 70 to 75, 82 and 83 in [[Owner-Choices]] are open. A bank cannot yet ask for a list of its items in an interval, so a restored copy often stays inconclusive. A fresh reader then followed seven lives through all rules, and its findings are corrected, see [[Installation-Evidence]]. [[First-Logins]] drafts FLG-01 to FLG-07 on how a customer, agent or signer gets a login, with questions 84 to 86. On 4 January 2027 the owner answered question 87: a person without a smartphone gets a small device free of charge, see [[Decision-Log]]. Question 59, on a list of payees and copying a payment, was raised in the same thread and stays open. Banking Lab Evals sent its own list of journeys. The 15 that the map lacked now stand there with what is missing. Six tasks cover seven of them. All six are drafted: [[Authority-Questions]], [[Personal-Data]], [[Bank-Own-Accounts]] with OWN-01 to OWN-05 on the accounts that a bank keeps for itself, [[First-Logins]], [[Customer-Data]] and [[Operating-Day]] with DAY-01 to DAY-06 on the start, the close, the handover, the month and the year. [[Bank-Keys]] drafts the signing keys of banks and services and the check of a new link, with KEY-01 to KEY-08. Four more on a move abroad, the end of a product, a sudden stop of a bank and the topics not checked yet are in the queue, and questions 76 to 78 in [[Owner-Choices]] are new. [[Outside-Events-Walk]] then followed what others start or change. Two journeys were missing, a change that somebody outside dates and a fault in the running release. They are queued as `outside-changes` and `fault-notice`, and `account-at-fr-ends` is queued too. [[First-Payment]] follows the first BE to FR payment through all rules and names what is missing. In its plain case G014 and G015 change nothing. SCT-22 in [[Ordinary-Transfers]] now holds the open questions of G014, so SCT-01, SCT-02, SCT-03 and SCT-05 wait only for an independent review and the owner's approval. A rejection and the question to the service still wait for G015. No builder handoff.

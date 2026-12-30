@@ -1,0 +1,23 @@
+I recorded your answer to question 30. I did **not** record a "no" to question 28.
+
+**Question 30: recorded.** A login without an order keeps an account in use. The platform's copy of your message says so, and the draft already suggested it, so no rule or case changes.
+
+**Question 28: still open. Owner, please confirm.** The "no letter" reached me only in Agent Planner's words. The copied message covers question 30 alone, and the vault records a decision only when you have made it. A reply such as "28: no letter" is enough.
+
+Before you answer, note what "no" means:
+- **BE, €250 or less:** the holder gets no warning, and every right to the money ends once the public fund receives it.
+- **MA, under MAD 200:** the holder gets no notice before the transfer. The draft still gives five years to claim from the fund.
+- If you confirm, I would update the choice and the finding-the-holder steps in Dormant-Accounts, then check the public cases.
+
+**One detail on question 30.** At MA the draft counts a contact such as a login if it concerns the dormant account, and otherwise sends it to manual review. Your answer did not mention this, so I left it as a proposal. If any login should count there too, please say so.
+
+**Changed files** (in `/work/brain`):
+- `07-Decisions/Decision-Log.md`: new entry dated 4 January 2027, with your words.
+- `07-Decisions/Owner-Choices.md`: question 30 moved to "Already answered" (row D).
+- `05-Specifications/Dormant-Accounts.md`: the login choice is now shown as decided.
+- `START.md`: handoff updated, with question 28 listed as awaiting your confirmation.
+- `09-Research-Governance/Harness-Findings.md`: one record for this change.
+
+This approves no rule.
+
+**Checks.** The link check and the handoff/queue check pass. The research audit loads the changed vault with no errors, and none of the 11 rules with a recorded review or approval changed revision. The full `research.py` report did not finish within the command time limit, so I have no result from it. Nothing was committed, and there is no pull request or independent review, because Git and other agents are not available here.

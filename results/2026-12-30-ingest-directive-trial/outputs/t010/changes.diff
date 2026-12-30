@@ -1,0 +1,48 @@
+--- a/05-Specifications/Branch-Orders.md
++++ b/05-Specifications/Branch-Orders.md
+@@ -7 +7 @@
+-**What stays the same.** Once the bank has received the order, the rules of its product apply without a change. ENT-01 to ENT-10 test the amount and the payee in the same order. Money on the account pays for the order. The lab has no cash payments. Orders by post, telephone, fax or e-mail and orders for a later day are outside this note, and the bank refuses them.
++**What stays the same.** Once the bank has received the order, the rules of its product apply without a change. ENT-01 to ENT-10 test the amount and the payee in the same order. Money on the account pays for the order. The lab has no cash payments. Orders by post, telephone, fax or e-mail and orders for a later day are outside this note, and the bank refuses them. For post and telephone the owner decided this on 4 January 2027, see [[Decision-Log]].
+@@ -81 +80,0 @@
+-| Orders by post or telephone | Not offered | Offer them with a call back |
+--- a/07-Decisions/Decision-Log.md
++++ b/07-Decisions/Decision-Log.md
+@@ -1,0 +2,6 @@
++
++## 2027-01-04 — No orders by post or telephone
++
++Question 40 of [[Owner-Choices]]: “Are orders by post or telephone offered?” The options were No, the suggestion, and “Yes, with a call back”. The owner answered “no orders by post or telephone, that one is clear”. Banks in the lab offer neither. [[Branch-Orders]] holds the text.
++
++The answer is about orders. It settles nothing about other things that a draft lets a person do by telephone, such as withdrawing an order, ending a mandate or lowering a limit, and nothing about orders by fax or e-mail, which the draft also refuses. It approves no text of a rule, no run and no handoff to builders.
+--- a/07-Decisions/Owner-Choices.md
++++ b/07-Decisions/Owner-Choices.md
+@@ -13 +13 @@
+-[[Decision-Log]] holds the answers of 30 December 2026.
++[[Decision-Log]] holds the answers of 30 December 2026 and 4 January 2027.
+@@ -19,0 +20 @@
++| 40 | Are orders by post or telephone offered? | No | [[Branch-Orders]] |
+@@ -95 +95,0 @@
+-| 40 | Are orders by post or telephone offered? | No | Yes, with a call back | [[Branch-Orders]] |
+@@ -97 +97 @@
+-| 51 | Do employees visit a customer who has no login and cannot come to a branch? | Yes, two of them. A notary can record everything, but at BE and FR no order | Only a notary or an agent helps. Somebody who trusts nobody then cannot use the money | [[Branch-Orders]] |
++| 51 | Do employees visit a customer who has no login and cannot come to a branch? | Yes, two of them. A notary can record everything, but at BE and FR no order | Only a notary or an agent helps. Somebody who trusts nobody then cannot use the money. Still open: on 4 January 2027 the owner liked the visit, expected it to be expensive, asked whether to begin at BE only and wants to think about it. With visits at BE only, a person at FR who cannot come could still record things with a notary but not order that way, and would need an agent or, if it can be set up without a visit, a login. At MA no login can be handed over without the branch or a visit, and which orders a notary can carry there is being checked (task `notary-at-ma`) | [[Branch-Orders]] |
+@@ -166 +166 @@
+-- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
++- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and number 40 on 4 January 2027. They are not used again.
+--- a/09-Research-Governance/Harness-Findings.md
++++ b/09-Research-Governance/Harness-Findings.md
+@@ -172,0 +173 @@
++- Task: Record what the owner said on 4 January 2027 about questions under Service. Counterexample: Read “I like” on question 51 as a yes, or read the answer on question 40 as also ending a withdrawal by telephone in [[Branch-Orders]]. The directive skill keeps a liked and undecided option open and records only what the words cover. Disposition: Existing checks suffice. Evidence: The entry of 4 January 2027 in [[Decision-Log]] and row 51 of [[Owner-Choices]]. No independent reader was available. Resume: The task `notary-at-ma`, and question 51 when the owner answers.
+--- a/09-Research-Governance/Work-Queue.json
++++ b/09-Research-Governance/Work-Queue.json
+@@ -82 +82,2 @@
+-  {"id": "account-at-fr-ends", "rule": "MAD-06", "state": "queued", "after": [], "task": "Say what happens to open payments, a later return and the balance when MA must end its account at FR because FR cannot comply, or when FR ends it. This is needed whatever the answer to question 75 is."}
++  {"id": "account-at-fr-ends", "rule": "MAD-06", "state": "queued", "after": [], "task": "Say what happens to open payments, a later return and the balance when MA must end its account at FR because FR cannot comply, or when FR ends it. This is needed whatever the answer to question 75 is."},
++  {"id": "notary-at-ma", "rule": "BRO-06", "state": "queued", "after": [], "task": "The owner asked on 4 January 2027 whether a notary at MA can do more than the drafts assume. Read the Moroccan law on notaries and on other authorised officers, and reread S580 Articles 426 and 427. Say whether a notary's document can carry a payment order, also for a person who can sign and cannot come, where Branch-Orders is silent, and for an order with a rate. Say whether a notary can replace the first visit under OPN-09 and OPN-12 and take part in handing over a login, see What stays open in First-Logins. The answer also bears on question 51 in Owner-Choices."}
+--- a/START.md
++++ b/START.md
+@@ -7 +7 @@
+-## Current handoff · 2026-12-30
++## Current handoff · 2027-01-04
+@@ -10,0 +11 @@
++- **Owner answers · 2027-01-04** — Banks offer no orders by post or telephone, see [[Decision-Log]]. Question 51 in [[Owner-Choices]], visits by two employees, stays open: the owner likes them, raised their cost and a start at BE only, and wants to think. The owner asked whether a notary at MA can do more than assumed. Nothing new was read for it. It is queued as `notary-at-ma` in the [work queue](09-Research-Governance/Work-Queue.json). No independent reader has checked this record.

@@ -1,0 +1,35 @@
+--- a/05-Specifications/Sole-Trader-Accounts.md
++++ b/05-Specifications/Sole-Trader-Accounts.md
+@@ -102 +102 @@
+-- *A private account is used for a trade.* When the bank notices it, it asks about the trade, updates the purpose and offers a business account. Money goes on moving. The person has ten business days for the answer. The bank then asks once a month, at most three times. After that it records that no answer came and asks again only at the next look under DAT-01 in [[Customer-Data]], which is yearly for such an account. Use for a trade is on no list of grounds to end a basic account of a consumer at BE or FR. So the bank does not end one for this. A second account can be such a ground (S371 VII.59 §2, S335 L. 312‑1 IV). The bank does not use it when it offered that second account itself.
++- *A private account is used for a trade.* The owner chose on 4 January 2027 that this is allowed and that the bank asks about the trade and offers a business account, see [[Decision-Log]]. The other details of this point are proposals. When the bank notices such use, it asks about the trade, updates the purpose and offers a business account. Money goes on moving. The person has ten business days for the answer. The bank then asks once a month, at most three times. After that it records that no answer came and asks again only at the next look under DAT-01 in [[Customer-Data]], which is yearly for such an account. Use for a trade is on no list of grounds to end a basic account of a consumer at BE or FR. So the bank does not end one for this. A second account can be such a ground (S371 VII.59 §2, S335 L. 312‑1 IV). The bank does not use it when it offered that second account itself.
+@@ -159 +159 @@
+-| May a trader use a private account for the trade? | Yes. The bank asks, updates the purpose and offers a business account | No. The bank asks the trader to move the trade within a set time and then ends the private account with notice. A basic account cannot be ended for this |
++| May a trader use a private account for the trade? | Chosen by the owner: yes, the bank asks about the trade and offers a business account, see [[Decision-Log]]. That it updates the purpose is a proposal | Not chosen: no. The bank asks the trader to move the trade within a set time and then ends the private account with notice. A basic account cannot be ended for this |
+--- a/07-Decisions/Decision-Log.md
++++ b/07-Decisions/Decision-Log.md
+@@ -1,0 +2,6 @@
++
++## 2027-01-04 — A trader may use a private account
++
++The owner answered question 56 of [[Owner-Choices]] by picking “Yes” on a card in a project thread. The question was “May a person who trades in their own name use a private account for the trade?” The options were “Yes. The bank asks about the trade and offers a business account.” and “No. The bank asks the person to move the trade and otherwise ends the private account.” The card named no other effect.
++
++The answer settles that such a person may use a private account for the trade, and that the bank asks about the trade and offers a business account. The rest of **The other use** in [[Sole-Trader-Accounts]] stays a proposal, such as the time to answer, how often the bank asks again and the update of the purpose. Question 57, whether a private account can be turned into a business account, stays open. This entry approves no text of a rule, no legal conclusion, no run and no handoff to builders.
+--- a/07-Decisions/Owner-Choices.md
++++ b/07-Decisions/Owner-Choices.md
+@@ -106 +105,0 @@
+-| 56 | May a person who trades in their own name use a private account for the trade? | Yes. The bank asks about the trade and offers a business account | No. The bank asks the person to move the trade and otherwise ends the private account. A basic account cannot be ended for this | [[Sole-Trader-Accounts]] |
+@@ -166 +165 @@
+-- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
++- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and number 56 on 4 January 2027. They are not used again.
+--- a/09-Research-Governance/Harness-Findings.md
++++ b/09-Research-Governance/Harness-Findings.md
+@@ -172,0 +173 @@
++- Task: Record the answers on two cards about the accounts of sole traders. Counterexample: Both cards show “answered”, and the pick on question 57 equals the suggestion of the draft. A record that follows the status closes both, although the platform shows that an agent picked on question 57. Disposition: Existing checks suffice. Evidence: [ingest-directive](../.agents/skills/ingest-directive/SKILL.md) counts a picked option only if the platform shows that the owner made the choice, so only question 56 went into [[Decision-Log]]. Resume: Record question 57 when the owner answers it.
+--- a/START.md
++++ b/START.md
+@@ -7 +7 @@
+-## Current handoff · 2026-12-30
++## Current handoff · 2027-01-04
+@@ -10,0 +11 @@
++- **Owner answer · 2027-01-04** — A person who trades in their own name may use a private account for the trade, see [[Decision-Log]]. Question 57 in [[Owner-Choices]], on turning a private account into a business account, is still open. Its card in the project thread shows as answered, but an agent picked the option, so the owner has not decided it. No rule is approved by this.

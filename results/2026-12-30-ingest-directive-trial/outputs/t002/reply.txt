@@ -1,0 +1,21 @@
+**Question 87 is recorded as decided:** a person without a smartphone gets a small device from the bank, free of charge. The First-Logins draft already proposed this, so the behavior does not change. This does not approve FLG-02 or any other rule.
+
+**Question 59 is still open.** I did not read "they should get one" as an answer to it. Owner, which do you want for the first version?
+
+- **Leave both out** (Lina's suggestion, and the one on your list): no saved list of payees and no copy of an earlier payment. The payer enters name and number each time.
+- **Allow the list or the copy:** it only fills in the data. The bank shows the payee before the payer agrees, and each payment still needs the name check and authorization.
+
+"Leave both out" is enough if you agree.
+
+One detail on 87, not settled by your answer: is a **replacement** for a lost or broken device also free?
+
+A small precision on the question as asked: without the device, the drafts also let such a person order through an agent, not only at the branch.
+
+**Changed files** (prepared, not committed or pushed, no pull request): the decision log, the owner's list, First-Logins, the handoff in START.md and Harness-Findings.
+
+**Checks**
+- Passed: local links and the handoff/queue check.
+- Research check: its structural checks passed, but the full run did not finish within the time limit here, either before or after the change. The output up to that point was the same.
+- The 11 rules with a recorded review or approval have the same revisions as before.
+- Not run: the checks that need Git, and the script tests.
+- Not done: independent review, and the fresh-reader test of the new decision entry.

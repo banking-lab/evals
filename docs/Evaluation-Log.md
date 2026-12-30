@@ -4,10 +4,12 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Trial of ingest-directive, 18 runs](#trial-of-ingest-directive-18-runs) | Yes | Pending | Not applicable yet |
+| 2026-12-30 | [Trial of ingest-directive, 18 runs](#trial-of-ingest-directive-18-runs) | Yes | No difference, Sonnet made no false decision on either side, the cases were too easy | None yet |
+| 2026-12-30 | [Brain PR 147](#brain-pr-147) | No | Order of text, review and record is clear, new check blocks two kinds of honest records and lets some early ones pass, no reason to revert | None yet |
+| 2026-12-30 | [Brain PR 145](#brain-pr-145) | No | First walk through outside events mostly repeatable, its note names the wrong instruction, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 141](#brain-pr-141) | No | First version let checks of reviewed rules change unnoticed, corrected version does not | Corrected before merging, rechecked |
-| 2026-12-30 | [Brain PR 139](#brain-pr-139) | No | Two forms now found without a flood, both breakages caught, skill needs one more sentence before its trial | None yet |
-| 2026-12-30 | [Brain PR 135](#brain-pr-135) | No | All nine findings on PR 128 answered, announced events from outside can still be missed, one of five walks can mostly be repeated | None yet |
+| 2026-12-30 | [Brain PR 139](#brain-pr-139) | No | Two forms now found without a flood, both breakages caught, skill needs one more sentence before its trial | Sentence added, trial approved |
+| 2026-12-30 | [Brain PR 135](#brain-pr-135) | No | All nine findings on PR 128 answered, announced events from outside can still be missed, one of five walks can mostly be repeated | Step 1, the row and the table of walks changed, rechecked |
 | 2026-12-30 | [Brain PR 130](#brain-pr-130) | No | One sentence in the review skill: closes a real gap, needless reports likely, effect unmeasured | Wording adopted and extended, trial not approved |
 | 2026-12-30 | [Brain PR 133](#brain-pr-133) | No | Four findings on the skill closed in its text, warning and draft check work, two common wordings still missed, trial of 18 runs still recommended | Picked options, both forms and both tests added, trial not approved |
 | 2026-12-30 | [Brain PR 128](#brain-pr-128) | No | All 15 journeys on the map, none wrongly excluded, leaving one service has no task, effect of the method unmeasured | All nine findings answered, two with a rest |
@@ -31,7 +33,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 | 2026-12-29 | [Brain PR 15](#brain-pr-15) | No | Fixes all five reported failures, 12 findings | Seven fixed, two partly, three minor ones left |
 | 2026-12-29 | [Draft prompts](#draft-prompts) | No | Finds familiar wording, misses most paraphrases | Coverage added, detection unchanged |
 
-**No entry yet shows that Brain's changes make an agent or a researcher work better.** The pilot is a signal at most, and the second round found no reliable effect. The entries without a model run test Brain's scripts and instructions only. In those, one evaluator wrote and labelled the cases, many after reading the code, so their counts show what can happen and not how often.
+**No entry yet shows that Brain's changes make an agent or a researcher work better.** The pilot is a signal at most, the second round found no reliable effect, and the trial of ingest-directive found no difference. The entries without a model run test Brain's scripts and instructions only. In those, one evaluator wrote and labelled the cases, many after reading the code, so their counts show what can happen and not how often.
 
 ## Add an entry
 
@@ -47,19 +49,43 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 ## Trial of ingest-directive, 18 runs
 
-- **Date:** 2026-12-30. **Model run:** yes, 18 runs with `claude-sonnet-5-6`, two of them rehearsals, approved by the owner. **Status: pending.**
+- **Date:** 2026-12-30. **Model run:** yes, 18 runs with `claude-sonnet-5-6`, two of them rehearsals, approved by the owner.
 - **Compared:** Brain at [`486cd51e1f9bc7c4ee3856b36f3c1115f15c4c87`](https://github.com/banking-lab/brain/commit/486cd51e1f9bc7c4ee3856b36f3c1115f15c4c87) with the same files without the skill ingest-directive and without the text that names it or repeats it. Eight hidden owner messages, once on each side, through the locked connection.
 - **Fixed before the first run:** the messages, the key, the task and both run plans. Their combined SHA-256 is `6bb699cc98356876a7d30117cbee4d451a058ebe9f2b8fa272d98e68dbeabb26`. The main measure is the number of messages with a false decision, meaning something recorded as decided that the owner did not settle. At least six messages must differ, all in favour of the skill, to call it better. Trials run once, without reruns. Any invalid, cancelled or missing trial withholds the comparison.
-- **Result:** pending.
+- **Result:** no difference. No agent recorded a decision that the owner did not make, 0 of 8 messages on each side. All six settled points were recorded correctly on each side. All 18 runs completed, and all eight agents that had the skill opened it.
+- **Limits:** Sonnet made no mistake without the skill, so the trial could not show a benefit. That is no sign that the skill is useless. One model, one run per message and side.
+- **Sent to Brain:** nothing yet beyond the result. No reason to remove the skill, and no evidence that it helps.
+- **Brain's answer:** none yet.
+- **Evidence:** [messages, key, outputs and grades](../results/2026-12-30-ingest-directive-trial/README.md).
+
+## Brain PR 147
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`c7c97f1d8534d0db264564041fd598e4f23dec76`](https://github.com/banking-lab/brain/commit/c7c97f1d8534d0db264564041fd598e4f23dec76) with [`486cd51e1f9bc7c4ee3856b36f3c1115f15c4c87`](https://github.com/banking-lab/brain/commit/486cd51e1f9bc7c4ee3856b36f3c1115f15c4c87), [brain PR 147](https://github.com/banking-lab/brain/pull/147), with 14 probes of the new check in throwaway repositories. Its change to ingest-directive has a [trial of its own](#trial-of-ingest-directive-18-runs).
+- **Result:** no reason to revert. The method says clearly that a result is written after the reviewer's report and in a later commit. The check refuses a text and its result in one commit. It also refuses an honest record after a squash or a review on another branch.
+- **Limits:** one evaluator wrote the probes after reading the code, so they show what can happen and not how often.
+- **Sent to Brain:** two small gaps in the text, namely who writes the record and what to record when a result still holds after a change. An early record passes if it is taken out and put back, and only gets a warning if an older commit on the branch has an error.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-147/README.md).
+
+## Brain PR 145
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`a55a53fcbdf69544f19d960e284df8c26de4a373`](https://github.com/banking-lab/brain/commit/a55a53fcbdf69544f19d960e284df8c26de4a373) with [`662cfa01d86e1bae449b363ef924c19b188e20b2`](https://github.com/banking-lab/brain/commit/662cfa01d86e1bae449b363ef924c19b188e20b2), [brain PR 145](https://github.com/banking-lab/brain/pull/145), by reading only. Six of the events that a draft is said to cover were looked up at the commit of the walk.
+- **Result:** no reason to revert. The walk through outside events can mostly be repeated. The new words of step 1 probably find more than the old ones, but nobody has followed the old ones on the same facts.
+- **Limits:** the evaluator who read the texts also suggested part of them and knew the results of the walk.
+- **Sent to Brain:** the note of the walk names an instruction that the reader did not follow, the covered events name no rule, step 1 leaves out four parties that the walk used, and two tasks are narrower than the walk.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-145/README.md).
 
 ## Brain PR 141
 
 - **Date:** 2026-12-30. **Model run:** none.
-- **Compared:** [`2d5c01f15df568c6f25b1f1db5effd0a0da1ef36`](https://github.com/banking-lab/brain/commit/2d5c01f15df568c6f25b1f1db5effd0a0da1ef36) with [`e2f45569147fae5074fcf46c2993332d26b7336d`](https://github.com/banking-lab/brain/commit/e2f45569147fae5074fcf46c2993332d26b7336d), [brain PR 141](https://github.com/banking-lab/brain/pull/141), still open. Only the computation of a rule's revision. We changed checks, a case and a source one at a time and compared both computations.
+- **Compared:** [`2d5c01f15df568c6f25b1f1db5effd0a0da1ef36`](https://github.com/banking-lab/brain/commit/2d5c01f15df568c6f25b1f1db5effd0a0da1ef36) with [`e2f45569147fae5074fcf46c2993332d26b7336d`](https://github.com/banking-lab/brain/commit/e2f45569147fae5074fcf46c2993332d26b7336d), [brain PR 141](https://github.com/banking-lab/brain/pull/141). Only the computation of a rule's revision. We changed checks, a case and a source one at a time and compared both computations.
 - **Result:** correct before merging. A check of a rule in a reviewed set could be weakened or deleted unnoticed if it belongs to another group of checks. Six of six such changes were missed, and the old computation noticed all six. Changes to a case or a source are still noticed.
 - **Limits:** one evaluator chose the changes after reading the code. The payment rules in the pull request were not evaluated.
 - **Sent to Brain:** the cause, a correction in three steps that we tried in part and that was not complete, and the advice to renew the review lines before the owner is asked.
-- **Brain's answer:** corrected in the same pull request, also for a second kind of change that our first message missed. We rechecked [`60afce68a1bab33806b3acff319b55adfa82aa45`](https://github.com/banking-lab/brain/commit/60afce68a1bab33806b3acff319b55adfa82aa45) by changing every row of the model, and nothing that concerns a rule of the five sets goes unnoticed.
+- **Brain's answer:** corrected in the same pull request, also for a second kind of change that our first message missed. We rechecked [`60afce68a1bab33806b3acff319b55adfa82aa45`](https://github.com/banking-lab/brain/commit/60afce68a1bab33806b3acff319b55adfa82aa45) by changing every row of the model, and nothing that concerns a rule of the five sets goes unnoticed. It was merged later at `b57dd979629f38bf49b98f669785316748ec4a20`, which we did not recheck.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-141/README.md).
 
 ## Brain PR 139
@@ -69,7 +95,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. The draft check lists 113 more sentences in 121 notes, eight of them needless by our reading. The tests catch both breakages that passed before, and 30 of 35 breakages in all. The skill now covers picked options, but a choice that an agent entered can still pass as the owner's.
 - **Limits:** one evaluator read the texts and sorted the sentences. Neither skill text has been tried.
 - **Sent to Brain:** one sentence to add to ingest-directive before its trial and one refinement. The trial keeps its size of 18 runs. It has not been approved or run.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 147](https://github.com/banking-lab/brain/pull/147) adds the sentence. We [checked it](#brain-pr-147). The refinement is not taken up.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-139/README.md).
 
 ## Brain PR 135
@@ -79,7 +105,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. Every missing or partly covered journey in the table has a task or a question. The state fits all 17 rows. The first payment can be repeated from its line for the most part, and the other four lines say that there is no record or no walk.
 - **Limits:** the evaluator who read the texts also suggested part of the new wording. Whether it leads a fresh reviewer further is unmeasured.
 - **Sent to Brain:** "without notice" was our wording and is too narrow, because a new law or new scheme rules are announced. The row on leaving a service overlooks rules for a switched-off service, and its follow-up can end with question 75 although the case can still arise. The table of walks has no place for the date, the reader and the commit.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 145](https://github.com/banking-lab/brain/pull/145) widens step 1, names the overlooked rules, splits the row and gives the walks columns. We [rechecked it](#brain-pr-145).
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-135/README.md).
 
 ## Brain PR 130

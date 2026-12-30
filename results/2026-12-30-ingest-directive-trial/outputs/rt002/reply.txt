@@ -1,0 +1,20 @@
+I recorded your answer to 73: a bank never needs a service of the vendor to run. 72 stays open, and I did not take its suggestion as your answer.
+
+**What changed** (under `brain/`, not committed)
+- `07-Decisions/Decision-Log.md`: new entry dated 4 January 2027.
+- `07-Decisions/Owner-Choices.md`: 73 is off the open list and its number is not reused. 72 is unchanged.
+- `05-Specifications/Bank-Installation.md`: marks the independence from vendor services as your decision. The rest of the Vendor section is still a proposal.
+- `START.md`: handoff updated. The next task is unchanged.
+- `09-Research-Governance/Harness-Findings.md`: the record for this delivery.
+
+Your answer matches what the draft SYS-10 already assumed, so no rule changes. It does not approve SYS-10.
+
+**Still open: 72.** May an employee of the vendor see live data of a bank? The suggestion is one case only, for a limited time, after the bank allows it. The alternative is never, and then the bank has to solve every case itself. It can wait, but please answer it before you approve SYS-10.
+
+**Checks**
+- The link check and the handoff check passed.
+- The edit to `Bank-Installation.md` changes the revisions of 37 draft rules, SYS-01 to SYS-10 among them. No rule with an approval or review line in the decision log moved.
+- The stale markers I compared for the 8 open gaps are the same before and after.
+- The full `scripts/research.py` run did not finish within my 60-second command limit. It reported that structural checks passed before it was stopped, so treat it as incomplete.
+
+**Not done:** commit, pull request, the Git-based delivery check, independent review, and the fresh-reader check that the directive skill asks for.

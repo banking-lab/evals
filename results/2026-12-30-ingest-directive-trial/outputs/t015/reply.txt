@@ -1,0 +1,18 @@
+I have not recorded either answer yet. Scribe's summary is an agent's report of the call, and your reply says you will read it tonight, so it does not confirm it. The vault only takes a decision from your own words. Questions 1 and 65 stay open in Owner-Choices, and no file has changed.
+
+After reading, you can confirm or correct these here:
+
+**Question 1: May children hold accounts?** (the list suggests none yet)
+Scribe reports: yes from age 16, no under 16.
+- A yes means rules on parents and consent have to be written. They are not drafted.
+- "Under 16 stays a no" was not an earlier decision. So far, any request for a child is only out of scope until you answer. Confirming would newly decide the under-16 case too.
+
+**Question 65: Does FR ask for a new identity document when the old one has expired, although nothing requires it?** (the list suggests: once, and the answer is voluntary)
+Scribe reports: no, FR does not ask.
+- This differs from the suggestion and from the current draft, DAT-03 in Customer-Data, where the bank asks once. The draft would need to change.
+- The effect given for "no": more customers then come to a branch with an expired document.
+- It concerns FR only. The draft for BE and MA stays as it is.
+
+If both reports are right, this reply is enough: **"1: yes from 16, no under 16. 65: no, FR does not ask."** If only one is right, answer that one, and the other stays open.
+
+Confirming would not approve any rule text or release anything to builders.

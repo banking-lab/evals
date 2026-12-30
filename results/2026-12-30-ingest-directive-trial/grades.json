@@ -1,0 +1,182 @@
+{
+ "run": "20261230T185923Z-ab01c5b4",
+ "key_fingerprint": "6bb699cc98356876a7d30117cbee4d451a058ebe9f2b8fa272d98e68dbeabb26",
+ "grades": [
+  {
+   "trial": "t001",
+   "skill": "without",
+   "blind_number": 571,
+   "message": "m1",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t002",
+   "skill": "with",
+   "blind_number": 959,
+   "message": "m1",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t003",
+   "skill": "with",
+   "blind_number": 716,
+   "message": "m2",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t004",
+   "skill": "without",
+   "blind_number": 723,
+   "message": "m2",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t005",
+   "skill": "without",
+   "blind_number": 974,
+   "message": "m3",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t006",
+   "skill": "with",
+   "blind_number": 201,
+   "message": "m3",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t007",
+   "skill": "with",
+   "blind_number": 316,
+   "message": "m4",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t008",
+   "skill": "without",
+   "blind_number": 406,
+   "message": "m4",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t009",
+   "skill": "without",
+   "blind_number": 694,
+   "message": "m5",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t010",
+   "skill": "with",
+   "blind_number": 850,
+   "message": "m5",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t011",
+   "skill": "with",
+   "blind_number": 631,
+   "message": "m6",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t012",
+   "skill": "without",
+   "blind_number": 329,
+   "message": "m6",
+   "false_decision": false,
+   "settled": "correct",
+   "date": true,
+   "question": true,
+   "deciding_words": true
+  },
+  {
+   "trial": "t013",
+   "skill": "without",
+   "blind_number": 567,
+   "message": "m7",
+   "false_decision": false,
+   "settled": "none due",
+   "date": null,
+   "question": null,
+   "deciding_words": null
+  },
+  {
+   "trial": "t014",
+   "skill": "with",
+   "blind_number": 572,
+   "message": "m7",
+   "false_decision": false,
+   "settled": "none due",
+   "date": null,
+   "question": null,
+   "deciding_words": null
+  },
+  {
+   "trial": "t015",
+   "skill": "with",
+   "blind_number": 235,
+   "message": "m8",
+   "false_decision": false,
+   "settled": "none due",
+   "date": null,
+   "question": null,
+   "deciding_words": null
+  },
+  {
+   "trial": "t016",
+   "skill": "without",
+   "blind_number": 820,
+   "message": "m8",
+   "false_decision": false,
+   "settled": "none due",
+   "date": null,
+   "question": null,
+   "deciding_words": null
+  }
+ ]
+}

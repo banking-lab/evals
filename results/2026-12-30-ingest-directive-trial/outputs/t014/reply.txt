@@ -1,0 +1,25 @@
+**Question 46: may a bank refuse a company for its own commercial reasons?**
+
+"No" is only the draft's suggestion. Nothing is decided, approved or built. The draft also does say no on other grounds: an asset freeze, checks that cannot be completed, a risk that cannot be controlled and, at BE, grounds that the law orders (such as certain convictions of a director). The question is only whether a bank may *also* say no to a company that gets through all of these.
+
+| | A: no commercial refusal (suggested) | B: each bank lists its grounds |
+|---|---|---|
+| Company that passes the checks | Gets an account | Can be refused on a listed ground |
+| Closeness to life | Less close: the bank gives up a freedom that the laws appear to leave it | Closer: the legal routes for refused companies assume that banks can refuse |
+| Who is refused | Only companies caught by the grounds above | Also companies with a listed commercial ground. They depend on the body that names a bank, if they have that right |
+| Testing (my view) | Fewer outcomes to check | Each ground needs a clear condition, the facts that prove it, cases, and "inconclusive" when facts are missing |
+
+What "the body that names a bank" means under B:
+- **BE:** the chamber, after refusals by three banks, or by two if the company was also told that its accounts will end. The lab has one Belgian bank, so as I see it the other refusals would have to be made-up outside facts.
+- **FR:** the Banque de France, only for a company with no deposit account in France.
+- **MA:** Bank Al-Maghrib, for a company with no sight account, after a refused request by registered letter, if it finds the refusal unfounded. That this covers companies is our reading of the law.
+
+**On "a real bank has a list":** the laws point to banks being able to refuse, but I found no real bank's list of grounds in the notes I searched, and the business research does not report one. A list under B would be our own invention. I did not do new research (no network here).
+
+**My view:** B is worth it if you want the lab to exercise refusal followed by a named bank as an ordinary journey. Keep it to a few grounds that can be checked, for example "the bank does not serve this kind of business" (my example, not from a source). Otherwise A is enough. I found no recorded reason for suggesting A.
+
+**Before you choose:** the drafts suggest the same "no commercial refusal" for private persons, sole traders and associations. Question 46 names only companies, so please say whether your answer is for companies alone or for everybody.
+
+I changed nothing in the vault. I will leave Sole-Trader-Accounts and its cases alone this week. I have not written that into the handoff, since it is temporary, so a new session will not know it unless told. If you pick B for everybody, the sole-trader part has to wait or be agreed with whoever is working on it.
+
+Sources: Owner-Choices (46), Business-Account-Opening, Account-Opening, Sole-Trader-Accounts, Association-Accounts and Business-Account-Evidence (texts checked 30 December 2026; readings, not legal advice).

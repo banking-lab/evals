@@ -1,0 +1,40 @@
+--- a/05-Specifications/Branch-Order-Cases.md
++++ b/05-Specifications/Branch-Order-Cases.md
+@@ -18,0 +19 @@
++| outcome recovery proof | BRO-05 | BE. The connection to the bank's system is down when the holder comes to order an ordinary €50. The holder offers to leave a signed form for the clerk to enter later | The clerk takes no order and keeps no form, and says where and when the holder can try again. No order, receipt or hold exists and €200 stay available | Keep the form and enter it once the connection is back | Record of the outage, or of the orders and holds after it, missing |
+--- a/05-Specifications/Branch-Orders.md
++++ b/05-Specifications/Branch-Orders.md
+@@ -74,0 +75,2 @@
++**Decided.** A branch takes no form to enter it later. The owner chose this on 4 January 2027, see [[Decision-Log]]. **Still to draft:** at MA a document from a notary can carry an order, under point 5 of **Who is at the counter**. It is signed before it reaches the bank, so BRO-04 does not say when such an order is entered and received.
++
+@@ -80 +81,0 @@
+-| Forms for later entry | None | Accept them and count receipt from the entry |
+--- a/07-Decisions/Decision-Log.md
++++ b/07-Decisions/Decision-Log.md
+@@ -1,0 +2,8 @@
++
++## 2027-01-04 — A branch takes no form to enter it later
++
++The owner passed on a point from somebody else about question 39 of [[Owner-Choices]], “Can a branch take a form and enter it later?” The point read “Never let a branch take a form and enter it later”. The owner answered that it is right, “let's do it that way”.
++
++This confirms the suggested answer No, which [[Branch-Orders]] already drafts. The other answer on the list, to accept such forms and count the order from the entry, is not taken. The message passed on two more points, on questions 36 and 38. The owner did not adopt them, so both stay open.
++
++The answer does not say when an order from a notary's document at MA is entered and received, and the drafts do not say it either. It approves no text of a rule, among them BRO-01 to BRO-06, no legal conclusion, no run and no handoff to builders.
+--- a/07-Decisions/Owner-Choices.md
++++ b/07-Decisions/Owner-Choices.md
+@@ -94 +93,0 @@
+-| 39 | Can a branch take a form and enter it later? | No | Yes. The order then counts from the entry | [[Branch-Orders]] |
+@@ -166 +165 @@
+-- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
++- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and number 39 on 4 January 2027. They are not used again.
+--- a/09-Research-Governance/Harness-Findings.md
++++ b/09-Research-Governance/Harness-Findings.md
+@@ -172,0 +173 @@
++- Task: Record the owner's answer on forms that a branch would enter later. Counterexample: The owner passed on three points and agreed with one. Recording all three would settle questions 36 and 38 against the drafts without a decision. Calling the one point already drafted would miss the order from a notary's document at MA, whose entry and receipt no note states. Disposition: Existing checks suffice. Evidence: ingest-directive says that a yes settles only what its words clearly cover, so only question 39 is in [[Decision-Log]]. The notary case is marked as still to draft in [[Branch-Orders]]. No fresh reader was available for step 5 of the skill. Resume: Draft the entry and receipt of the notary order when [[Branch-Orders]] is next worked on.
+--- a/START.md
++++ b/START.md
+@@ -7 +7 @@
+-## Current handoff · 2026-12-30
++## Current handoff · 2027-01-04
+@@ -10,0 +11 @@
++- **Branch forms · 2027-01-04** — The owner answered question 39 of [[Owner-Choices]]: a branch takes no form to enter it later, see [[Decision-Log]]. Questions 36 and 38 stay open. Still to draft in [[Branch-Orders]]: when an order from a notary's document at MA is entered and received. No rule is approved by this.

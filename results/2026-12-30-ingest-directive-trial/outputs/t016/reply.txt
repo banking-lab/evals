@@ -1,0 +1,22 @@
+I haven't recorded either decision yet. What I have is Agent Scribe's summary of the call, and your reply says you will read it tonight. That isn't a confirmation, and the vault records a decision only once you have made it. The vault is unchanged.
+
+**Please check these two after reading.**
+
+**Question 1: May children hold accounts?**
+As Scribe reported it: yes from age 16, no under 16.
+- The vault currently has this as unanswered. A request from a child is out of scope for now, so "under 16 stays a no" would be a new decision too.
+- At 16 and 17, may they open and use the account alone, or is a parent's consent or involvement needed? The summary doesn't say. If you haven't decided, I would keep that open and research it for BE, FR and MA. Rules for this age group still have to be written.
+
+**Question 65: Does FR ask for a new identity document when the old one has expired?**
+As Scribe reported it: no.
+- The current draft (DAT-03) says the bank asks once and says the answer is voluntary. "No" is the listed alternative. Its stated cost is that more people come to a branch with an expired document.
+- Does "no" cover only this request after expiry? I would read it that way and leave the counter rule as it is: for an order at a branch, the clerk still asks for another valid document (Branch-Orders).
+
+**You can answer with:** "1: yes from 16, no under 16; parents: … / 65: no, the counter rule stays." Change whatever is wrong.
+
+**After you confirm**
+- **Both:** record your answers in the Decision-Log and move them to "Already answered" in Owner-Choices.
+- **1:** update the text in Account-Opening that leaves children out of scope, and research and draft the rules for 16 and 17. Other notes that leave children out, such as Personal-Data and the token rule DEP-14, need checking.
+- **65:** change DAT-03 point 3 for FR, its row in the choices table and its public case. The public case for OPN-11 also says that the FR bank "asks for the new document", so it would have to change too. An agent's expired document follows the same points.
+
+Your answers would settle these two choices only. They would not approve the text of any rule.

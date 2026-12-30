@@ -1,0 +1,23 @@
+I recorded your answer on **39: a branch takes no form to enter it later.** That was already the suggestion and the draft, so no rule changes. If the branch has no connection to the bank's system, it takes no order and the customer has to try again.
+
+**38 and 36 are still open.** You agreed with her first point and called the rest interesting reading, so I did not take those two over. Both differ from the current suggestions:
+
+| No. | Current suggestion | Her view, the listed alternative |
+|---|---|---|
+| 38, expired document | Accept with a second valid document or, at BE and FR, a check by a second employee. MA already refuses without a valid one | Refuse until there is a valid one |
+| 36, statements | Monthly for every customer, a free paper copy at BE and MA, and a yearly overview | Only what each country's law asks (at MA, every three months) |
+
+If you want her version of either, say so by number.
+
+**One gap to draft, no answer needed from you now:** at MA a notary's document can carry an order, but no note says when that order is entered and received. BRO-04 ties receipt to sending it "directly after the signature", which cannot work for a document signed elsewhere. I marked it as still to draft.
+
+**Changed, in `/work/brain`:**
+- `07-Decisions/Decision-Log.md`: the decision
+- `07-Decisions/Owner-Choices.md`: 39 taken off the open list
+- `05-Specifications/Branch-Orders.md`: marked as decided, plus the gap
+- `05-Specifications/Branch-Order-Cases.md`: one new unexecuted case, a connection outage before the order
+- `START.md` and `09-Research-Governance/Harness-Findings.md`: handoff and delivery record
+
+**Checked:** the link check and handoff check pass. With the date set to 4 January 2027, the research audit loads without structural errors, the results for the eight open gaps are unchanged, and the revisions of the rules with a recorded approval or review did not move.
+
+**Not done:** the full `research.py` report did not finish within the 60-second command limit, and I did not run the test scripts. There is no commit, pull request or independent review, and no fresh reader checked the entry. I wrote it and compared it with your message myself.

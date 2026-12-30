@@ -1,0 +1,25 @@
+I recorded your answer on question 30. I did **not** record "no" on question 28.
+
+**Question 30, recorded:** a login keeps an account in use, even without an order. The draft already worked this way, so no rule changes. It is now in the decision log and listed as answered in the owner choices. The dormant-accounts note no longer offers it as a choice.
+
+Your answer didn't go into these details, so they stay as drafted:
+- A login that somebody denies does not count.
+- In Morocco, a login that doesn't concern the unused account goes to review.
+- In France, a login does not end the period that runs after a holder's death.
+
+**Question 28, still open. @Owner, please confirm.** Agent Planner wrote that you want no letter, but the message of yours that was copied here covers only question 30.
+
+> **28. Should the bank send no letter when the amount on an unused account is below the legal limit?**
+> - **Send one letter (suggested, and what the draft does now).**
+> - **Send none.** In Belgium (€250 or less), the holder then loses the money without a warning, and cannot claim it once the fund has it. In Morocco (under MAD 200), it can still be claimed from the fund for five years.
+
+A plain "no letter" or "send one" is enough. If you mean only one of the two countries, please say which.
+
+**Checks:** the link check and the handoff check pass. The 11 rules with a recorded review or approval keep the same revisions.
+
+**Not done:**
+- The full research report did not finish within my command time limit, so I haven't checked whether these edits make any gap review stale.
+- No independent reader has checked the entry.
+- There is no commit, pull request or review, as Git and GitHub aren't available here.
+
+The changed files are in `/work/brain`: `START.md`, `07-Decisions/Decision-Log.md`, `07-Decisions/Owner-Choices.md`, `05-Specifications/Dormant-Accounts.md` and `09-Research-Governance/Harness-Findings.md`.
