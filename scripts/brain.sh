@@ -18,3 +18,6 @@ case "$(brain_git config --local --get-all remote.origin.url)" in
   ssh://git@github.com/banking-lab/brain|ssh://git@github.com/banking-lab/brain.git) ;;
   *) fail "Expected origin banking-lab/brain." ;;
 esac
+# A shortened history can lack the pinned commits or their link to newer ones.
+[ "$(brain_git rev-parse --is-shallow-repository)" = false ] ||
+  fail "../brain lacks its full history. Run: git -C ../brain fetch --unshallow origin"
