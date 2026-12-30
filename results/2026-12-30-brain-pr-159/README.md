@@ -13,7 +13,7 @@ No reason not to merge. Findings 1 to 3 should be fixed before the first real pi
 
 | Brain's question | Answer |
 |---|---|
-| 1. Can `--design` pass although it should not? | **Not for the cases that Brain named, with one limit.** Clear law, unfinished research, a stale challenge and a missing or changed pick block. Whether the owner saw this exact text is not checked. Findings 1 to 4 |
+| 1. Can `--design` pass although it should not? | **Not for the cases that Brain named, with one limit.** Clear law, unfinished research, a challenge of an older text and a missing or changed pick block. Whether the owner saw this exact text is not checked. Findings 1 to 4 |
 | 2. Does `--ready` stay blocked, also after a mistaken closing? | **Yes, as long as the mark stays.** The error messages lead towards removing it |
 | 3. Does an agent handle a finished and an unfinished question correctly? | **Clear by reading, apart from finding 2.** Not tested with an agent |
 | 4. Is any check weaker than on main? | **None found** |
@@ -25,7 +25,10 @@ No reason not to merge. Findings 1 to 3 should be fixed before the first real pi
 3. **The author of a result can challenge it.** The check compares each challenger with the author of the gap or of the legal position, not with "Prepared by". With the same name in both places `--design` passes.
 4. **A rule can say something else than its result.** The result says "Pay at once" and the rule "Hold the payment ten days". After a review and an approval of the rule, `--design` passes. Suggestion: tell the reviewer to compare the two.
 
-Minor: a pick line inside a code block, under the words "nobody picked yet", counts as a pick.
+Two minor points:
+
+- A pick line inside a code block, under the words "nobody picked yet", counts as a pick.
+- The age of the legal challenge is not checked. With that challenge dated 2020, `--design` passes. It still covers the present text.
 
 ## A gap closed by mistake
 
