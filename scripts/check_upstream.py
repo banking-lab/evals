@@ -48,7 +48,8 @@ def check_page(path):
         for part, end in zip(found, ends):
             if not prose[part.end():end].strip():
                 errors.append(f"'{part[1]}' is empty")
-            if part[1] == "Reproduce it" and not re.search(r"^```sh\n(?!```)\s*[^\s#`]", text[part.end():end], re.M):
+            commands = "".join(re.findall(r"^```sh\n(.*?)^```$", text[part.end():end], re.S | re.M))
+            if part[1] == "Reproduce it" and not re.search(r"^\s*[^\s#]", commands, re.M):
                 errors.append("'Reproduce it' needs a command to run, in a block marked sh")
     if len(text.splitlines()) > MAX_LINES:
         errors.append(f"is longer than {MAX_LINES} lines")

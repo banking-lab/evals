@@ -55,6 +55,7 @@ CASES = [
     ("an empty part", cut("## What it improves", "## Reproduce it"), "'What it improves' is empty"),
     ("no command", swap(PAGE, "```sh\n", "```text\n"), "needs a command to run"),
     ("an empty command", cut("```sh", "```\n\nWe saw"), "needs a command to run"),
+    ("a command block with only a comment", swap(PAGE, "```sh\nuv run", "```sh\n# uv run"), "needs a command to run"),
     ("a part with only a comment", swap(PAGE, HEAD, "## After\n\n<!-- later -->\n\n## What it improves"), "'After' is empty"),
     ("no title", swap(PAGE, "# Inspect AI", "Inspect AI"), "needs a title"),
     ("no version", swap(PAGE, "**Inspect AI 0.3.299. ", "**Inspect AI. "), "needs the line"),
@@ -85,6 +86,7 @@ GOOD = [
     ("a reported finding", swap(LIST, "| Ready to test |", "| [Reported](https://github.com/a/b/issues/1) |")),
     ("a file of the Mac's Finder", lambda b: (b / "docs/Upstream/.DS_Store").write_bytes(b"\x00\xff")),
     ("headings inside an example", swap("SkillEvaluator-Trigger-Words.md", "## Instructions\n", "## Instructions\n## More\n")),
+    ("a comment before the command", swap(PAGE, "```sh\n", "```sh\n# Start Docker first\n\n")),
     ("a fixed finding", swap(LIST, "| Ready to test |", "| Fixed in 0.4.0 |")),
 ]
 

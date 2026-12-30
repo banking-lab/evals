@@ -5,7 +5,7 @@ We are a user of these tools. Whenever one of them breaks, lacks something we ha
 | Page | Tool and version | Kind | Who it affects | Known upstream | Status |
 |---|---|---|---|---|---|
 | [Processes survive a timeout on Alpine](Inspect-Alpine-Timeout.md) | Inspect AI 0.3.299 | Bug | Agents and people | Partly, in a [comment on issue 4971](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4971) | Ready to test |
-| [A killed container looks like a failed command](Inspect-Killed-Container.md) | Inspect AI 0.3.299 | Bug | People who read scores | Not found | Ready to test |
+| [A killed container looks like a failed command](Inspect-Killed-Container.md) | Inspect AI 0.3.299 | Bug | People who read scores | Partly, close to [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709) | Ready to test |
 | [Memory-only volumes need an "unsafe" switch](Inspect-Memory-Volume.md) | Inspect AI 0.3.299 | Missing feature | People | Not found | Ready to test |
 | [A lost answer is scored as 0](Harbor-Lost-Artifact.md) | Harbor 0.32.0 | Bug | People who read scores | Yes, [issue 3924](https://github.com/harbor-framework/harbor/issues/3924) for another cause | Ready to test |
 | [A mistyped path is called a missing command](SkillEvaluator-Mistyped-Path.md) | SkillEvaluator 1.5.0 | Friction | People and agents | Not found | Ready to test |
