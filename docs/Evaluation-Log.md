@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Brain PR 133](#brain-pr-133) | No | Four findings on the skill closed in its text, warning and draft check work, one common wording still missed, trial of 18 runs still recommended | None yet |
+| 2026-12-30 | [Brain PR 133](#brain-pr-133) | No | Four findings on the skill closed in its text, warning and draft check work, two common wordings still missed, trial of 18 runs still recommended | None yet |
 | 2026-12-30 | [Brain PR 128](#brain-pr-128) | No | All 15 journeys on the map, none wrongly excluded, leaving one service has no task, effect of the method unmeasured | None yet |
 | 2026-12-30 | [Brain PR 115](#brain-pr-115) | No | Two findings on PR 110 fixed, new warning works but any new task silences it | Only a named open task silences it, all tests added, phrases on our trials corrected |
 | 2026-12-30 | [Brain PR 121](#brain-pr-121) | No | No reason to revert, effect unmeasured, 15 of our 40 journeys not found in Brain, trial of 18 runs proposed | 15 journeys added to the map, method extended, skill corrected, trial not approved |
@@ -46,7 +46,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Compared:** [`4387d01d3aa4e4b7d1794c66dd98e2993478f693`](https://github.com/banking-lab/brain/commit/4387d01d3aa4e4b7d1794c66dd98e2993478f693) with [`8164d70611811e34aadb7cd7e2eefc95245eafdf`](https://github.com/banking-lab/brain/commit/8164d70611811e34aadb7cd7e2eefc95245eafdf), [brain PR 133](https://github.com/banking-lab/brain/pull/133), and for the draft check [`75f55d00e5f7ee4dc431805285876b30b707f7e2`](https://github.com/banking-lab/brain/commit/75f55d00e5f7ee4dc431805285876b30b707f7e2) with the same commit.
 - **Result:** no regression and no reason to revert. The four findings on the skill ingest-directive are closed in its text. The draft check lists 36 more sentences in 107 notes, one of them clearly without need. The warning is silenced only by an open task that the record names, or by an edit to a check or instruction. It would have appeared in all 10 past changes that it should name, up from 7. The tests catch 30 of 32 breakages, including those that we reported.
 - **Limits:** one evaluator read the texts and sorted the sentences. The skill was read, not tried.
-- **Sent to Brain:** the skill does not cover an option that the owner picked, and the draft check misses "is not mentioned" and similar forms, 57 sentences today. Any mention of an open task silences the warning. We still recommend a trial of 18 runs for the skill, with a changed comparison. It has not been approved or run.
+- **Sent to Brain:** the skill does not mention an option that the owner picked, although the log handles it well. The draft check misses "is not mentioned" and "it does not say", at least 95 sentences in the research notes. Any mention of an open task silences the warning. We still recommend a trial of 18 runs for the skill, with a changed comparison. It has not been approved or run.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-133/README.md).
 

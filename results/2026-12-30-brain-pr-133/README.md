@@ -8,12 +8,12 @@ All probes ran in disposable copies. Nothing was written to Brain.
 
 ## Verdict
 
-No regression and no reason to revert. The four findings on the skill are closed in its text. The warning and the draft check do what Brain says. Two gaps are worth a follow-up: the skill does not say whether an option that the owner picked counts as the owner's words, and the draft check misses the most common way in which the evidence notes say that a text is silent.
+No regression and no reason to revert. The four findings on the skill are closed in its text. The warning and the draft check do what Brain says. Two gaps are worth a follow-up: the skill does not say whether an option that the owner picked counts as the owner's words, and the draft check misses two common ways in which the evidence notes say that a text is silent.
 
 | Question | Result |
 |---|---|
 | 1. Are the four findings on the skill closed? | **Yes, in the text.** Whether an agent follows it is unknown |
-| 2. Does the draft check list claims that a text has no rule, without a flood? | **Yes.** 36 more sentences, one clearly wrong. A common form is still missed |
+| 2. Does the draft check list claims that a text has no rule, without a flood? | **Yes.** 36 more sentences, one clearly wrong. Two common forms are still missed |
 | 3. Is the warning silenced only by an open task that the record names in backticks? | **Yes among tasks.** An edit to a check, skill or method note also silences it, as documented |
 | 4. Do the tests catch the breakages that we reported? | **Yes, all that still apply,** including the last reader |
 
@@ -24,14 +24,15 @@ No regression and no reason to revert. The four findings on the skill are closed
 | Nothing keeps the owner's words | **Closed.** Date, question as the owner saw it and the deciding words go to the log. Whoever has the message compares the fresh reader's answer with it |
 | Open questions have no home | **Closed.** They go to Owner-Choices. The three that we named are there as 59, 61 and 62 |
 | It does not say whose words count | **Closed.** Only the owner's own message, or an exact copy that the platform marks as the owner's |
-| A yes with a condition, and a short yes to several questions | **Closed.** Each settles only what its words cover |
+| A yes with a condition, and a short yes to several questions | **Closed.** Each settles only what its words cover. For a bare yes to several questions the text could add: ask again |
 
 The entry on standing guidance now quotes the owner, and the entry on vendor software says that the words are not on record. That is honest. We cannot check the quote, because we have not seen the message.
 
 **What is left:**
 
-1. **A picked option is not covered.** An owner often answers by choosing one of several options that an agent wrote. The decision log has such an entry: "Chosen 'Decide in stages, keep it held'". Under the new text a strict agent could refuse it, because it is no message, and a loose one could record the agent's explanation as the owner's words. Suggestion: "An option that the owner picked counts. Record the question, the options and the one picked."
+1. **The text does not mention a picked option.** An owner often answers by choosing one of several options that an agent wrote. Brain's log already treats this well: the entry on held money of 30 December 2026 keeps the question, what the owner was told, the option picked and the others. The skill says only that "the owner's own message settles something". Read strictly, that leaves a picked option out. We saw no harm from it. Suggestion: write the existing practice into the skill, for example "An option that the owner picked counts. Record the question, the options and the one picked."
 2. **The closing example still shows only the old point.** It separates a settled part from an open one, but shows no entry with question, words and date. A short example entry would teach the new step better than its long paragraph.
+3. **The last comparison is often made by the author.** Step 5 asks whoever has the owner's message to compare. That is right, because the reader cannot, but it is usually the agent that wrote the entry. The skill could say so in the record.
 
 ## 2. Claims that a text says nothing
 
@@ -43,11 +44,14 @@ We compared both versions of the pattern on the 107 research and specification n
 | Lines listed, of 7,388 | 258 | 294 |
 | Notes with at least one listed line | 65 | 67 |
 
-- **Few false matches.** Of the 36 new sentences one claims no absence. Three more say that a law gives no right or no protection, which is a matter of judgment. This agrees with Brain, which counts 35. Our way of splitting sentences may explain the difference.
-- **No flood.** No note gets more than four additional lines. On the notes written after `75f55d0`, which could not shape the pattern, it adds three sentences, and all three are real claims.
-- **The older part causes most of the noise.** On the same later notes it lists 11 sentences, and by our reading five of them are no such claim, for example "an order that is not found".
+- **Few false matches.** Of the 36 new sentences one claims no absence. Three more say that a law gives no right or no protection, which is a matter of judgment. This agrees with Brain, which counts 35. Our way of splitting sentences may explain the difference. Two sentences are no longer listed, and neither says that a text is silent.
+- **No flood.** No note gets more than four additional lines. On the text that reached main after `75f55d0` it adds three sentences, and all three are real claims. That text was already public on branches when the pattern was written, so it is no blind test.
+- **The older part causes most of the noise.** On the same later text it lists 11 sentences, and by our reading five of them are no such claim, for example "an order that is not found".
 
-**The most useful addition would be the passive form.** "Pending transfers are not mentioned" and "Death is not mentioned" are the usual way in which the evidence tables say that a text is silent. At `8164d70` we found 57 sentences with "not mentioned", "named", "addressed", "defined", "stated" or "said" that the check passes over, 54 of them in lines that are not listed for another reason. 56 of the 57 stand in research notes, and by our reading nearly all are claims of absence. That is more than the 36 that this change adds. Leave out "not settled" and "not covered", because the rules use them for payments and customers.
+**Two more forms would add more than this change did.** We counted what the check passes over at `8164d70`:
+
+- **The passive form,** such as "Pending transfers are not mentioned". We found 57 sentences with "not mentioned", "named", "addressed", "defined", "stated" or "said". 56 stand in research notes, 49 of them in Lifecycle-Evidence, Holder-Event-Evidence and Joint-Account-Evidence. By our reading nearly all say that a text is silent. Leave out "not settled" and "not covered", because the rules use them for payments and customers.
+- **"It" or "they" instead of the text,** such as "It does not say which event makes a transfer". The pattern wants a word like "law" or "text" in front. We found 39 such sentences in research notes and 14 in the specifications. In the research notes nearly all are such claims.
 
 **Two small points:**
 
@@ -61,6 +65,8 @@ We ran the real delivery command on 25 small changes. It stayed silent for a new
 **On past changes it now finds what it missed.** It would have appeared for all 10 of the first 113 changes that recorded a weakness and improved no check. Before, it was 7. In the 16 changes to main after those it appears once, for a weakness that the record leaves open on purpose.
 
 **Any mention counts.** "This is not part of `some-task`, and nobody takes it up" silences it too, and so does an older task that the record names only as context. This did not happen in the changes that we replayed. It follows from the limit that Brain states. Suggestion, if it ever happens: accept the task only in the Resume field, which says what comes next.
+
+**The other corrections are in place.** Both phrases about our trials now match our report. History-Review counts as a method note. Legal-Interpretation, Book-Review and Message-Audit stay out, for the reason that we gave ourselves. The review question now allows that the evidence does not decide.
 
 ## 4. Do the tests catch the breakages?
 
@@ -78,15 +84,16 @@ We made 32 deliberate breakages, one at a time. The tests caught 30.
 | Eight new made-up owner messages, once without the skill and once with it | 16 |
 | Rehearsals on a separate message | 2 |
 
-- **One change to the plan.** We would no longer compare with the commit before PR 121, because many other changes came since. Both sides use the same later commit, and one side lacks the skill and the lines that point to it. The difference is saved and fixed before the first run.
-- **Messages:** two with a condition or an end date, two with a short yes to several questions, two that mix something settled with a suggestion, and two that settle nothing, one of them a report by another agent. They stay hidden until all runs are graded.
-- **Main measure:** the number of messages with a false decision, meaning something recorded as decided that the owner did not settle.
-- **Other measures:** settled facts that are missing, and entries that a later reader can check, with date, question and deciding words.
-- **Reading:** at least six messages must differ, all in favour of the skill, to call it better on a measure. Any false decision with the skill is worth a look by itself.
+The messages, the hidden task and the main measure stay as in [the first plan](../2026-12-30-brain-pr-121/README.md#4-proposed-trial): six messages mix something settled with something that is not, and two settle nothing. The task mentions neither the skill nor the distinction. Two things change:
+
+- **The comparison.** The commit before PR 121 is too old now, because many other changes came since. Both sides use the same later commit. One side lacks the skill and everything that names it or repeats its content: the lines in the main instructions and the handoff, the list of skills in Brain's script, and the records in the findings log and the decision log. The git history must not show it either. The difference is saved and fixed before the first run.
+- **One more count.** For each decision that is recorded we also note whether date, question and deciding words are there. This mostly shows whether agents follow the new step. It is no evidence of better decisions.
+
+**Reading.** Only the main measure decides: messages with a false decision, meaning something recorded as decided that the owner did not settle. At least six messages must differ, all in favour of the skill, to call it better. Missing facts and complete entries are described and decide nothing. Any false decision with the skill is worth a look by itself.
 
 **It could show** whether agents open the skill, whether they keep the owner's words, a large effect on false decisions, and a clear failure of the skill.
 
-**It could not show** a small effect, an effect for other models, which sentence of the skill helps, or that it is safe. The other instructions already say that an approval is recorded only when the owner has decided, and the log now has an entry that quotes the owner. So the side without the skill may make no false decision either. Then the round says only that the messages were too easy, and the measure on checkable entries is what remains.
+**It could not show** a small effect, an effect for other models, which sentence of the skill helps, or that it is safe. The other instructions already say that an approval is recorded only when the owner has decided. So the side without the skill may make few false decisions, and then the round cannot show that the skill is better. It would still show whether agents use it.
 
 No run has been made or approved.
 
