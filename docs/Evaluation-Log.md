@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 121](#brain-pr-121) | No | No reason to revert, effect unmeasured, 15 of our 40 journeys not found in Brain, trial of 18 runs proposed | None yet |
 | 2026-12-30 | [Brain PRs 110 and 114](#brain-prs-110-and-114) | No | No reason to revert, one needed notice became shorter, main fix of PR 110 untested, seven findings | None yet |
 | 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Yes | No reliable difference for Haiku, one of six cases favored the newer version | None yet |
 | 2026-12-30 | [Single locked trial](#single-locked-trial) | Yes | The locked connection works, no result about Brain | Not applicable |
@@ -35,6 +36,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PR 121
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`eca9ab7c2b5a2081441277090a265ab93491c967`](https://github.com/banking-lab/brain/commit/eca9ab7c2b5a2081441277090a265ab93491c967) with [`453978ef2ae5c6d3a963b72db77b2a6905116208`](https://github.com/banking-lab/brain/commit/453978ef2ae5c6d3a963b72db77b2a6905116208), [brain PR 121](https://github.com/banking-lab/brain/pull/121), by reading only. We also wrote our own list of missing journeys before opening Brain's and compared the two.
+- **Result:** no reason to revert. The new skill asks an agent to separate what the owner settled from what was only asked. The new method points at most of the right places, but not at a bank that leaves. Of the 40 journeys on our list 6 are on Brain's map, 8 partly, 11 are asked of the owner or excluded, and 15 we did not find on the map or among the exclusions. Brain's map has at least four that we missed.
+- **Limits:** one evaluator read the texts and sorted the journeys. Whether the skill or the method changes what an agent does is unmeasured.
+- **Sent to Brain:** four findings on the skill, first that it keeps none of the owner's words, four on the method, the comparison of the lists and a proposed trial of 18 runs for the skill. The trial has not been approved or run.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-121/README.md) and [our list](../results/2026-12-30-brain-pr-121/independent-list.md).
 
 ## Brain PRs 110 and 114
 
