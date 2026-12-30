@@ -4,9 +4,11 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 158 as merged](#brain-pr-158-as-merged) | No | Earlier findings mostly fixed, issues show what is open but not what is done or waits for the owner, no reason to revert | None yet |
+| 2026-12-30 | [Brain PR 164](#brain-pr-164) | No | Short count equals the full one, no hidden error found, report takes 6 instead of 166 seconds at an older commit | None needed |
 | 2026-12-30 | [Brain PR 154](#brain-pr-154) | No | Early review results refused also in a merge, key check misses several common formats before and after, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 159](#brain-pr-159) | No | Careful results keep real use blocked, no existing check is weaker, three gaps to close before the first pick | None yet |
-| 2026-12-30 | [Brain PR 158](#brain-pr-158) | No | Issues follow the list of tasks, a quoted mark can close or overwrite a member's issue, no reason not to merge | None yet |
+| 2026-12-30 | [Brain PR 158](#brain-pr-158) | No | Issues follow the list of tasks, a quoted mark can close or overwrite a member's issue, no reason not to merge | Four of five fixed before merging, one with a rare rest, one kept as a known limit, rechecked |
 | 2026-12-30 | [Trial of ingest-directive, 18 runs](#trial-of-ingest-directive-18-runs) | Yes | No difference, Sonnet made no false decision on either side, the cases were too easy | None yet |
 | 2026-12-30 | [Brain PR 147](#brain-pr-147) | No | Order of text, review and record is clear, new check blocks two kinds of honest records and lets some early ones pass, no reason to revert | Both gaps in the text and one early case closed, rechecked |
 | 2026-12-30 | [Brain PR 145](#brain-pr-145) | No | First walk through outside events mostly repeatable, its note names the wrong instruction, no reason to revert | None yet |
@@ -50,6 +52,26 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 158 as merged
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`fee7fd6b1c91bf8df82d56bed50cc5699d5c0b73`](https://github.com/banking-lab/brain/commit/fee7fd6b1c91bf8df82d56bed50cc5699d5c0b73), [brain PR 158](https://github.com/banking-lab/brain/pull/158), with our [findings before the merge](#brain-pr-158). Made-up issues, 20,000 simulated pairs of close runs, and a look at the real issues without changing them.
+- **Result:** no reason to revert. The earlier findings are fixed apart from rare cases. The next run closes a copy from two close runs and keeps the oldest issue. The 24 issues match the 24 open tasks.
+- **Limits:** one evaluator wrote the probes after reading the code. The calls to GitHub were not tested. What a reader understands was judged by reading.
+- **Sent to Brain:** a member's issue that ends with the pasted closing sentence is closed, an issue labelled by hand with the title of a task is closed or loses its text, and the issues show neither the approved rules nor the 101 open questions for the owner.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-158-merged/README.md).
+
+## Brain PR 164
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`49bc3151b642680c5365b7935bea1d349436c4f7`](https://github.com/banking-lab/brain/commit/49bc3151b642680c5365b7935bea1d349436c4f7) with [`7349d5863f772817a7e734fe905c01a15612d117`](https://github.com/banking-lab/brain/commit/7349d5863f772817a7e734fe905c01a15612d117), [brain PR 164](https://github.com/banking-lab/brain/pull/164). Both ways of counting ready rules, on all 490 rules and in 4,026 random variations of Brain's public test fixture, and the time they take.
+- **Result:** no reason to revert. The counts never differ and no hidden error was found. The report takes 6 to 8 seconds instead of 27 to 30, and 6 instead of 166 at the older [`1682523332163a680769e94fdea8840c03e0d9ec`](https://github.com/banking-lab/brain/commit/1682523332163a680769e94fdea8840c03e0d9ec). The hosted check is shorter, only partly because of this change.
+- **Limits:** the variations use a small made-up vault. Few hosted runs with the change exist, and they differ in other ways too.
+- **Sent to Brain:** the result, and one small loss: a fault in the script that affects only rules without an approval line no longer stops the default report.
+- **Brain's answer:** none needed.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-164/README.md).
+
 ## Brain PR 154
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -77,7 +99,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason not to merge the second version. It repairs most changes made by hand, does not publish local commits or unsaved changes, and a merge stands when GitHub fails afterwards.
 - **Limits:** the made-up GitHub copies only what the script uses. One evaluator wrote the probes after reading the code.
 - **Sent to Brain:** a quoted mark can close or overwrite a member's issue, a task that quotes one makes duplicates, two changes by hand make a duplicate, a label with other capitals never settles, a clone of a fork publishes the queue of the fork, and the note does not say where the owner should answer.
-- **Brain's answer:** none yet.
+- **Brain's answer:** findings 1, 2, 4 and 5 and the hint for the owner were changed before merging. Finding 3 stays as a known limit. [Rechecked](#brain-pr-158-as-merged): a rare case of finding 1 remains.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-158/README.md).
 
 ## Trial of ingest-directive, 18 runs
