@@ -10,7 +10,7 @@ The [evaluation log](docs/Evaluation-Log.md) lists past and pending evaluations.
 
 Repository evaluations are limited to Banking Lab. Only the fixed brain adapter is enabled. Without that sibling clone, use the self-contained checks in README.md.
 
-NVIDIA schema checks and Inspect scripted controls run locally. The seven skills are workflows for the evaluator. They do not belong in the candidate workspace. Promptfoo is a design note only. Harbor was tried and not adopted. The [comparison](results/2026-12-30-open-source-runners/README.md) recommends Inspect AI for the containers, batch and logs of the trial runner. Building it waits for the owner.
+NVIDIA schema checks and Inspect scripted controls run locally. The seven skills are workflows for the evaluator. They do not belong in the candidate workspace. Promptfoo is a design note only. Harbor was tried and not adopted. The [comparison](results/2026-12-30-open-source-runners/README.md) suggested Inspect AI for the containers of the trial runner. We [built and tested that](results/2026-12-30-inspect-runner/README.md). It fails three hostile checks that ours passes, saves little code and is slower, so the advice is to keep our own runner. The owner has not decided yet.
 
 [Findings on the open-source tools](docs/Upstream/README.md) wait there for the owner to test and report. A scheduled task of the evals project follows the track-upstream skill every Monday and rechecks them.
 
