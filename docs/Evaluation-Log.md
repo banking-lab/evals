@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Trial of manage-product](#trial-of-manage-product) | Yes | Prepared, no result yet | None yet |
 | 2026-12-30 | [Brain PR 168](#brain-pr-168) | No | Stops the ordinary ways to undo an approval and none of the last 90 changes, a new gap and old unmarked lines still get past it, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, four new small problems, effect unmeasured | None yet |
 | 2026-12-30 | [Brain PR 166](#brain-pr-166) | No | Corrected count is right and no approval was lost, some ways to hide or swap rules and some false alarms remain, no reason to revert | None yet |
@@ -57,6 +58,14 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Trial of manage-product
+
+- **Date:** 2026-12-30. **Model run:** yes, at most 30 runs with `claude-sonnet-5-6`, approved by the owner.
+- **Question:** does Sonnet steer the product with fewer mistakes when Brain has the skill manage-product?
+- **Compared:** [`ca7baabc158c2932188bf10dbebf4ed390c67fe7`](https://github.com/banking-lab/brain/commit/ca7baabc158c2932188bf10dbebf4ed390c67fe7) with the skill, and a copy of it without the skill and the text that names it.
+- **Plan:** step 1 has two rehearsals and eight cases without the skill. If fewer than four of the eight contain the key mistake, the trial stops. Otherwise step 2 runs ten new cases, each without and with the skill.
+- **Fixed before the first run:** the cases, the key, the plans and the rules for both steps. Digest of step 1: `acce3f60af2d5b622fdd93c128c64b5636f01a16eacd1e66fb4ed3410dbba146`. The files stay private until all runs are graded.
 
 ## Brain PR 168
 
