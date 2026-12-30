@@ -6,6 +6,7 @@ We are a user of these tools. Whenever one of them breaks, lacks something we ha
 |---|---|---|---|---|---|---|
 | [Processes survive a timeout on Alpine](Inspect-Alpine-Timeout.md) | Inspect AI 0.3.299 | Bug | Agents and people | Partly, in a [comment on issue 4971](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4971) | No | Ready to test |
 | [A killed container looks like a failed command](Inspect-Killed-Container.md) | Inspect AI 0.3.299 | Bug | People who read scores | Partly, close to [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709) | Partly, a maintainer is assigned and merged [a first part](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4740) | Ready to test |
+| [A command can fake a Docker error](Inspect-Printed-Docker-Error.md) | Inspect AI 0.3.299 | Bug | People who read scores | Partly, [issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754) | No | Ready to test |
 | [Memory-only volumes need an "unsafe" switch](Inspect-Memory-Volume.md) | Inspect AI 0.3.299 | Missing feature | People | Not found | No | Ready to test |
 | [A lost answer is scored as 0](Harbor-Lost-Artifact.md) | Harbor 0.32.0 | Bug | People who read scores | Yes, [issue 3924](https://github.com/harbor-framework/harbor/issues/3924) for another cause | Yes, in [pull request 3546](https://github.com/harbor-framework/harbor/pull/3546) | Tracking |
 | [A mistyped path is called a missing command](SkillEvaluator-Mistyped-Path.md) | SkillEvaluator 1.5.0 | Friction | People and agents | Not found | No | Ready to test |
@@ -17,11 +18,13 @@ We also met problems that are already reported, so they have no page. Under Harb
 
 Inspect AI cuts long command output without saying so, and can keep far less than its limit. The second part is [issue 6158](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6158), open and marked as deferred. It has the cause, an example and a proposed fix. For the first part, the maintainers changed the documentation ([issue 4778](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4778)) and declined a flag for cut output ([pull request 4857](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4857)). In our case 1,000,000 bytes under a limit of 65,536 came back as 16,961. A length below the limit therefore doesn't show that output is complete.
 
-A command can print the text of a Docker error, and Inspect AI then blames the sandbox. The open [issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754), marked as deferred, says that a model can print such text and wants the design agreed before any pull request. Our example is worse than those it lists, because it ends the sample with an error. The command `sh -c 'echo "OCI runtime exec failed: permission denied"; exit 126'` raises `PermissionError`. The same issue says that a failure of Docker looks like one of the command. We met that too, as exit code -9 when Docker's client is killed on the host.
+A failure of Docker can look like one of the command in Inspect AI. The open [issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754), marked as deferred, covers this. We met it as exit code -9 when Docker's client is killed on the host. For the reverse, a fake Docker error, see the page above.
 
-Inspect AI counts each unreadable byte of output as three. This is the open [issue 6781](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6781).
+Inspect AI counts each unreadable byte of output as three. This is the open [issue 6781](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6781), marked as deferred. Its author plans a pull request.
 
 Inspect AI runs one `eval()` at a time in a process and says so in its error. That is a deliberate restriction, which cost us a separate process for every check.
+
+Inspect AI starts slowly for short trials. We found no report of it and wrote no page, because we have no defect to show. With version 0.3.299 on our computer, one evaluation with one empty sample took 2.5 seconds or more, and starting, using and removing the same container with `docker compose` took 1.1. Inspect calls Docker about 15 times, for example to read the settings again and to look for stopped containers. Putting 12 samples into one evaluation didn't help by itself, at 29 seconds one after another. Running four at a time did, at 8.5. Searched 2026-12-30, open and closed: "docker sandbox slow startup", "docker sandbox overhead", "docker compose slow" (first of four pages).
 
 ## Tools
 
