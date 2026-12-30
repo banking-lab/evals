@@ -68,7 +68,8 @@ python:3.13-alpine still running: ['sleep 77 ']
 
 **Closed.** It was closed as fixed, but this example still fails:
 
-- **Fixed**: [issue 1357](https://github.com/UKGovernmentBEIS/inspect_ai/issues/1357) and [issue 2779](https://github.com/UKGovernmentBEIS/inspect_ai/issues/2779), by [pull request 3663](https://github.com/UKGovernmentBEIS/inspect_ai/pull/3663) in April 2026. It says that child processes end too and that its test passes on Alpine. That is the test that checks nothing. In issue 2779 a maintainer asks people to reopen it if processes still leak on a current release.
+- **Fixed**: [issue 1585](https://github.com/UKGovernmentBEIS/inspect_ai/issues/1585) and [issue 1357](https://github.com/UKGovernmentBEIS/inspect_ai/issues/1357), in early 2025. In April 2026 a maintainer wrote in the second that its fix had not been right.
+- **Fixed**: [issue 2779](https://github.com/UKGovernmentBEIS/inspect_ai/issues/2779), by [pull request 3663](https://github.com/UKGovernmentBEIS/inspect_ai/pull/3663) in April 2026. The pull request says that child processes end too and that its test passes on Alpine. That is the test that checks nothing. In the issue a maintainer asks people to reopen it if processes still leak on a current release.
 - **Declined**: [pull request 4998](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4998) repaired the test and marked Alpine as a known failure. The maintainer calls the leak on Alpine a real bug that must be fixed and not hidden, and wants the approach agreed in issue 4971 first.
 - **Declined**: [pull request 7033](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7033) cleaned up after cancelled calls. The maintainer wants the design agreed first.
 

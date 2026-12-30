@@ -15,7 +15,7 @@ This holds in every task, whatever it is about. A workaround for a tool is alway
 
 ## For each note
 
-1. [Search the project](#search-the-project), before you spend time on anything else. If it is fixed in a release, update instead. If it is declined on purpose and we have no new evidence, or if it is reported and we have nothing to add, write no page. Link it below the table, with any pull request that works on it. If our example adds something, say so on the page and name the issue where it fits.
+1. [Search the project](#search-the-project), before you spend time on anything else. If it is fixed in a release, update instead. If it was declined on purpose or is already reported, and we have nothing new to add, write no page. Link it below the table, with any pull request that works on it. If our example adds something, say so on the page and name the issue where it fits.
 2. Reproduce it with the newest release, in an empty folder, without our code. If you can't, drop it.
 3. Try to prove yourself wrong. Read the tool's documentation and the code concerned. A connection that seems open may lead nowhere, and a limit may be intended. If it is intended, ask whether a better message or option would have helped.
 4. Write one page in docs/Upstream in the form of the existing ones. Run its steps exactly as written and paste what you saw. Say what you did not find out.
@@ -23,7 +23,7 @@ This holds in every task, whatever it is about. A workaround for a tool is alway
 
 ## Search the project
 
-The owner's time is wasted on work that somebody else is doing, and on what the maintainers already fixed or refused. Search with at least three different words: the symptom, the cause and the name of the file, option or message. Open and read every match. A title is not enough. Go through all pages of a search, or narrow the words until you can.
+The owner's time is wasted on work that somebody else is doing, and on what the maintainers already fixed or refused. Search with at least three different words: the symptom, the cause and the name of the file, option or message. Read all titles of each search, and narrow the words when there are too many pages. Open every match that could concern our case, because a title doesn't tell how it ended. Search for the code or check that you describe too: somebody wrote it, and their pull request says why.
 
 - **Open issues**: who is assigned, which pull requests are linked, and who offered in a comment to do it.
 - **Open pull requests**: what a likely one changes, and what its reviewers want.
@@ -36,7 +36,7 @@ Record it on the page under *Known upstream*, in this form:
 - `**Closed.**` and either `Nothing matched.` or a list. Each line starts with the outcome and links the match: `- **Declined**: [issue 1](https://…)` and what it means for our finding. The outcomes are *Fixed*, *Merged*, *Declined*, *Duplicate*, *Stale*, *Moved* and *Unclear*. Use *Unclear* when no reason is given. Never guess one.
 - `Searched YYYY-MM-DD, open and closed: "word", "other word", "third word".` Then name what you did not read.
 
-A finding that was declined on purpose gets the status *Declined* and is not offered to the owner as work, unless our example shows something that the maintainers had not seen. Then say what is new.
+What was declined on purpose is not offered to the owner as work, unless our example shows something that the maintainers had not seen. Then say what is new. If a page exists already, its status becomes *Declined*.
 
 ### Is somebody already on it?
 
@@ -53,7 +53,8 @@ Put the answer in the list under *Being worked on*:
 3. For each open finding, and each known problem linked below the table, [search the project](#search-the-project) again, with the words on the page, for what is new or was closed since the last search. Read the linked issues and pull requests. Update the page, its search date and the list:
    - Merged and released: run the page's steps with that version, then set *Fixed in* if they pass.
    - Merged only: keep *Tracking* and say that it waits for a release.
-   - Closed without a merge, or quiet for two months: say so. The finding is open to us again, so set *Being worked on* to *No* or *Partly*, and *Tracking* back to *Ready to test*. *Confirmed* and *Reported* stay.
+   - Refused on purpose: set *Declined*, unless we have something new for the maintainers.
+   - Given up by its author, or quiet for two months: say so. The finding is open to us again, so set *Being worked on* to *No* or *Partly*, and *Tracking* back to *Ready to test*. *Confirmed* and *Reported* stay.
 4. Search our own merged pull requests, notes and reports since the last review for workarounds and complaints about these tools that never became a finding. Treat each as a note above.
 5. Update the table of tools only if something changed. Deliver as AGENTS.md describes.
 

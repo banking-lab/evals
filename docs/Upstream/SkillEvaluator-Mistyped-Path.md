@@ -39,4 +39,4 @@ Error: Invalid value for 'PATH': Directory './my-skil' does not exist.
 
 **Closed.** Nothing matched.
 
-Searched 2026-12-30, open and closed: "No such command", "path does not exist error message", "tier1 CLI subcommand", "unknown command". We read the titles of all 40 pull requests that were closed without a merge. For the broad words "path" and "command" we read only the first page of closed issues.
+Searched 2026-12-30, open and closed: "No such command", "path does not exist error message", "tier1 CLI subcommand", "unknown command", "path", "command". We read the titles of all 40 pull requests that were closed without a merge. Of the merged ones we read only the first page of each search.

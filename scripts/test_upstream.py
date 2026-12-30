@@ -88,6 +88,8 @@ CASES = [
     ("a closed match without a reason", swap(PAGE, "- **Declined**: [", "- ["), "must list each closed match"),
     ("a closed match with an unknown reason", swap(PAGE, "- **Declined**:", "- **Closed**:"), "must list each closed match"),
     ("a closed match without a link", swap(PAGE, "- **Declined**: [issue 6763](https", "- **Declined**: issue 6763 (https"), "must list each closed match"),
+    ("a closed match that links elsewhere", swap(PAGE, "- **Declined**: [issue 6763](https://github.com/", "- **Declined**: [issue 6763](https://example.com/"), "must list each closed match"),
+    ("nothing matched, but", swap("SkillEvaluator-Mistyped-Path.md", "Nothing matched.", "Nothing matched. Look again later."), "must list each closed match"),
     ("a vague word on closed matches", swap("SkillEvaluator-Mistyped-Path.md", "Nothing matched.", "Probably nothing."), "must list each closed match"),
     ("nobody affected", swap(LIST, "| People |", "| Everyone |"), "affects people or agents"),
     ("a tool updated without a review", swap(LOCK, 'name = "inspect-ai"\nversion = "', 'name = "inspect-ai"\nversion = "9'),

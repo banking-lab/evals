@@ -58,4 +58,4 @@ Change "Use before you hand" to "Use when you hand" and the warning is gone. The
 - **Fixed**: [issue 30](https://github.com/NVIDIA/SkillEvaluator/issues/30) reported that the quality check looked for parts of words, so that "before" passed because it contains "for".
 - **Merged**: [pull request 1180](https://github.com/NVIDIA/SkillEvaluator/pull/1180) changes another warning about the same field.
 
-Searched 2026-12-30, open and closed: "trigger", "description", "Use when", "DESCRIPTION_TRIGGER_PATTERN". We read the titles of all 40 pull requests that were closed without a merge. Of the closed issues that match "description" we read the first of two pages.
+Searched 2026-12-30, open and closed: "trigger", "description", "Use when", "DESCRIPTION_TRIGGER_PATTERN". We read the titles of all 40 pull requests that were closed without a merge. Of the merged ones we read only the first page of each search.

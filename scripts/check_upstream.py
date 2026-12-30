@@ -10,7 +10,7 @@ KINDS = ("Bug", "Missing feature", "Friction")
 STATUS = re.compile(r"Ready to test|Tracking|Confirmed|\[Reported\]\(https://\S+\)|Fixed in v?\d\S*|Declined")
 WORKED_ON = re.compile(r"No|Yes, .*\[[^\]]+\]\(https://github\.com/[^\s/)]+/[^\s/)]+/pull/\d+\).*|Partly, .*\[[^\]]+\]\(https://[^\s)]+\).*")
 SEARCHED = re.compile(r'^Searched (\S+), open and closed: ("[^"\n]+"(?:, "[^"\n]+")*)\.', re.M)
-OUTCOME = re.compile(r"- \*\*(Fixed|Merged|Declined|Duplicate|Stale|Moved|Unclear)\*\*: .*\[[^\]]+\]\(https://[^\s)]+\).*")
+OUTCOME = re.compile(r"- \*\*(Fixed|Merged|Declined|Duplicate|Stale|Moved|Unclear)\*\*: .*\[[^\]]+\]\(https://github\.com/[^\s/)]+/[^\s/)]+/(pull|issues)/\d+\).*")
 MAX_LINES = 110  # One page, with its example.
 
 
@@ -41,8 +41,8 @@ def check_search(text):
     if not parts:
         return ["'Known upstream' needs **Open.**, **Closed.** and a line starting with Searched, in this order"]
     items = re.findall(r"^[ \t]*[-*] .*$", parts[2], re.M)
-    if not parts[2].startswith("Nothing matched.") and not items or not all(OUTCOME.fullmatch(i) for i in items):
-        errors.append("must list each closed match as - **Outcome**: [link](https://…), or say Nothing matched.")
+    if parts[2].strip() != "Nothing matched." and (not items or not all(OUTCOME.fullmatch(i) for i in items)):
+        errors.append("must list each closed match on one line as - **Outcome**: [issue or pull request](https://github.com/…), or say only Nothing matched.")
     searched = SEARCHED.match(parts[3])
     if not searched or not real_date(searched[1]) or len(set(re.findall('"([^"]+)"', searched[2].lower()))) < 3:
         errors.append('needs the line: Searched YYYY-MM-DD, open and closed: "word", "other word", "third word".')
