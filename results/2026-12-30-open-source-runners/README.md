@@ -42,7 +42,10 @@ The tryout needed about 100 lines to connect Inspect. Our estimate is therefore 
 | Container stopped from the host | Invalid, only through a check we added | Invalid, only through a check we added |
 | Answer key during the run | Not in the run's log. Scored in a second step | In a separate grading container |
 
-**Neither tool notices by itself that the host stopped a container.** Without our check, both graded that trial as completed and correct.
+**Neither tool said by itself that the host stopped a container.** Without our check, both graded that trial as completed and correct.
+
+- For Inspect AI this is [a finding](../../docs/Upstream/Inspect-Killed-Container.md).
+- For Harbor it comes from our own agent, which accepts exit code 137 as an ordinary answer. Harbor's built-in `oracle` agent does report it, as `NonZeroAgentExitCodeError` with code 137. We ran that once on Docker. The answer was already written, so the trial still counted with a score of 1 beside the exception.
 
 A first version of this tryout gave Harbor one container, a writable disk and no such check, and so made it look worse. The review of this report found that, and we repeated the trials.
 
