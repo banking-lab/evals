@@ -61,3 +61,7 @@ The check is in `_validate_service_mounts` in `inspect_ai/util/_sandbox/docker/m
 ## Known upstream
 
 Not found. [Issue 6763](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6763) is about the opposite, settings that get past the check. It was closed.
+
+Nobody was found working on it. The open [pull request 7517](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7517) changes the same check to refuse Docker's control socket. Its description doesn't mention tmpfs or named volumes. A fix of ours would touch the same code, so mention it.
+
+Issues and pull requests searched 2026-12-30.

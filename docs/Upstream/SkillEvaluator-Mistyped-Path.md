@@ -36,3 +36,7 @@ Error: Invalid value for 'PATH': Directory './my-skil' does not exist.
 ## Known upstream
 
 Not found.
+
+Nobody was found working on it. We read the titles of all 37 open pull requests and the unreleased part of the [changelog](https://github.com/NVIDIA/SkillEvaluator/blob/main/CHANGELOG.md) as far as it loaded. Of the merged ones we read only the first page of each search.
+
+Issues and pull requests searched 2026-12-30.

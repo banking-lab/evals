@@ -58,4 +58,14 @@ There is a way around it. Put a named tmpfs volume on `/work`, share it with a s
 
 ## Known upstream
 
-Yes, for another cause. [Issue 3924](https://github.com/harbor-framework/harbor/issues/3924) reports the same silent 0 for files over 5 GiB on Modal and asks that a failed copy never be scored. This example shows it on plain Docker in under a minute, so it fits best as a comment there. The open [pull request 3546](https://github.com/harbor-framework/harbor/pull/3546) already works on it, and its reviewers ask how to treat a file that was never written. Test our example against it before writing a fix. We have not done that. We found nothing about tmpfs, which could be an issue of its own.
+Yes, for another cause. [Issue 3924](https://github.com/harbor-framework/harbor/issues/3924) reports the same silent 0 for files over 5 GiB on Modal and asks that a failed copy never be scored. This example shows it on plain Docker in under a minute.
+
+**Somebody is already on it, so we only follow it.** By their descriptions, these open pull requests do the following. We have not run our example against them.
+
+- [3546](https://github.com/harbor-framework/harbor/pull/3546) ends the trial with an error when a required file cannot be copied. That is what we ask for. Reviewers still discuss how to treat a file that was never written. The last comment we saw is of 2026-12-03.
+- [4387](https://github.com/harbor-framework/harbor/pull/4387) does the same only for folders, so not for this example.
+- [4235](https://github.com/harbor-framework/harbor/pull/4235) keeps partial copies from the grading container. The score would still be 0, with a warning.
+
+None of the 13 pull requests that match "tmpfs" is about reading files from such a folder, judged by their titles. If 3546 is merged, this example should end in an error, and support for tmpfs would remain as a wish.
+
+Issues and pull requests searched 2026-12-30.

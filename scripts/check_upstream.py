@@ -7,7 +7,9 @@ from pathlib import Path
 
 PARTS = ["The ask", "Before", "After", "What it improves", "Reproduce it", "Known upstream"]
 KINDS = ("Bug", "Missing feature", "Friction")
-STATUS = re.compile(r"Ready to test|Confirmed|\[Reported\]\(https://\S+\)|Fixed in v?\d\S*|Declined")
+STATUS = re.compile(r"Ready to test|Tracking|Confirmed|\[Reported\]\(https://\S+\)|Fixed in v?\d\S*|Declined")
+WORKED_ON = re.compile(r"No|(Yes|Partly), .*\[[^\]]+\]\(https://[^\s)]+\).*")
+SEARCHED = re.compile(r"^Issues and pull requests searched (\S+)\.$", re.M)
 MAX_LINES = 110  # One page, with its example.
 
 
@@ -51,6 +53,10 @@ def check_page(path):
             commands = "".join(re.findall(r"^```sh\n(.*?)^```$", text[part.end():end], re.S | re.M))
             if part[1] == "Reproduce it" and not re.search(r"^\s*[^\s#]", commands, re.M):
                 errors.append("'Reproduce it' needs a command to run, in a block marked sh")
+            if part[1] == "Known upstream":
+                searched = SEARCHED.search(prose[part.end():end])
+                if not searched or not real_date(searched[1]):
+                    errors.append("'Known upstream' needs the line: Issues and pull requests searched YYYY-MM-DD.")
     if len(text.splitlines()) > MAX_LINES:
         errors.append(f"is longer than {MAX_LINES} lines")
     facts = re.search(r"^\*\*(.+) (\d\S*)\. (.+)\. Checked (\S+)\.\*\*$", prose, re.M)
@@ -64,16 +70,21 @@ def check(root):
     folder, errors = root / "docs/Upstream", []
     index = (folder / "README.md").read_text()
     listed = {}
-    for cells in rows(index, ["Page", "Tool and version", "Kind", "Who it affects", "Known upstream", "Status"]):
+    for cells in rows(index, ["Page", "Tool and version", "Kind", "Who it affects", "Known upstream",
+                              "Being worked on", "Status"]):
         link = re.fullmatch(r"\[.+\]\(([^)/]+\.md)\)", cells[0])
-        if len(cells) != 6 or not link or not all(cells):
+        if len(cells) != 7 or not link or not all(cells):
             errors.append(f"List: unreadable row {cells[0]}")
         elif link[1] in listed:
             errors.append(f"List: {link[1]} appears twice")
         else:
             listed[link[1]] = cells
-            if not STATUS.fullmatch(cells[5]):
-                errors.append(f"List: unknown status of {link[1]}: {cells[5]}")
+            if not STATUS.fullmatch(cells[6]):
+                errors.append(f"List: unknown status of {link[1]}: {cells[6]}")
+            if not WORKED_ON.fullmatch(cells[5]):
+                errors.append(f"List: say No, or Yes or Partly with a link, for who works on {link[1]}")
+            if cells[6] in ("Ready to test", "Tracking") and cells[5].startswith("Yes") != (cells[6] == "Tracking"):
+                errors.append(f"List: {link[1]} is Tracking exactly when somebody already works on it")
             if not re.search("people|agents", cells[3], re.I):
                 errors.append(f"List: say whether {link[1]} affects people or agents")
     files = {p.relative_to(folder).as_posix(): p for p in folder.rglob("*") if p.is_file() and not p.name.startswith(".")}

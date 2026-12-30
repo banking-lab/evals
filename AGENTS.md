@@ -6,7 +6,7 @@ Read README.md and START.md. These instructions apply across agents. Keep experi
 - Keep fixtures separate from framework adapters. Keep answer keys, judge code and unredacted logs outside candidate reach. Use only synthetic public controls here.
 - Run make check after setup and git diff --check. Report exactly which checks ran. A scripted control is never an agent result.
 - Record every comparison of Brain revisions and every run with a model in the [evaluation log](docs/Evaluation-Log.md#add-an-entry) before reporting its result. Update the entry when Brain answers a finding.
-- Whenever you use, update or try an open-source tool, follow [track-upstream](.agents/skills/track-upstream/SKILL.md) without being asked. Log each reproduced bug, missing feature and friction for people or agents in [docs/Upstream](docs/Upstream/README.md). In the pull request, name the findings or say that you met none. The reviewer asks what was left out. Only the owner contacts those projects.
+- In every task, when an open-source tool blocks you, costs you a wrong turn or lacks something so that you write a workaround, log it in the same work. Don't wait for the weekly review or for a request. Follow [track-upstream](.agents/skills/track-upstream/SKILL.md), also when you update or try a tool. It covers bugs, missing features and friction, for people and agents. Reproduced ones go to [docs/Upstream](docs/Upstream/README.md). In the pull request, name the findings or say that you met none. The reviewer looks for workarounds in the diff and asks what was left out. Only the owner contacts those projects.
 - Keep local outputs under runs/. Do not initiate paid model calls, publish artifacts or contact upstream projects without authorization.
 
 ## Choose a workflow

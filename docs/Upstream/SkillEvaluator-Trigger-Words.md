@@ -50,3 +50,7 @@ Change "Use before you hand" to "Use when you hand" and the warning is gone. The
 ## Known upstream
 
 Not found.
+
+Nobody was found working on it. We read the titles of all 37 open pull requests and the unreleased part of the [changelog](https://github.com/NVIDIA/SkillEvaluator/blob/main/CHANGELOG.md) as far as it loaded. Of the merged ones we read only the first page of each search. The merged [pull request 1180](https://github.com/NVIDIA/SkillEvaluator/pull/1180) changes another warning about the same field.
+
+Issues and pull requests searched 2026-12-30.

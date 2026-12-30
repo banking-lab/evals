@@ -73,4 +73,8 @@ The check is near the end of `exec` in `inspect_ai/util/_sandbox/docker/docker.p
 
 ## Known upstream
 
-This exact case was not found. The closest is the open [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709), "Inspect doesn't notice when a sample's sandbox stops working", so a comment there may fit better than a new issue. [Issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754) is about telling a failure of Docker from one of the command.
+Partly. The closest is the open [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709), "Inspect doesn't notice when a sample's sandbox stops working", so a comment there may fit better than a new issue. [Issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754) is about telling a failure of Docker from one of the command.
+
+A maintainer is assigned to issue 4709 and merged [pull request 4740](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4740) in August 2026. It recognizes a container that had already stopped. Its description doesn't mention one that is killed while a command runs, and this example still fails in 0.3.299. We found no open pull request for that part. What is left for us is a comment with this example, not a fix.
+
+Issues and pull requests searched 2026-12-30.
