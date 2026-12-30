@@ -4,9 +4,10 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PRs 110 and 114](#brain-prs-110-and-114) | No | Both do what they claim, main fix of PR 110 untested, six findings | None yet |
 | 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Yes | No reliable difference for Haiku, one of six cases favored the newer version | None yet |
 | 2026-12-30 | [Single locked trial](#single-locked-trial) | Yes | The locked connection works, no result about Brain | Not applicable |
-| 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, four findings | None yet |
+| 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, four findings | All four fixed |
 | 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | Regression fixed, other limits kept with reasons, trial not approved |
 | 2026-12-29 | [Brain PR 65](#brain-pr-65) | No | Of 15 earlier findings 5 settled, 3 partly, 7 open. Six new findings | Five fixed, one partly |
 | 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Four fixed, one partly |
@@ -34,6 +35,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PRs 110 and 114
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`2d1dacdd0e06cabe981ca4d6fa2dcd5cf9ec6fe2`](https://github.com/banking-lab/brain/commit/2d1dacdd0e06cabe981ca4d6fa2dcd5cf9ec6fe2) with [`d8ba619e5ac30550101bba9909b09f3ddecca7e9`](https://github.com/banking-lab/brain/commit/d8ba619e5ac30550101bba9909b09f3ddecca7e9), [brain PR 114](https://github.com/banking-lab/brain/pull/114), and that with [`0dc220df658bc6a53be22c4375873d30c53948ff`](https://github.com/banking-lab/brain/commit/0dc220df658bc6a53be22c4375873d30c53948ff), [brain PR 110](https://github.com/banking-lab/brain/pull/110), Brain's answer to our findings on PR 92. The new review question by reading only.
+- **Result:** no regression and no reason to revert either. A case in a second note made only the approvals stale that build on its rule, for each of 314 rules. On 66 past changes the full notices fell from 38 to 21 in the same 14 changes, and the 6 that we called needless are gone. All four findings on PR 92 are fixed.
+- **Limits:** one evaluator wrote the probes after reading the code. Which notices are needed is our reading. The history covers two days. The review question is unmeasured by us, and Brain's own test of it had four readers.
+- **Sent to Brain:** the main fix of PR 110 can be undone without a failing test, text can move between two adjacent notes without making an approval stale, the instruction test knows only some wording, five readers of a second case note are untested, a new case note still causes a needless notice and a mention is enough for a second note. Two comments on the wording of the review question.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull requests above. [Full report](../results/2026-12-30-brain-pr-110-114/README.md).
 
 ## Second round, 48 trials
 
@@ -63,7 +74,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no regression and no reason to revert. Every edit to the five common rules, and to 140 lines in the five notes that apply as a whole, gives the full notice for the message rules. On 66 past changes the full notices rose from 32 to 38. By our reading all 6 added ones are needless.
 - **Limits:** one evaluator wrote the probes after reading the code. Which notices are needless is our reading. The history covers two days.
 - **Sent to Brain:** a listed note counts for every rule set that links to it, entries, or the whole list, can be removed without a failing test, Bank-Adapter-Contract may be missing from the list, and lower-case CFG and PRF rules stay silent.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 110](https://github.com/banking-lab/brain/pull/110), rechecked by us. All four findings are fixed and the six needless notices are gone. The fix for the first finding has no test of its own yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-92/README.md).
 
 ## Brain PR 77
