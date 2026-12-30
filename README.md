@@ -47,7 +47,7 @@ Open this repository and ask, for example, “Read AGENTS.md and START.md, then 
 - Installed tools include [NVIDIA SkillEvaluator](docs/Frameworks/NVIDIA-SkillEvaluator.md) and [Inspect AI](docs/Frameworks/Inspect-AI.md).
 - The [trial runner](docs/Frameworks/Trial-Runner.md) isolates scripted agents in containers.
 - [Findings on open-source tools](docs/Upstream/README.md) lists what we found in them, ready to test and report.
-- Future integrations include [Promptfoo](docs/Frameworks/Promptfoo.md) and [Harbor](docs/Frameworks/Harbor.md).
+- [Promptfoo](docs/Frameworks/Promptfoo.md) is a possible future integration. [Harbor](docs/Frameworks/Harbor.md) was tried and not adopted for our trials.
 
 ## Continuous checks
 
