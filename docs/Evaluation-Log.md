@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Single locked trial](#single-locked-trial) | Pending | Not run yet. Tests the model connection only | Not applicable |
 | 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | None yet |
 | 2026-12-29 | [Brain PR 65](#brain-pr-65) | No | Of 15 earlier findings 5 settled, 3 partly, 7 open. Six new findings | Five fixed, one partly |
 | 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Three fixed, two partly |
@@ -31,6 +32,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Single locked trial
+
+- **Date:** 2026-12-30. **Model run:** pending, one trial with `claude-haiku-5-5`, approved by the owner.
+- **Compared:** nothing. One public case, c1 of the [model plan](../benchmarks/trial-isolation/model-plan.json), without a Brain revision.
+- **Result:** pending. The trial tests whether a real model runs through the [locked connection](Frameworks/Trial-Runner.md#run-a-model-on-a-subscription).
+- **Limits:** one trial on a public case says nothing about Brain.
+- **Sent to Brain:** nothing.
+- **Brain's answer:** not applicable.
+- **Evidence:** pending.
 
 ## Brain PR 77
 
