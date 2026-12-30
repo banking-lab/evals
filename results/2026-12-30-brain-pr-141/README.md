@@ -9,7 +9,7 @@ All probes ran in disposable copies. Nothing was written to Brain.
 
 ## Verdict
 
-**At `e2f4556`: correct it first. At `60afce6`: corrected, and we see no objection left to this computation.** The aim is right: work on an unrelated check should not undo an approval. But in the first version a check of a rule in a reviewed set could be weakened or deleted while the review, and later the approval, stayed valid. The old computation noticed this. Brain corrected it within half an hour of our message.
+**At `e2f4556`: correct it first. At `60afce6`: corrected, and we see no objection left to this computation.** The aim is right: work on an unrelated check should not undo an approval. But in the first version a check of a rule in a reviewed set could be weakened or deleted while the review, and later the approval, stayed valid. The old computation noticed this. Brain corrected it soon after our message.
 
 Sections up to "Suggested correction" describe `e2f4556`. At that commit no owner approval of the five sets counted yet, because three waited for a renewal and two for a first answer. So the gap concerned the review lines, and the approvals once given.
 
