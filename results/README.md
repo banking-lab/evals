@@ -4,6 +4,8 @@ Each test has one folder here, named by date and test. The [evaluation log](../d
 
 | Date | Test | Cases |
 |---|---|---|
+| 2026-12-30 | [Brain PR 141, the revision of an approved rule](2026-12-30-brain-pr-141/README.md) | None |
+| 2026-12-30 | [Brain PR 139, with the proposed trial updated](2026-12-30-brain-pr-139/README.md) | None |
 | 2026-12-30 | [Brain PR 135](2026-12-30-brain-pr-135/README.md) | None |
 | 2026-12-30 | [Brain PR 130, with a proposed addition to the 40-run trial](2026-12-30-brain-pr-130/README.md) | None |
 | 2026-12-30 | [Brain PR 133, with the proposed trial updated](2026-12-30-brain-pr-133/README.md) | Not published |

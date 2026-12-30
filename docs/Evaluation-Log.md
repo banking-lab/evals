@@ -4,9 +4,11 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 141](#brain-pr-141) | No | Checks of approved rules can change unnoticed, correct before merging | None yet |
+| 2026-12-30 | [Brain PR 139](#brain-pr-139) | No | Two forms now found without a flood, both breakages caught, skill needs one more sentence before its trial | None yet |
 | 2026-12-30 | [Brain PR 135](#brain-pr-135) | No | All nine findings on PR 128 answered, announced events from outside can still be missed, one of five walks can mostly be repeated | None yet |
-| 2026-12-30 | [Brain PR 130](#brain-pr-130) | No | One sentence in the review skill: closes a real gap, needless reports likely, effect unmeasured | None yet |
-| 2026-12-30 | [Brain PR 133](#brain-pr-133) | No | Four findings on the skill closed in its text, warning and draft check work, two common wordings still missed, trial of 18 runs still recommended | None yet |
+| 2026-12-30 | [Brain PR 130](#brain-pr-130) | No | One sentence in the review skill: closes a real gap, needless reports likely, effect unmeasured | Wording adopted and extended, trial not approved |
+| 2026-12-30 | [Brain PR 133](#brain-pr-133) | No | Four findings on the skill closed in its text, warning and draft check work, two common wordings still missed, trial of 18 runs still recommended | Picked options, both forms and both tests added, trial not approved |
 | 2026-12-30 | [Brain PR 128](#brain-pr-128) | No | All 15 journeys on the map, none wrongly excluded, leaving one service has no task, effect of the method unmeasured | All nine findings answered, two with a rest |
 | 2026-12-30 | [Brain PR 115](#brain-pr-115) | No | Two findings on PR 110 fixed, new warning works but any new task silences it | Only a named open task silences it, all tests added, phrases on our trials corrected |
 | 2026-12-30 | [Brain PR 121](#brain-pr-121) | No | No reason to revert, effect unmeasured, 15 of our 40 journeys not found in Brain, trial of 18 runs proposed | 15 journeys added to the map, method extended, skill corrected, trial not approved |
@@ -42,6 +44,26 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 141
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`2d5c01f15df568c6f25b1f1db5effd0a0da1ef36`](https://github.com/banking-lab/brain/commit/2d5c01f15df568c6f25b1f1db5effd0a0da1ef36) with [`e2f45569147fae5074fcf46c2993332d26b7336d`](https://github.com/banking-lab/brain/commit/e2f45569147fae5074fcf46c2993332d26b7336d), [brain PR 141](https://github.com/banking-lab/brain/pull/141), still open. Only the computation of a rule's revision. We changed checks, a case and a source one at a time and compared both computations.
+- **Result:** correct before merging. A check of a rule in an approved set can be weakened or deleted unnoticed if it belongs to another group of checks. Six of six such changes were missed, and the old computation noticed all six. Changes to a case or a source are still noticed.
+- **Limits:** one evaluator chose the changes after reading the code. The payment rules in the pull request were not evaluated.
+- **Sent to Brain:** the cause, a correction in three steps that we tried in part, and the advice to renew the review lines before the owner is asked.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-141/README.md).
+
+## Brain PR 139
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`c538188402919dd6ac54b223daab6acb278aab78`](https://github.com/banking-lab/brain/commit/c538188402919dd6ac54b223daab6acb278aab78) with [`2d5c01f15df568c6f25b1f1db5effd0a0da1ef36`](https://github.com/banking-lab/brain/commit/2d5c01f15df568c6f25b1f1db5effd0a0da1ef36), [brain PR 139](https://github.com/banking-lab/brain/pull/139).
+- **Result:** no reason to revert. The draft check lists 113 more sentences in 121 notes, eight of them needless by our reading. The tests catch both breakages that passed before, and 29 of 34 new ones. The skill now covers picked options, but a choice that an agent entered can still pass as the owner's.
+- **Limits:** one evaluator read the texts and sorted the sentences. Neither skill text has been tried.
+- **Sent to Brain:** one sentence to add to ingest-directive before its trial and one refinement. The trial keeps its size of 18 runs. It has not been approved or run.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-139/README.md).
+
 ## Brain PR 135
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -59,7 +81,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. The sentence covers rules in drafts, which the skill left out before. On one of the two passages it led to a small open point: after a key was stolen, Brain does not say clearly what happens to a false refusal that was already acted on. Some needless reports are likely, because the sentence does not say that safe rules and settled conflicts are not meant.
 - **Limits:** one evaluator who knew the background. Whether another reviewer finds more, and how many reports are needless, is unmeasured.
 - **Sent to Brain:** a clearer wording, the open point on the stolen key, and a proposal to add 8 runs to the 40-run review trial, after two changes to its plan, instead of a separate round. No run has been approved or made.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 139](https://github.com/banking-lab/brain/pull/139) adopts the wording and adds requirements and architecture to the notes to search. We [rechecked it](#brain-pr-139).
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-130/README.md).
 
 ## Brain PR 133
@@ -69,7 +91,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no regression and no reason to revert. The four findings on the skill ingest-directive are closed in its text. The draft check lists 36 more sentences in 107 notes, one of them clearly without need. The warning is silenced only by an open task that the record names, or by an edit to a check or instruction. It would have appeared in all 10 past changes that it should name, up from 7. The tests catch 30 of 32 breakages, including those that we reported.
 - **Limits:** one evaluator read the texts and sorted the sentences. The skill was read, not tried.
 - **Sent to Brain:** the skill does not mention an option that the owner picked, although the log handles it well. The draft check misses "is not mentioned" and "it does not say", at least 95 sentences in the research notes. Any mention of an open task silences the warning. We still recommend a trial of 18 runs for the skill, with a changed comparison. It has not been approved or run.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 139](https://github.com/banking-lab/brain/pull/139) adds picked options to the skill, both forms to the draft check and tests for both breakages. We [rechecked it](#brain-pr-139). That any mention of an open task silences the warning stays as it is.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-133/README.md).
 
 ## Brain PR 128
