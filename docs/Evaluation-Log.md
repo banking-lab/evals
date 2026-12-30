@@ -4,10 +4,13 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 159 as merged](#brain-pr-159-as-merged) | No | Earlier findings fixed or answered, a pick in a code block still counts, a withdrawn pick needs no reason, no reason to revert | None yet |
+| 2026-12-30 | [Brain PR 162](#brain-pr-162) | No | Product manager skill clear apart from five points, effect unmeasured, trial of at most 30 runs proposed | Corrections announced |
+| 2026-12-30 | [Brain PR 156](#brain-pr-156) | No | Count of approved rules is right, a shorter list raises it unnoticed, 101 further rules not shown | None yet |
 | 2026-12-30 | [Brain PR 158 as merged](#brain-pr-158-as-merged) | No | Earlier findings mostly fixed, issues show what is open but not what is done or waits for the owner, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 164](#brain-pr-164) | No | Short count equals the full one, no hidden error found, report takes 6 instead of 166 seconds at an older commit | None needed |
 | 2026-12-30 | [Brain PR 154](#brain-pr-154) | No | Early review results refused also in a merge, key check misses several common formats before and after, no reason to revert | None yet |
-| 2026-12-30 | [Brain PR 159](#brain-pr-159) | No | Careful results keep real use blocked, no existing check is weaker, three gaps to close before the first pick | None yet |
+| 2026-12-30 | [Brain PR 159](#brain-pr-159) | No | Careful results keep real use blocked, no existing check is weaker, three gaps to close before the first pick | Two gaps closed and one mostly closed before merging, rechecked |
 | 2026-12-30 | [Brain PR 158](#brain-pr-158) | No | Issues follow the list of tasks, a quoted mark can close or overwrite a member's issue, no reason not to merge | Four of five fixed before merging, one with a rare rest, one kept as a known limit, rechecked |
 | 2026-12-30 | [Trial of ingest-directive, 18 runs](#trial-of-ingest-directive-18-runs) | Yes | No difference, Sonnet made no false decision on either side, the cases were too easy | None yet |
 | 2026-12-30 | [Brain PR 147](#brain-pr-147) | No | Order of text, review and record is clear, new check blocks two kinds of honest records and lets some early ones pass, no reason to revert | Both gaps in the text and one early case closed, rechecked |
@@ -52,6 +55,36 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 159 as merged
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`8e000e1b383af6b535efa19cfdc6b5317eab2437`](https://github.com/banking-lab/brain/commit/8e000e1b383af6b535efa19cfdc6b5317eab2437) with [`0c3ccb57b86000bfd7b89d5be15a978acd541827`](https://github.com/banking-lab/brain/commit/0c3ccb57b86000bfd7b89d5be15a978acd541827), [brain PR 159](https://github.com/banking-lab/brain/pull/159), and with our [findings before the merge](#brain-pr-159). 53 made-up cases on Brain's public test fixture, and both sets of scripts on all 490 rules.
+- **Result:** no reason to revert. Unfinished research, clear law and a missing or changed pick block. The mark shows in every check of a rule, and no count treats a marked rule as approved. Readiness of all rules is unchanged.
+- **Limits:** one evaluator wrote the cases after reading the code. Whether an agent follows the note was judged by reading only.
+- **Sent to Brain:** a pick line in a code block or comment counts, a withdrawn pick needs no reason and gives no warning, and one open question offers a careful result before its research is finished.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-159-merged/README.md).
+
+## Brain PR 162
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** the new skill manage-product at [`8e000e1b383af6b535efa19cfdc6b5317eab2437`](https://github.com/banking-lab/brain/commit/8e000e1b383af6b535efa19cfdc6b5317eab2437), [brain PR 162](https://github.com/banking-lab/brain/pull/162), with Brain's other instructions and its roadmap, by reading.
+- **Result:** no reason to revert. Each of Brain's six questions has a clear instruction. The effect on agents is unmeasured. A trial in two steps with at most 30 runs is proposed and not approved.
+- **Limits:** one reader. Reading cannot show what an agent does.
+- **Sent to Brain:** unclear when a review may edit, an existing milestone conflicts with step 2, a correction can withdraw an approval, milestone names stand in three places, and nothing says what happens with unanswered questions.
+- **Brain's answer:** corrections announced in brain PR 195, not checked yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-162/README.md).
+
+## Brain PR 156
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** the count of `scripts/release.py` at [`a3309917f860d1960c9c2563eba4194a8605c835`](https://github.com/banking-lab/brain/commit/a3309917f860d1960c9c2563eba4194a8605c835), [brain PR 156](https://github.com/banking-lab/brain/pull/156), and at [`8e000e1b383af6b535efa19cfdc6b5317eab2437`](https://github.com/banking-lab/brain/commit/8e000e1b383af6b535efa19cfdc6b5317eab2437) with a count of our own, and with wrong edits of the list and the log.
+- **Result:** no reason to revert. Both counts agree: 74 of 117 rules, later 74 of 116.
+- **Limits:** whether the list names the right rules was not evaluated.
+- **Sent to Brain:** a shorter list raises the share without a notice, a damaged row cuts the table without an error, no check runs the count, and the 42 open rules build on 101 further rules that the count does not show.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-156/README.md).
+
 ## Brain PR 158 as merged
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -89,7 +122,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason not to merge. The release check stays blocked while the mark stands, also for rules that build on a marked one. Old and new scripts give the same readiness, revisions, missing cases and gap states for main.
 - **Limits:** one evaluator wrote the cases after reading the code. Whether an agent follows the note was judged by reading only.
 - **Sent to Brain:** a conditional policy or scheme question does not block, nothing compares the recorded text with what the owner saw, the author of a result can challenge it, and a rule can contradict its result. The error messages after a mistaken closing lead towards removing the mark.
-- **Brain's answer:** none yet.
+- **Brain's answer:** the first three were changed before merging, and a pick left behind after a mistaken closing is now an error. The fourth became a task for the reviewer. [Rechecked](#brain-pr-159-as-merged): two small gaps remain.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-159/README.md).
 
 ## Brain PR 158
