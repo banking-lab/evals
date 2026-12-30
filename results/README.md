@@ -1,6 +1,6 @@
 # Results
 
-Each test has one folder here, named by date and test. The [evaluation log](../docs/Evaluation-Log.md) summarizes all of them. For a test with a model run, everything needed to read or grade it again is in plain form. The other folders hold only the report, so their counts cannot be checked from here.
+Each test has one folder here, named by date and test. The [evaluation log](../docs/Evaluation-Log.md) summarizes those that evaluate Brain or run a model. For a test with a model run, everything needed to read or grade it again is in plain form. The other folders hold only the report, so their counts cannot be checked from here.
 
 | Date | Test | Cases |
 |---|---|---|
