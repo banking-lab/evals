@@ -62,9 +62,9 @@ Yes, for another cause. [Issue 3924](https://github.com/harbor-framework/harbor/
 
 **Somebody is already on it, so we only follow it.** By their descriptions, these open pull requests do the following. We have not run our example against them.
 
-- [3546](https://github.com/harbor-framework/harbor/pull/3546) ends the trial with an error when a required file cannot be copied. That is what we ask for. Reviewers still discuss how to treat a file that was never written. The last comment we saw is of 2026-12-03.
+- [3546](https://github.com/harbor-framework/harbor/pull/3546) ends the trial with an error when a required file cannot be copied. That is what we ask for. Reviewers still discuss how to treat a file that was never written. The last comment we saw is of 2026-12-03. It builds on another open one, [3544](https://github.com/harbor-framework/harbor/pull/3544), so it may take longer.
 - [4387](https://github.com/harbor-framework/harbor/pull/4387) does the same only for folders, so not for this example.
-- [4235](https://github.com/harbor-framework/harbor/pull/4235) keeps partial copies from the grading container. The score would still be 0, with a warning.
+- [4235](https://github.com/harbor-framework/harbor/pull/4235) no longer passes incomplete copies on to the grading container. The score would still be 0, with a warning.
 
 None of the 13 pull requests that match "tmpfs" is about reading files from such a folder, judged by their titles. If 3546 is merged, this example should end in an error, and support for tmpfs would remain as a wish.
 

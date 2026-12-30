@@ -8,7 +8,7 @@ from pathlib import Path
 PARTS = ["The ask", "Before", "After", "What it improves", "Reproduce it", "Known upstream"]
 KINDS = ("Bug", "Missing feature", "Friction")
 STATUS = re.compile(r"Ready to test|Tracking|Confirmed|\[Reported\]\(https://\S+\)|Fixed in v?\d\S*|Declined")
-WORKED_ON = re.compile(r"No|(Yes|Partly), .*\[[^\]]+\]\(https://[^\s)]+\).*")
+WORKED_ON = re.compile(r"No|Yes, .*\[[^\]]+\]\(https://github\.com/[^\s/)]+/[^\s/)]+/pull/\d+\).*|Partly, .*\[[^\]]+\]\(https://[^\s)]+\).*")
 SEARCHED = re.compile(r"^Issues and pull requests searched (\S+)\.$", re.M)
 MAX_LINES = 110  # One page, with its example.
 
@@ -82,7 +82,7 @@ def check(root):
             if not STATUS.fullmatch(cells[6]):
                 errors.append(f"List: unknown status of {link[1]}: {cells[6]}")
             if not WORKED_ON.fullmatch(cells[5]):
-                errors.append(f"List: say No, or Yes or Partly with a link, for who works on {link[1]}")
+                errors.append(f"List: say No, Yes with a pull request or Partly with a link for who works on {link[1]}")
             if cells[6] in ("Ready to test", "Tracking") and cells[5].startswith("Yes") != (cells[6] == "Tracking"):
                 errors.append(f"List: {link[1]} is Tracking exactly when somebody already works on it")
             if not re.search("people|agents", cells[3], re.I):

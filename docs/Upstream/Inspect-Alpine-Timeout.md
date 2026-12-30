@@ -66,6 +66,6 @@ python:3.13-alpine still running: ['sleep 77 ']
 
 Partly. A maintainer describes this cause in a comment on [issue 4971](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4971), which is about a test that checks nothing. The maintainer held back because no user had reported it, and asked for no pull requests until the issue is labeled `accepted`. So a comment there with this example is the most useful first step.
 
-Nobody was found working on it. The issue has no assignee and no linked pull request. Two people offered to do parts of the test, not this cause. We read the titles of all open pull requests that match "timeout" or "busybox", and of the most recent closed ones. Close, but different: [issue 6930](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6930) and [pull request 7571](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7571) are about commands that keep running after a cancelled call, on any image.
+Nobody was found working on it. The issue has no assignee and no linked pull request. One person offered to fix the test and another the local sandbox. Neither offer covers Docker. We read the titles of all open pull requests that match "timeout" or "busybox", and of the most recent closed ones. Close, but different: [issue 6930](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6930) and [pull request 7571](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7571) are about commands that keep running after a cancelled call, on any image.
 
 Issues and pull requests searched 2026-12-30.

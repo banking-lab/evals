@@ -11,9 +11,9 @@ We are a user of these tools. Whenever one of them breaks, lacks something we ha
 | [A mistyped path is called a missing command](SkillEvaluator-Mistyped-Path.md) | SkillEvaluator 1.5.0 | Friction | People and agents | Not found | No | Ready to test |
 | ["Before" and "after" do not count as a trigger](SkillEvaluator-Trigger-Words.md) | SkillEvaluator 1.5.0 | Friction | Agents that act on warnings | Not found | No | Ready to test |
 
-*Being worked on* shows whether somebody else already has it. Skip those marked *Yes*: we only follow them, and their status is *Tracking*. *Partly* means that the page says what is left. *No* and *Not found* mean that a few searches of public issues and pull requests found nothing by the date on the page. Search again before you open one.
+*Being worked on* shows whether somebody else already has it. Skip those marked *Yes*, because we only follow them. *Partly* means that the page says what is left. *No* and *Not found* mean that a few searches of public issues and pull requests found nothing by the date on the page. Search again before you open one.
 
-We also met one problem that is already reported, so it has no page. Under Harbor's `no-network` setting a connection attempt seems to succeed although nothing gets through ([issue 3821](https://github.com/harbor-framework/harbor/issues/3821)). An agent or a check that only tries to connect wrongly concludes that the network is open.
+We also met one problem that is already reported, so it has no page. Under Harbor's `no-network` setting a connection attempt seems to succeed although nothing gets through ([issue 3821](https://github.com/harbor-framework/harbor/issues/3821)). The open [pull request 3822](https://github.com/harbor-framework/harbor/pull/3822) says that it fixes this. An agent or a check that only tries to connect wrongly concludes that the network is open.
 
 ## Tools
 
@@ -34,7 +34,7 @@ The [track-upstream skill](../../.agents/skills/track-upstream/SKILL.md) has the
 3. Copy the headings of an existing page: the ask, before, after, what it improves, reproduce it, known upstream. Keep it to one page. Write the steps for someone on their own computer, and run them exactly as written.
 4. Add a row above. Name who is affected: people, agents or both.
 
-A finding that somebody else's pull request covers is *Tracking*. Otherwise its status moves from *Ready to test* to *Confirmed* when the owner has seen it, then to *Reported* with a link, and last to *Fixed in* a version or *Declined*. After an upgrade of a tool, run its open pages again.
+The status moves from *Ready to test* to *Confirmed* when the owner has seen it, then to *Reported* with a link, and last to *Fixed in* a version or *Declined*. *Tracking* takes the place of *Ready to test* while somebody else's pull request covers the finding. It never replaces *Confirmed* or *Reported*. After an upgrade of a tool, run its open pages again.
 
 ## Before you start
 
