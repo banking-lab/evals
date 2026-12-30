@@ -24,9 +24,9 @@ Most of these rules have no approval line of their own. They count because an ap
 
 ## Can a wrong edit make it look better?
 
-1. **A shorter list raises the share without a notice.** Without the four OPN rules in the middle column it says 66%, and the same if they move to the right column. Without all rules that are not approved it says 100%. Suggestion: print the size of the list on main next to it.
+1. **A shorter list raises the share without a notice.** Without the four OPN rules in the middle column it says 66% at `8e000e1`, and the same if they move to the right column. Without all rules that are not approved it says 100%. Suggestion: print the size of the list on main next to it.
 2. **A damaged row cuts the table without an error.** This happens if a row loses its first bar or stands in an HTML comment. The script checks the first line after the table only if it starts with a bar. With today's order of rows this never gives more than the true share: at `8e000e1` 61% for the last row, 0% for the second and 10% to 60% for the rows between. Without the bar of the first row the script reports an empty list. It is a wrong number that nobody is told about. Suggestion: refuse any line directly under the table that is not blank.
-3. **No check runs the count.** The hosted check runs the tests of the script but not the script on the real list. With an unknown rule in the list, the link check and `research.py` still pass.
+3. **No check runs the count.** The hosted check runs the tests of the script but not the script on the real list. `research.py` refuses a rule that does not exist. A rule that stands twice, or an ID in a wrong form such as SYS-1, passes the link check and `research.py`.
 
 Refused with an error: an unknown, repeated or indented entry. Not counted: an approval line that is struck out, changed or has a wrong revision. Still counted: an approval line in a code block or a comment, or one that a later line withdraws. The note names the last case.
 
@@ -38,4 +38,4 @@ At `8e000e1` the 42 rules that still need approval build on 101 rules that stand
 
 - Whether the list names the right rules was not evaluated.
 - One evaluator chose the edits after reading the code.
-- Our first message to Brain said that a damaged last row gives 74 of 115. The right number is 68 of 110. We corrected it.
+- Our first message to Brain said that a damaged last row gives 74 of 115. The right number is 68 of 110. It also said that an unknown rule passes `research.py`, which is true only for an ID in a wrong form. We corrected both.

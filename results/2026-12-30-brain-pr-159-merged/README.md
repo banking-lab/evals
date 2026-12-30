@@ -50,7 +50,7 @@ The old and the new scripts give the same readiness, revisions and missing cases
 
 ## Limits
 
-- The cases use a small made-up vault. They show what can happen and not how often.
+- The cases use a small made-up vault. They show what can happen and not how often. Six of them are refused only because the made-up input was malformed.
 - One evaluator wrote them after reading the code.
 - A script cannot tell whether a search was good or a result is careful. Brain says so too.
 - No agent was run.
