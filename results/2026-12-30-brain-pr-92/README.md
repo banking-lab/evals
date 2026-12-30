@@ -33,7 +33,7 @@ Brain's numbers are right. We replayed all 66 changes to main after the first ap
 
 - **All 6 added notices are needless by our reading.** One is for OPS-09 in PR 58. The other five are in PR 94, for OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08.
 - **They share one cause, and it is not the repetition that Brain is already fixing.** The list says which notes apply as a whole, but not for whom. Message-Contracts tells its reader to apply Ordinary-Transfers. The notes of OPS-09 need only one deadline from it. Yet all 33 lines of that note now give a full notice for OPS-09 too.
-- **No past change shows the benefit.** No change among the 66 that was due by our reading had been missed since PR 77. The value lies in future changes to such text.
+- **No past change shows the benefit.** Each notice that the fix raised in the replay was needless. The value lies in future changes to such text.
 
 A second source of needless notices is older than this change. 16 of the 30 notices in the later group name only Payment-Exceptions or Exception-Cases. The reviewed note says that Payment-Exceptions "builds on them", so it depends on the reviewed rules and not the other way round.
 
