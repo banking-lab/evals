@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, three new small problems, effect unmeasured | None yet |
+| 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, four new small problems, effect unmeasured | None yet |
 | 2026-12-30 | [Brain PR 166](#brain-pr-166) | No | Corrected count is right and no approval was lost, some ways to hide or swap rules and some false alarms remain, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 159 as merged](#brain-pr-159-as-merged) | No | Earlier findings fixed or answered, a pick in a code block still counts, a withdrawn pick needs no reason, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 162](#brain-pr-162) | No | Product manager skill clear apart from five points, effect unmeasured, trial of at most 30 runs proposed | Three points resolved and two mostly, rechecked, trial not approved |
@@ -63,7 +63,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Compared:** the skill manage-product at [`e386864cbd03d405804dfad4c5fb693566ece6ef`](https://github.com/banking-lab/brain/commit/e386864cbd03d405804dfad4c5fb693566ece6ef), [brain PR 195](https://github.com/banking-lab/brain/pull/195), with our [points on its first version](#brain-pr-162), with Brain's other instructions and with its milestones on GitHub. By reading, plus the check that the skill names on throwaway copies.
 - **Result:** no reason to revert. Three of the five points are resolved and two mostly. The named check warns when a correction moves an approval. The effect on agents is unmeasured.
 - **Limits:** one reader, who had suggested parts of the text.
-- **Sent to Brain:** only step 5 names the check, a milestone on GitHub holds a count that main does not have, a milestone that seems finished has no clear mode, and the date of a question has no place in the owner's list.
+- **Sent to Brain:** only step 5 names the check, a milestone on GitHub holds a count that main does not have, a milestone that seems finished has no clear mode, and the date of a question has no fixed place in the owner's list. The named check also ends with an unrelated error that step 5 does not explain.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-195/README.md).
 
