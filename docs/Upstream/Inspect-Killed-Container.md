@@ -8,7 +8,7 @@ When the container is stopped from outside while a command runs, raise `SandboxU
 
 ## Before
 
-`exec` returns exit code 137, as if the command itself had been killed. Inspect has a check for a dead container. The code runs it only when the command printed nothing, so one line of output is enough to skip it. In our runs the silent command was not recognized either. We did not find out why.
+`exec` returns exit code 137, as if the command itself had been killed. Inspect has a check for a dead container. The code runs it only when the command printed nothing, so one line of output is enough to skip it. For a silent command the check works only sometimes. We did not find out why.
 
 ## After
 
@@ -60,15 +60,17 @@ eval(Task(dataset=samples, solver=killed(), sandbox=("docker", "compose.yaml")),
 uv run --no-project --python 3.13 --with inspect-ai==0.3.299 python killed.py
 ```
 
-We saw, four times out of four for each command:
+The two lines can come in either order. We saw:
 
 ```text
 'echo started; sleep 20' -> exit code 137 'started\n'
 'sleep 20' -> exit code 137 ''
 ```
 
+The first line was the same in all 18 runs. The second varied: 137 in 16 runs and `SandboxUnavailableError` in 2. So report the command with output first.
+
 The check is near the end of `exec` in `inspect_ai/util/_sandbox/docker/docker.py`.
 
 ## Known upstream
 
-Not found. [Issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709) and [issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754) are about nearby cases, but neither describes this one.
+This exact case was not found. The closest is the open [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709), "Inspect doesn't notice when a sample's sandbox stops working", so a comment there may fit better than a new issue. [Issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754) is about telling a failure of Docker from one of the command.

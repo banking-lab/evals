@@ -4,7 +4,7 @@
 
 ## The ask
 
-When the file to be graded cannot be copied out of the container, end the trial with an error instead of a score. Also support files on a memory-only folder (`tmpfs`), or refuse such a path before the run.
+When the file to be graded cannot be copied out of the container, end the trial with an error instead of a score. A file that the agent never wrote should still count as 0. Also support files on a memory-only folder (`tmpfs`), or refuse such a path before the run.
 
 ## Before
 
@@ -56,4 +56,4 @@ The `oracle` agent only runs `solve.sh`. We saw 1 trial, 0 exceptions and a mean
 
 ## Known upstream
 
-Yes, for another cause. [Issue 3924](https://github.com/harbor-framework/harbor/issues/3924) reports the same silent 0 for files over 5 GiB on Modal and asks that a failed copy never be scored. This example shows it on plain Docker in under a minute, so it fits best as a comment there. We found nothing about tmpfs, which could be an issue of its own.
+Yes, for another cause. [Issue 3924](https://github.com/harbor-framework/harbor/issues/3924) reports the same silent 0 for files over 5 GiB on Modal and asks that a failed copy never be scored. This example shows it on plain Docker in under a minute, so it fits best as a comment there. The open [pull request 3546](https://github.com/harbor-framework/harbor/pull/3546) already works on it, and its reviewers ask how to treat a file that was never written. Test our example against it before writing a fix. We have not done that. We found nothing about tmpfs, which could be an issue of its own.

@@ -7,7 +7,7 @@ from pathlib import Path
 
 PARTS = ["The ask", "Before", "After", "What it improves", "Reproduce it", "Known upstream"]
 KINDS = ("Bug", "Missing feature", "Friction")
-STATUS = re.compile(r"Ready to test|Confirmed|\[Reported\]\(https://\S+\)|Fixed in \S+|Declined")
+STATUS = re.compile(r"Ready to test|Confirmed|\[Reported\]\(https://\S+\)|Fixed in v?\d\S*|Declined")
 MAX_LINES = 110  # One page, with its example.
 
 
@@ -35,15 +35,21 @@ def real_date(text):
 def check_page(path):
     """Return the problems of one page and its tool, version and kind."""
     text, errors = path.read_text(), []
-    prose = re.sub(r"^```.*?^```$", "", text, flags=re.S | re.M)  # A heading inside an example is no heading.
-    headings = re.findall(r"^## (.+)$", prose, re.M)
-    if headings != PARTS:
+    # A heading or comment inside an example is only text, so parts are found with the examples blanked out.
+    prose = re.sub(r"^```.*?^```$", lambda m: re.sub(r"[^\n]", "x", m[0]), text, flags=re.S | re.M)
+    prose = re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m[0]), prose, flags=re.S)
+    if not re.match(r"# \S", prose):
+        errors.append("needs a title on its first line")
+    found = list(re.finditer(r"^## (.+)$", prose, re.M))
+    if [m[1] for m in found] != PARTS:
         errors.append(f"needs exactly these parts in order: {', '.join(PARTS)}")
-    for name, body in re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", text if headings == PARTS else "", re.S | re.M):
-        if not body.strip():
-            errors.append(f"'{name}' is empty")
-    if headings == PARTS and "```sh\n" not in text.split("\n## Reproduce it\n")[1].split("\n## Known upstream\n")[0]:
-        errors.append("'Reproduce it' needs a command to run")
+    else:
+        ends = [m.start() for m in found[1:]] + [len(text)]
+        for part, end in zip(found, ends):
+            if not prose[part.end():end].strip():
+                errors.append(f"'{part[1]}' is empty")
+            if part[1] == "Reproduce it" and not re.search(r"^```sh\n(?!```)\s*[^\s#`]", text[part.end():end], re.M):
+                errors.append("'Reproduce it' needs a command to run, in a block marked sh")
     if len(text.splitlines()) > MAX_LINES:
         errors.append(f"is longer than {MAX_LINES} lines")
     facts = re.search(r"^\*\*(.+) (\d\S*)\. (.+)\. Checked (\S+)\.\*\*$", prose, re.M)
@@ -69,7 +75,9 @@ def check(root):
                 errors.append(f"List: unknown status of {link[1]}: {cells[5]}")
             if not re.search("people|agents", cells[3], re.I):
                 errors.append(f"List: say whether {link[1]} affects people or agents")
-    pages = {p.name: p for p in folder.rglob("*") if p.is_file() and p != folder / "README.md"}
+    files = {p.relative_to(folder).as_posix(): p for p in folder.rglob("*") if p.is_file() and not p.name.startswith(".")}
+    pages = {name: p for name, p in files.items() if name.endswith(".md") and name != "README.md"}
+    errors += [f"{name} is not a page. Keep only pages here" for name in sorted(set(files) - set(pages) - {"README.md"})]
     errors += [f"{name} is not in the list" for name in sorted(set(pages) - set(listed))]
     errors += [f"List: {name} has no page" for name in sorted(set(listed) - set(pages))]
     tools = {cells[1].strip("`"): cells for cells in

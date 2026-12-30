@@ -8,6 +8,8 @@ import check_upstream
 root = Path(__file__).resolve().parents[1]
 PAGE, LIST, LOCK = "Inspect-Memory-Volume.md", "README.md", "frameworks/inspect/uv.lock"
 
+HEAD = "## After\n\nThe volume is accepted. A volume whose options point to a host folder is still refused.\n\n## What it improves"
+
 
 def swap(name, old, new):
     def change(base):
@@ -29,6 +31,14 @@ def double_row(base):
     path.write_text("".join(x * (1 + (f"]({PAGE})" in x)) for x in path.read_text().splitlines(True)))
 
 
+def copy_below(base):
+    """The copy is fine, so it must not stand in for the real page, which is junk."""
+    folder = base / "docs/Upstream"
+    (folder / "more").mkdir()
+    (folder / PAGE).rename(folder / "more" / PAGE)
+    (folder / PAGE).write_text("junk\n")
+
+
 def cut(start, end):
     def change(base):
         path = base / "docs/Upstream" / PAGE
@@ -44,6 +54,9 @@ CASES = [
     ("a part only inside an example", swap(PAGE, "## After\n", "```text\n## After\n```\n"), "needs exactly these parts"),
     ("an empty part", cut("## What it improves", "## Reproduce it"), "'What it improves' is empty"),
     ("no command", swap(PAGE, "```sh\n", "```text\n"), "needs a command to run"),
+    ("an empty command", cut("```sh", "```\n\nWe saw"), "needs a command to run"),
+    ("a part with only a comment", swap(PAGE, HEAD, "## After\n\n<!-- later -->\n\n## What it improves"), "'After' is empty"),
+    ("no title", swap(PAGE, "# Inspect AI", "Inspect AI"), "needs a title"),
     ("no version", swap(PAGE, "**Inspect AI 0.3.299. ", "**Inspect AI. "), "needs the line"),
     ("an unknown kind", swap(PAGE, "Missing feature. Checked", "Idea. Checked"), "needs the line"),
     ("a date in the future", swap(PAGE, "Checked 20", "Checked 29"), "needs the line"),
@@ -53,9 +66,12 @@ CASES = [
     ("a page listed twice", double_row, "appears twice"),
     ("a listed page that is gone", lambda b: (b / "docs/Upstream" / PAGE).unlink(), "has no page"),
     ("a page in a subfolder", lambda b: ((b / "docs/Upstream/more").mkdir(),
-                                        (b / "docs/Upstream/more/New.md").write_text("# New\n")), "New.md is not in the list"),
+                                        (b / "docs/Upstream/more/New.md").write_text("# New\n")), "more/New.md is not in the list"),
+    ("a hidden copy in a subfolder", copy_below, f"more/{PAGE} is not in the list"),
+    ("a file that is no page", lambda b: (b / "docs/Upstream/shot.png").write_bytes(b"\x89PNG\xff"), "is not a page"),
     ("another version in the list", swap(PAGE, "Inspect AI 0.3.299", "Inspect AI 0.4.0"), "disagree"),
     ("an unknown status", swap(LIST, "| Ready to test |", "| Done |"), "unknown status"),
+    ("fixed without a version", swap(LIST, "| Ready to test |", "| Fixed in soon |"), "unknown status"),
     ("reported without a link", swap(LIST, "| Ready to test |", "| Reported |"), "unknown status"),
     ("nobody affected", swap(LIST, "| People |", "| Everyone |"), "affects people or agents"),
     ("a tool updated without a review", swap(LOCK, 'name = "inspect-ai"\nversion = "', 'name = "inspect-ai"\nversion = "9'),
@@ -67,6 +83,8 @@ CASES = [
 GOOD = [
     ("no change", lambda b: None),
     ("a reported finding", swap(LIST, "| Ready to test |", "| [Reported](https://github.com/a/b/issues/1) |")),
+    ("a file of the Mac's Finder", lambda b: (b / "docs/Upstream/.DS_Store").write_bytes(b"\x00\xff")),
+    ("headings inside an example", swap("SkillEvaluator-Trigger-Words.md", "## Instructions\n", "## Instructions\n## More\n")),
     ("a fixed finding", swap(LIST, "| Ready to test |", "| Fixed in 0.4.0 |")),
 ]
 
