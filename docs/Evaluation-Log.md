@@ -4,9 +4,10 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 166](#brain-pr-166) | No | Corrected count is right and no approval was lost, some ways to hide or swap rules and some false alarms remain, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 159 as merged](#brain-pr-159-as-merged) | No | Earlier findings fixed or answered, a pick in a code block still counts, a withdrawn pick needs no reason, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 162](#brain-pr-162) | No | Product manager skill clear apart from five points, effect unmeasured, trial of at most 30 runs proposed | Corrections announced |
-| 2026-12-30 | [Brain PR 156](#brain-pr-156) | No | Count of approved rules is right, a shorter list raises it unnoticed, 101 further rules not shown | None yet |
+| 2026-12-30 | [Brain PR 156](#brain-pr-156) | No | Count of approved rules is right, a shorter list raises it unnoticed, 101 further rules not shown | All taken up in PR 166, rechecked, some ways to hide a rule remain |
 | 2026-12-30 | [Brain PR 158 as merged](#brain-pr-158-as-merged) | No | Earlier findings mostly fixed, issues show what is open but not what is done or waits for the owner, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 164](#brain-pr-164) | No | Short count equals the full one, no hidden error found, report takes 6 instead of 166 seconds at an older commit | None needed |
 | 2026-12-30 | [Brain PR 154](#brain-pr-154) | No | Early review results refused also in a merge, key check misses several common formats before and after, no reason to revert | None yet |
@@ -55,6 +56,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 166
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`8f0d8d4889f74e084dfdd7f13f5b431df5603d5f`](https://github.com/banking-lab/brain/commit/8f0d8d4889f74e084dfdd7f13f5b431df5603d5f), [brain PR 166](https://github.com/banking-lab/brain/pull/166), and [`3d6fa2b7dd12b545cd37c5d7afbc3299308df089`](https://github.com/banking-lab/brain/commit/3d6fa2b7dd12b545cd37c5d7afbc3299308df089), [brain PR 165](https://github.com/banking-lab/brain/pull/165), with a count of our own, with 32 edits of the list and with the approvals at [`8e000e1b383af6b535efa19cfdc6b5317eab2437`](https://github.com/banking-lab/brain/commit/8e000e1b383af6b535efa19cfdc6b5317eab2437).
+- **Result:** no reason to revert. Both new numbers are right. The list grew from 116 to 132 rules, and the same 74 are approved.
+- **Limits:** one evaluator chose the edits after reading the code. The new rules themselves were not evaluated.
+- **Sent to Brain:** rules in the first column, rows below another heading and a swap of rules pass without an error, and names such as T2 or SHA-256 after the table stop the check.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull requests above. [Full report](../results/2026-12-30-brain-pr-166/README.md).
+
 ## Brain PR 159 as merged
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -82,7 +93,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. Both counts agree: 74 of 117 rules, later 74 of 116.
 - **Limits:** whether the list names the right rules was not evaluated.
 - **Sent to Brain:** a shorter list raises the share without a notice, a damaged row cuts the table without an error, no check runs the count, and the 42 open rules build on 101 further rules that the count does not show.
-- **Brain's answer:** none yet.
+- **Brain's answer:** all four points were taken up in brain PR 166. [Rechecked](#brain-pr-166): some ways to hide a rule remain, and the hosted check does not show a shorter list.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-156/README.md).
 
 ## Brain PR 158 as merged

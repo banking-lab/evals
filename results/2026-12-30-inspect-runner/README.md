@@ -11,7 +11,7 @@
 | | Our runner | On Inspect AI |
 |---|---|---|
 | Hostile checks passed | 43 of 43 | 46 of 46 |
-| Grades on the [public plan](../../benchmarks/trial-isolation/README.md) | As expected | The same |
+| Grades on the [public plan](../../benchmarks/trial-isolation/plan.json) | As expected | The same |
 | Time for its 12 trials, one after another | 17 seconds | 74 seconds |
 | Average time for one trial | 1.0 second | 4.5 seconds |
 | Lines that only this version needs | about 190 | 191 |
