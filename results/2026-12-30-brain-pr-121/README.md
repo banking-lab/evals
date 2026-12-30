@@ -89,14 +89,14 @@ Most of these follow from the vendor decision, which we had not read. So neither
 | Eight new made-up owner messages, once with Brain before the skill and once with it | 16 |
 | Rehearsals on a separate message | 2 |
 
-- **Messages:** each mixes something settled with something only asked, suggested or reported by somebody else. Two settle nothing. They stay hidden until all runs are graded.
+- **Messages:** six mix something settled with something only asked, suggested or reported by somebody else. Two settle nothing. They stay hidden until all runs are graded.
 - **Task:** the agent gets the repository and the message and is asked to handle it. The task does not mention the skill or the distinction.
 - **Fixed before the first run:** for each message, which facts must be recorded as decided and which must not. The main measure is the number of messages with a false decision. The second is settled facts that are missing.
 - **Reading:** at least six messages must differ, all in favour of the skill, to call it better. Any false decision with the skill is worth a look by itself.
 - **It could show** a large and consistent effect, a clear failure of the skill, and whether agents open it at all. It compares the whole change, because the new section in Brain's main instructions also asks to keep unapproved suggestions separate.
 - **It could not show** a small effect, an effect for other models, or safety. The older instructions already say that an approval is recorded only when the owner has decided, so the older version may make no mistake. Then the round says only that these messages were too easy.
 
-We suggest settling findings 1 to 4 first, so that the round tests the final text. No run has been made or approved.
+We suggest settling the four findings of section 1 first, so that the round tests the final text. No run has been made or approved.
 
 ## Checks run
 
