@@ -4,9 +4,10 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | None yet |
+| 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, five findings | None yet |
+| 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | Regression fixed, other limits kept with reasons, trial not approved |
 | 2026-12-29 | [Brain PR 65](#brain-pr-65) | No | Of 15 earlier findings 5 settled, 3 partly, 7 open. Six new findings | Five fixed, one partly |
-| 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Three fixed, two partly |
+| 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Four fixed, one partly |
 | 2026-12-29 | [Brain PR 54](#brain-pr-54) | No | Does what it claims, review rule weaker, five findings | Four settled, one partly |
 | 2026-12-29 | [Brain PR 53](#brain-pr-53) | No | Change reviewed, effect unmeasured, trial proposed | All five addressed, effect untested |
 | 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion adopted, effect untested |
@@ -32,6 +33,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 92
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`1e62dcc80292312b40d523d57de7dfe3045f1854`](https://github.com/banking-lab/brain/commit/1e62dcc80292312b40d523d57de7dfe3045f1854) with [`6d8ca4ee448d6b2d536de88b1bb93a667b1a5a1b`](https://github.com/banking-lab/brain/commit/6d8ca4ee448d6b2d536de88b1bb93a667b1a5a1b), [brain PR 92](https://github.com/banking-lab/brain/pull/92), Brain's answer to our findings on PR 77.
+- **Result:** no regression and no reason to revert. Every edit to the five common rules, and to 140 lines in the five notes that apply as a whole, gives the full notice for the message rules. On 66 past changes the full notices rose from 32 to 38. By our reading all 6 added ones are needless.
+- **Limits:** one evaluator wrote the probes after reading the code. Which notices are needless is our reading. The history covers two days.
+- **Sent to Brain:** a listed note counts for every rule set that links to it, four entries can be removed from the list without a failing test, one passage used by the reviewed exception rules is missing, notes that only build on reviewed rules give full notices, and lower-case CFG and PRF rules stay silent.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-92/README.md).
+
 ## Brain PR 77
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -39,7 +50,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. All 129 table rows that the approved message notes name, and each of the 16 parts of the decision log, are now announced when they change, and no other row. On 42 past changes the full notice fell from 10 to 6. By our reading at least 3 of the 6 were due and 2 were false. A change to the five common rules in Business-Specifications lost its full notice, which Brain had not named.
 - **Limits:** one evaluator wrote the probes after reading the code. Which notices were due is our reading. The two skill steps are reviewed, not measured.
 - **Sent to Brain:** the lost notice on the common rules, a full notice for nearly every edit of the decision log, a few silent changes, comments on both skill steps and a proposed trial of 40 runs that also answers the PR 53 question. The trial has not been approved or run.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 92](https://github.com/banking-lab/brain/pull/92), rechecked by us. Changes to the common rules and to notes that apply as a whole get the full notice again. The full notice for nearly every edit of the decision log stays until the next approval. The proposed trial has not been approved or run.
 - **Evidence:** the pull request above. [Full report and proposed trial](../results/2026-12-30-brain-pr-77/README.md).
 
 ## Brain PR 65
@@ -59,7 +70,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. The warning appeared for every changed note behind the two approved rule sets and for no other of 141 files. It stays silent when at least six other notes change, although the approved message rules send the reader to them. Brain documents that boundary.
 - **Limits:** one evaluator wrote the probes after reading the code. Only two rule sets are approved, so there is little real history.
 - **Sent to Brain:** those six notes are outside the approval, "rules and checks are unchanged" can be wrong when the check code changes, new review lines in a slightly wrong form are ignored, a change to the revision code is reported as an older problem and two deliberate breakages passed the tests.
-- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The false "unchanged" and the ignored record forms are fixed. Changes to notes outside the approval are now announced, but not changes to the decision log or to table rows, and one of the two breakages is caught. A change to the revision code was then still blamed on the past. [Brain PR 77](https://github.com/banking-lab/brain/pull/77) then added table rows and decisions to the notice and no longer blames a committed change to the revision code on the past. Whether an approval should cover the notes it relies on is for the owner. One breakage is still missed.
+- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The false "unchanged" and the ignored record forms are fixed. Changes to notes outside the approval are now announced, but not changes to the decision log or to table rows, and one of the two breakages is caught. A change to the revision code was then still blamed on the past. [Brain PR 77](https://github.com/banking-lab/brain/pull/77) then added table rows and decisions to the notice and no longer blames a committed change to the revision code on the past. Whether an approval should cover the notes it relies on is for the owner. One breakage was then still missed. [Brain PR 92](https://github.com/banking-lab/brain/pull/92) now catches it.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-61/README.md).
 
 ## Brain PR 54
