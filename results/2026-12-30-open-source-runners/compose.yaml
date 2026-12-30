@@ -1,0 +1,32 @@
+# Inspect refuses size-capped memory volumes without this opt-in. See docs/Upstream.
+x-inspect_docker_sandbox:
+  unsafe_allow_writable_host_mounts: true
+x-lock: &lock
+  image: ${IMG}
+  init: true
+  command: ["sleep","infinity"]
+  working_dir: /work
+  network_mode: none
+  read_only: true
+  ipc: none
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges"]
+  pids_limit: 128
+  mem_limit: 128m
+  memswap_limit: 128m
+  logging: {driver: none}
+  environment: {HOME: /work, TMPDIR: /work}
+services:
+  keeper:
+    <<: *lock
+    x-default: true
+    user: "10000:10000"
+    volumes: [{type: volume, source: input, target: /input, volume: {nocopy: true}}, {type: volume, source: work, target: /work, volume: {nocopy: true}}]
+  agent:
+    <<: *lock
+    user: "10000:10000"  # Commands run as 10001, so the agent cannot stop its own container.
+    depends_on: [keeper]
+    volumes: [{type: volume, source: input, target: /input, read_only: true, volume: {nocopy: true}}, {type: volume, source: work, target: /work, volume: {nocopy: true}}]
+volumes:
+  input: {driver: local, driver_opts: {type: tmpfs, device: tmpfs, o: "nosuid,nodev,noexec,size=8m,uid=10000,gid=10000,mode=0755"}}
+  work: {driver: local, driver_opts: {type: tmpfs, device: tmpfs, o: "nosuid,nodev,noexec,size=4m,uid=10001,gid=10001,mode=0700"}}
