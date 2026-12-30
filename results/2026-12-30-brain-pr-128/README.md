@@ -8,7 +8,7 @@ All checks ran in disposable copies. Nothing was written to Brain.
 
 ## Verdict
 
-No reason to revert. All 15 journeys are on the map, and none that is really missing is called excluded. The method now names the end of a bank and the monthly and yearly work. Two things need a follow-up: leaving one service or the account at FR is marked missing but has no task and no question, and the method's list of rare days has only those with a date.
+No reason to revert. All 15 journeys are on the map, and none that is really missing is called excluded. The method now names the end of a bank and the monthly and yearly work. Two things need a follow-up: leaving one service or the account at FR is marked missing but has no task and no question, and the method names no walk for rare requests and changes, such as a question from an authority.
 
 | Objective | Result |
 |---|---|
@@ -21,7 +21,7 @@ No reason to revert. All 15 journeys are on the map, and none that is really mis
 
 **What is left,** most important first:
 
-1. **The list of rare days has only those with a date.** Step 1 speaks of "the ends and the rare days", then names leaving, closing, failing and what is due once a month or a year. We sorted the 15 journeys by the walk that would reach them. By our reading the old walks lead to 5, 6, 9, 10, 27 and 29, and to the business day in 25. The new ones add 38 and 39, the month and year in 25, and keys (7) if the reader thinks of their renewal as periodic work. Five remain that begin when somebody outside asks or something changes: a customer's data change (11), a product is withdrawn (12), a customer moves away (22), an authority asks (30) and a customer asks for their data (31). Suggestion: add "and what comes without notice, such as a question from an authority or the end of a product".
+1. **Rare requests and changes have no walk.** Step 1 speaks of "the ends and the rare days", then names leaving, closing, failing and what is due once a month or a year. We sorted the 15 journeys by the walk that would reach them. By our reading the old walks lead to 5, 6, 9, 10, 27 and 29, and to the business day in 25. The new ones add 38 and 39, the month and year in 25, and keys (7) if the reader thinks of their renewal as periodic work. Five remain that begin when somebody outside asks or something changes: a customer's data change (11), a product is withdrawn (12), a customer moves away (22), an authority asks (30) and a customer asks for their data (31). Suggestion: add "and what comes without notice, such as a question from an authority or the end of a product".
 2. **The record of a walk has no place.** Step 1 asks for it, but no step says where it is kept, and the map has none. So the next reader cannot see whether the walk to a failed bank was made. Suggestion: name the place in step 4, for example a short list for each walk under the map.
 3. **A sudden failure of a bank is still missing.** The new journey "A service or a bank ends" follows a payment that is on its way, but only when the end was announced. No row and no journey says what the other banks do when BE stops for good without notice. That is what a walk to a failed bank should meet first. Our list missed it too.
 
@@ -59,11 +59,11 @@ Findings, most important first:
    - savings and securities accounts, in Dormant-Accounts
    - yearly tax documents for a customer, in Customer-Information, which belong with question 77
 
-   The first two are the most useful, because they are customers whom a bank would meet on its first day.
+   The first two are the most useful, because they are customers who may ask for an account.
 5. **The state words differ from the method.** Step 4 asks for missing, investigating, drafted and deferred. The table uses missing, partly, drafted and outside, and explains only two of them.
 6. **Our other gaps are not on the map.** We also reported eight journeys as partly named, such as a new sanctions list, an auditor's access and the loss of a whole site. We noted too that the exclusions said nothing about interest, viewing an account through another provider and an accidental leak. That is still so. The map does not say that these were left for later.
 
-**A strength:** the three new journeys at the end of the map can be tested, and each says what fails and what is inconclusive. The first one, a customer of an empty bank, is the walk that we would have started with.
+**A strength:** the three new journeys at the end of the map can be tested, and each says what fails. The first two also say what is inconclusive. The first one, a customer of an empty bank, is the walk that we would have started with.
 
 ## 3. A trial
 
