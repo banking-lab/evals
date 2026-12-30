@@ -4,8 +4,9 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 128](#brain-pr-128) | No | All 15 journeys on the map, none wrongly excluded, leaving one service has no task, effect of the method unmeasured | None yet |
 | 2026-12-30 | [Brain PR 115](#brain-pr-115) | No | Two findings on PR 110 fixed, new warning works but any new task silences it | None yet |
-| 2026-12-30 | [Brain PR 121](#brain-pr-121) | No | No reason to revert, effect unmeasured, 15 of our 40 journeys not found in Brain, trial of 18 runs proposed | None yet |
+| 2026-12-30 | [Brain PR 121](#brain-pr-121) | No | No reason to revert, effect unmeasured, 15 of our 40 journeys not found in Brain, trial of 18 runs proposed | 15 journeys added to the map, method extended, no answer on the skill yet |
 | 2026-12-30 | [Brain PRs 110 and 114](#brain-prs-110-and-114) | No | No reason to revert, one needed notice became shorter, main fix of PR 110 untested, seven findings | Two fixed, one partly, three recorded as open, one without an answer |
 | 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Yes | No reliable difference for Haiku, one of six cases favored the newer version | Adds a warning instead of another instruction, effect untested |
 | 2026-12-30 | [Single locked trial](#single-locked-trial) | Yes | The locked connection works, no result about Brain | Not applicable |
@@ -38,6 +39,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 128
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`69ece9c2a5180939770677e9f056792856bd30b1`](https://github.com/banking-lab/brain/commit/69ece9c2a5180939770677e9f056792856bd30b1) with [`6e19f8450fa4b3d7d8155cff80b39186de002f10`](https://github.com/banking-lab/brain/commit/6e19f8450fa4b3d7d8155cff80b39186de002f10), [brain PR 128](https://github.com/banking-lab/brain/pull/128), by reading only. Each of the 15 journeys was compared with its row and with the rules that the row names.
+- **Result:** no reason to revert. All 15 journeys are on Brain's map, and no real omission is called excluded. The method now names a bank that leaves, closes or fails and the monthly and yearly work. Leaving one service or the account at FR is marked missing, but no task or question covers it.
+- **Limits:** the evaluator who read the texts also wrote the list of 40. Whether the new method leads a fresh reviewer to these places is unmeasured.
+- **Sent to Brain:** three findings on the method, first that rare requests and changes have no walk, and six on the table. We described a trial of 14 runs and do not recommend it now. It has not been approved or run.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-128/README.md).
+
 ## Brain PR 115
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -55,7 +66,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. The new skill asks an agent to separate what the owner settled from what was only asked. The new method points at most of the right places, but not at a bank that leaves. Of the 40 journeys on our list 6 are on Brain's map, 8 partly, 11 are asked of the owner or excluded, and 15 we did not find on the map or among the exclusions. Brain's map has at least four that we missed.
 - **Limits:** one evaluator read the texts and sorted the journeys. Whether the skill or the method changes what an agent does is unmeasured.
 - **Sent to Brain:** four findings on the skill, first that it keeps none of the owner's words, four on the method, the comparison of the lists and a proposed trial of 18 runs for the skill. The trial has not been approved or run.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 128](https://github.com/banking-lab/brain/pull/128) puts the 15 journeys on the map and adds the end of a bank, monthly and yearly work and a written record of each walk to the method. We found three points left there. There is no answer on the skill yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-121/README.md) and [our list](../results/2026-12-30-brain-pr-121/independent-list.md).
 
 ## Brain PRs 110 and 114
