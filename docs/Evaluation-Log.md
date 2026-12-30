@@ -4,9 +4,10 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, four new small problems, effect unmeasured | None yet |
 | 2026-12-30 | [Brain PR 166](#brain-pr-166) | No | Corrected count is right and no approval was lost, some ways to hide or swap rules and some false alarms remain, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 159 as merged](#brain-pr-159-as-merged) | No | Earlier findings fixed or answered, a pick in a code block still counts, a withdrawn pick needs no reason, no reason to revert | None yet |
-| 2026-12-30 | [Brain PR 162](#brain-pr-162) | No | Product manager skill clear apart from five points, effect unmeasured, trial of at most 30 runs proposed | Corrections announced |
+| 2026-12-30 | [Brain PR 162](#brain-pr-162) | No | Product manager skill clear apart from five points, effect unmeasured, trial of at most 30 runs proposed | Three points resolved and two mostly, rechecked, trial not approved |
 | 2026-12-30 | [Brain PR 156](#brain-pr-156) | No | Count of approved rules is right, a shorter list raises it unnoticed, 101 further rules not shown | All taken up in PR 166, rechecked, some ways to hide a rule remain |
 | 2026-12-30 | [Brain PR 158 as merged](#brain-pr-158-as-merged) | No | Earlier findings mostly fixed, issues show what is open but not what is done or waits for the owner, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 164](#brain-pr-164) | No | Short count equals the full one, no hidden error found, report takes 6 instead of 166 seconds at an older commit | None needed |
@@ -56,6 +57,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 195
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** the skill manage-product at [`e386864cbd03d405804dfad4c5fb693566ece6ef`](https://github.com/banking-lab/brain/commit/e386864cbd03d405804dfad4c5fb693566ece6ef), [brain PR 195](https://github.com/banking-lab/brain/pull/195), with our [points on its first version](#brain-pr-162), with Brain's other instructions and with its milestones on GitHub. By reading, plus the check that the skill names on throwaway copies.
+- **Result:** no reason to revert. Three of the five points are resolved and two mostly. The named check warns when a correction moves an approval. The effect on agents is unmeasured.
+- **Limits:** one reader, who had suggested parts of the text.
+- **Sent to Brain:** only step 5 names the check, a milestone on GitHub holds a count that main does not have, a milestone that seems finished has no clear mode, and the date of a question has no fixed place in the owner's list. The named check also ends with an unrelated error that step 5 does not explain.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-195/README.md).
+
 ## Brain PR 166
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -83,7 +94,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. Each of Brain's six questions has a clear instruction. The effect on agents is unmeasured. A trial in two steps with at most 30 runs is proposed and not approved.
 - **Limits:** one reader. Reading cannot show what an agent does.
 - **Sent to Brain:** unclear when a review may edit, an existing milestone conflicts with step 2, a correction can withdraw an approval, milestone names stand in three places, and nothing says what happens with unanswered questions.
-- **Brain's answer:** corrections announced in brain PR 195, not checked yet.
+- **Brain's answer:** all five points were taken up in brain PR 195. [Rechecked](#brain-pr-195): three are resolved and two mostly.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-162/README.md).
 
 ## Brain PR 156
