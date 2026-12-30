@@ -1,9 +1,10 @@
 # Results
 
-Each test has one folder here, named by date and test. The [evaluation log](../docs/Evaluation-Log.md) summarizes all of them. For a test with a model run, everything needed to read or grade it again is in plain form. The other folders hold only the report, so their counts cannot be checked from here.
+Each test has one folder here, named by date and test. The [evaluation log](../docs/Evaluation-Log.md) summarizes those that evaluate Brain or run a model. For a test with a model run, everything needed to read or grade it again is in plain form. The other folders hold only the report, so their counts cannot be checked from here.
 
 | Date | Test | Cases |
 |---|---|---|
+| 2026-12-30 | [Harbor and Inspect AI as a replacement for our trial scripts](2026-12-30-open-source-runners/README.md) | Used |
 | 2026-12-30 | [Brain PR 158 as merged](2026-12-30-brain-pr-158-merged/README.md) | Not published |
 | 2026-12-30 | [Brain PR 164, the faster report](2026-12-30-brain-pr-164/README.md) | Not published |
 | 2026-12-30 | [Brain PR 154, the credential check and the record of reviews](2026-12-30-brain-pr-154/README.md) | Not published |

@@ -54,6 +54,8 @@ grep -A3 answer.txt jobs/lost/task__*/artifacts/manifest.json
 
 The `oracle` agent only runs `solve.sh`. We saw 1 trial, 0 exceptions and a mean of 0.000. The agent's own output says `yes`, and the manifest says `"status": "failed"`. For comparison, delete `task/environment/docker-compose.yaml`, add `RUN mkdir /work` to `task/environment/Dockerfile` and run it again with another job name. The score is then 1.
 
+There is a way around it. Put a named tmpfs volume on `/work`, share it with a second service and collect the file from that service. That worked in [our tryout](../../results/2026-12-30-open-source-runners/README.md).
+
 ## Known upstream
 
 Yes, for another cause. [Issue 3924](https://github.com/harbor-framework/harbor/issues/3924) reports the same silent 0 for files over 5 GiB on Modal and asks that a failed copy never be scored. This example shows it on plain Docker in under a minute, so it fits best as a comment there. The open [pull request 3546](https://github.com/harbor-framework/harbor/pull/3546) already works on it, and its reviewers ask how to treat a file that was never written. Test our example against it before writing a fix. We have not done that. We found nothing about tmpfs, which could be an issue of its own.

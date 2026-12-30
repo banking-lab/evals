@@ -1,0 +1,3 @@
+{
+  "override_error_policy": {"ContainerGone": {"should_retry": false, "should_grade": false, "has_valid_reward": false}}
+}

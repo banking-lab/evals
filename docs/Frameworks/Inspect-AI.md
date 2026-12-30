@@ -1,5 +1,7 @@
 # Inspect AI
 
+We use it for the controls below. A [comparison](../../results/2026-12-30-open-source-runners/README.md) recommends it for the containers, batch and logs of our trial runner too. That is not built yet.
+
 Run `make controls` from the repository root after setup. No brain checkout is needed. [The runner](../../frameworks/inspect/review.py) uses a mock model and two scripted solvers. Each produces one exact label per [case](../../benchmarks/spec-review/cases.json).
 
 | Script | inclusive | replay | unknown | clean |
