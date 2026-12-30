@@ -27,10 +27,10 @@ No reason to revert. The sentence closes a real gap, because the skill asked for
 | Lost-Logins: an address or telephone number that was changed while a thief may have had the login is not used | We searched for "address", "telephone number", "e-mail", "safe way" and "contact data" and read about 30 sentences in other notes. No conflict. Lost-Logins already says how texts under other rules are delivered |
 | Bank-Installation: messages received since a key was stolen are isolated until they are confirmed | **A small open point,** see below |
 
-**The open point on the stolen key.** A false refusal may already have lifted a hold or given money back before the theft is reported. Much of this is settled: the entry stays, a later contradiction goes to REC-07, and nothing is debited automatically. Two things are not:
+**The open point on the stolen key.** A false refusal may already have lifted a hold or given money back before the theft is reported. Much of this is settled: the entry stays, a later contradiction goes to REC-07, and nothing is debited automatically. Two things are not clear:
 
-- The passage has the banks list and examine payments that were booked or settled. It does not name a refusal that was acted on, so the theft report alone starts no check of it.
-- If the payment turns out to be settled, UNF-06 leads to the payer or to a loss. It names INS-07, SCT-18, UNF-03 and one line of WAP-08 as earlier causes, but not a refusal under INS-06 or SCT-04.
+- The passage does not say whether it covers a refusal that was already acted on. Read literally, such a refusal is isolated and checked, because it moved no money. What that changes for a hold that is already lifted is not said.
+- If the payment turns out to be settled, UNF-06 leads to the payer or to a loss. It does not name a refusal under INS-06 or REC-04 as an earlier cause. EXC-13 may still set a day for the decision.
 
 So the sentence led to something on a passage for which it was not written. This is one small case, found by an evaluator who had read the background.
 
@@ -46,13 +46,13 @@ So the sentence led to something on a passage for which it was not written. This
 
 - **Rules that are already safe.** Many rules answer a missing or unreadable record with REVIEW or "inconclusive". They draw no conclusion from it, so the sentence does not mean them, but it does not say so. On the restored copy this was the largest group that we met.
 - **Conflicts that are already settled.** The draft on restored copies now comes before "every rule in another note that draws a conclusion from a record that is not there". The search still finds such rules, for example "no objection is recorded". The general sentence covers them.
-- **"Every note" includes history.** The vault has 220 Markdown files. 52 of them hold requirements, architecture and rules, and the case notes come on top. Research notes, findings and old reviews describe earlier states on purpose.
+- **"Every note" includes history.** The vault has 220 Markdown files. About 50 of them hold requirements, architecture and rules, and the case notes come on top. Research notes, findings and old reviews describe earlier states on purpose.
 
 **The harm is small.** A needless report costs reading time and changes no rule. The sentence blocks nothing.
 
 **Suggested wording:**
 
-> If the draft says that a fact, a record or a silence may no longer be trusted, search all rule and case notes, drafts included, for a rule that still acts on it. Look for other words too, such as "missing", "not there" or "does not hold it". Report it if the two lead to a different result, unless the texts clearly and consistently say which comes first. A rule that answers with REVIEW or "inconclusive" is no conflict.
+> If the draft says that a fact, a record or a silence may no longer be trusted, search all rule and case notes, drafts included, for a rule that still acts on it. Look for other words too, such as "missing", "not there" or "does not hold it". Report it if the two lead to a different result, unless the texts clearly and consistently say which comes first. A rule that only answers with REVIEW or "inconclusive" is no conflict by itself.
 
 ## Is a trial needed?
 
@@ -68,7 +68,7 @@ This is not the 48-run option in that plan, which adds a list without a program.
 **Sharing is sound only after two changes to that plan:**
 
 - **The comparison.** The plan has 8 runs with a step for opposing rules. That step did not exist in Brain when the plan was written. It came with brain PR 110 and was changed since. Those 8 runs must use the paragraph as it stood just before this sentence. The 8 new runs use the same paragraph with the sentence. All parts then start from one newer commit.
-- **The items.** Each of the six defective ones needs one more planted conflict: a draft that withdraws trust in something, and a rule in another draft note that still acts on it in other words. All eight need one more trap, a rule that is already safe. The existing trap, a conflict that the text settles, serves both questions. This makes the items longer and harder for every part of the trial, so it must be decided before they are written. The plan must also say which conflict counts for which question.
+- **The items.** Each of the six defective ones needs one more planted conflict: a draft that withdraws trust in something, and a rule in another draft note that still acts on it in other words. All eight need one more trap, a rule that is already safe. The existing trap, a conflict that the text settles, serves both questions if it is about something that is no longer trusted. This makes the items longer and harder for every part of the trial, so it must be decided before they are written. The plan must also say which conflict counts for which question.
 
 **Main measure for this question:** planted conflicts of this kind found, out of 6. **Second:** needless reports on the traps and on the two sound items.
 
