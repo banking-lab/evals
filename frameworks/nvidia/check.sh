@@ -10,7 +10,7 @@ if [ "$ref" != HEAD ]; then
   [ "${#ref}" -eq 40 ] || fail "Use HEAD or a full lowercase commit ID."
 fi
 revision=$(brain_git rev-parse --verify --quiet --end-of-options "$ref^{commit}") ||
-  fail "Commit $ref is not in ../brain. Run: git -C ../brain fetch origin"
+  fail "Commit $ref is not in ../brain. Run: git -C ../brain fetch origin $ref"
 brain_git merge-base --is-ancestor "$anchor" "$revision" 2>/dev/null ||
   fail "Revision must include the pinned banking-lab/brain history."
 name=${SKILL:-review-specification}

@@ -16,11 +16,14 @@ with tempfile.TemporaryDirectory() as tmp:
     guard.parent.mkdir()
     shutil.copyfile(root / "scripts/brain.sh", guard)
     shutil.copyfile(root / "scripts/benchmark.sh", bench)
+    trials = parent / "evals/frameworks/trials/brain.sh"
+    trials.parent.mkdir()
+    shutil.copyfile(root / "frameworks/trials/brain.sh", trials)
     clone = parent / "brain"
     env = {"PATH": os.environ["PATH"], "HOME": tmp, "GIT_CONFIG_NOSYSTEM": "1"}
 
-    def reject(reason, script=adapter, **settings):
-        result = subprocess.run(["sh", str(script)], env={**env, **settings},
+    def reject(reason, script=adapter, *args, **settings):
+        result = subprocess.run(["sh", str(script), *args], env={**env, **settings},
                                 capture_output=True, text=True)
         if result.returncode != 2 or reason not in result.stderr or result.stdout:
             raise SystemExit(f"Expected {reason}, got {result}")
@@ -41,7 +44,10 @@ with tempfile.TemporaryDirectory() as tmp:
         "commit", "-qm", "Independent history", "--allow-empty")
     reject("pinned banking-lab/brain history", BRAIN_REF="HEAD")
     reject("full lowercase commit ID", BRAIN_REF="other/main")
-    reject("is not in ../brain", BRAIN_REF="0" * 40)
+    absent = "0" * 40
+    remedy = f"{absent} is not in ../brain. Run: git -C ../brain fetch origin {absent}\n"
+    reject(remedy, BRAIN_REF=absent)
+    reject(remedy, trials, "check", absent)
     # A clone cut to its newest commit has to name the remedy in every script that reads Brain.
     source = parent / "source"
     clone.rename(source)
@@ -49,11 +55,11 @@ with tempfile.TemporaryDirectory() as tmp:
                     "commit", "-qm", "Second", "--allow-empty"], env=env, check=True)
     subprocess.run(["git", "clone", "-q", "--depth", "1", source.as_uri(), str(clone)], env=env, check=True)
     git("remote", "set-url", "origin", "https://github.com/banking-lab/brain.git")
-    for script in (adapter, bench):
-        reject("fetch --unshallow", script)
+    for script, *args in ((adapter,), (bench,), (trials, "check", absent), (trials, "read")):
+        reject("fetch --unshallow", script, *args)
     reject("fetch --unshallow", BRAIN_REF="HEAD")
     clone.rename(parent / "other")
     clone.symlink_to(parent / "other", target_is_directory=True)
     reject("standalone")
     reject("standalone", bench)
-    print("All 13 repository scope checks passed.")
+    print("All 16 repository scope checks passed.")

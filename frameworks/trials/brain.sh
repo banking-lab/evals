@@ -12,7 +12,7 @@ case "${1:-}" in
     case "$commit" in *[!0-9a-f]*) fail "Use a full lowercase commit ID." ;; esac
     [ "${#commit}" -eq 40 ] || fail "Use a full lowercase commit ID."
     [ "$(brain_git cat-file -t "$commit" 2>/dev/null)" = commit ] ||
-      fail "Commit $commit is not in ../brain. Fetch the full history first."
+      fail "Commit $commit is not in ../brain. Run: git -C ../brain fetch origin $commit"
     brain_git -c core.commitGraph=false merge-base --is-ancestor "$brain_anchor" "$commit" 2>/dev/null ||
       fail "Revision must include the pinned banking-lab/brain history." ;;
   read) brain_git cat-file --batch ;;
