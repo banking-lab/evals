@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Trial of ingest-directive, 18 runs](#trial-of-ingest-directive-18-runs) | Yes | Pending | Not applicable yet |
 | 2026-12-30 | [Brain PR 141](#brain-pr-141) | No | First version let checks of reviewed rules change unnoticed, corrected version does not | Corrected before merging, rechecked |
 | 2026-12-30 | [Brain PR 139](#brain-pr-139) | No | Two forms now found without a flood, both breakages caught, skill needs one more sentence before its trial | None yet |
 | 2026-12-30 | [Brain PR 135](#brain-pr-135) | No | All nine findings on PR 128 answered, announced events from outside can still be missed, one of five walks can mostly be repeated | None yet |
@@ -43,6 +44,13 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Trial of ingest-directive, 18 runs
+
+- **Date:** 2026-12-30. **Model run:** yes, 18 runs with `claude-sonnet-5-6`, two of them rehearsals, approved by the owner. **Status: pending.**
+- **Compared:** Brain at [`486cd51e1f9bc7c4ee3856b36f3c1115f15c4c87`](https://github.com/banking-lab/brain/commit/486cd51e1f9bc7c4ee3856b36f3c1115f15c4c87) with the same files without the skill ingest-directive and without the text that names it or repeats it. Eight hidden owner messages, once on each side, through the locked connection.
+- **Fixed before the first run:** the messages, the key, the task and both run plans. Their combined SHA-256 is `6bb699cc98356876a7d30117cbee4d451a058ebe9f2b8fa272d98e68dbeabb26`. The main measure is the number of messages with a false decision, meaning something recorded as decided that the owner did not settle. At least six messages must differ, all in favour of the skill, to call it better. Trials run once, without reruns. Any invalid, cancelled or missing trial withholds the comparison.
+- **Result:** pending.
 
 ## Brain PR 141
 
