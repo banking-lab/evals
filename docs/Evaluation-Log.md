@@ -4,10 +4,11 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-29 | [Brain PR 65](#brain-pr-65) | No | Of 15 earlier findings 5 settled, 3 partly, 7 open. Six new findings | None yet |
-| 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Two fixed, two partly, one open |
-| 2026-12-29 | [Brain PR 54](#brain-pr-54) | No | Does what it claims, review rule weaker, five findings | Two settled, one partly, two open |
-| 2026-12-29 | [Brain PR 53](#brain-pr-53) | No | Change reviewed, effect unmeasured, trial proposed | One fixed, four open |
+| 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | None yet |
+| 2026-12-29 | [Brain PR 65](#brain-pr-65) | No | Of 15 earlier findings 5 settled, 3 partly, 7 open. Six new findings | Five fixed, one partly |
+| 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Three fixed, two partly |
+| 2026-12-29 | [Brain PR 54](#brain-pr-54) | No | Does what it claims, review rule weaker, five findings | Four settled, one partly |
+| 2026-12-29 | [Brain PR 53](#brain-pr-53) | No | Change reviewed, effect unmeasured, trial proposed | All five addressed, effect untested |
 | 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion adopted, effect untested |
 | 2026-12-29 | [Six practice trials](#six-practice-trials) | Yes | Setup works, no result about Brain | None recorded |
 | 2026-12-29 | [Brain PR 33](#brain-pr-33) | No | Earlier findings fixed | Fixed |
@@ -31,6 +32,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 77
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`b079c3c307ea960aba5be4a8a5e511e1e12df2c9`](https://github.com/banking-lab/brain/commit/b079c3c307ea960aba5be4a8a5e511e1e12df2c9) with [`eed005bc3918f0c168743e57dc4548d7e31420a6`](https://github.com/banking-lab/brain/commit/eed005bc3918f0c168743e57dc4548d7e31420a6), [brain PR 77](https://github.com/banking-lab/brain/pull/77). The two skill steps by reading only.
+- **Result:** no reason to revert. All 129 table rows that the approved message notes name, and each of the 16 parts of the decision log, are now announced when they change, and no other row. On 42 past changes the full notice fell from 10 to 6. By our reading at least 3 of the 6 were due and 2 were false. A change to the five common rules in Business-Specifications lost its full notice, which Brain had not named.
+- **Limits:** one evaluator wrote the probes after reading the code. Which notices were due is our reading. The two skill steps are reviewed, not measured.
+- **Sent to Brain:** the lost notice on the common rules, a full notice for nearly every edit of the decision log, a few silent changes, comments on both skill steps and a proposed trial of 40 runs that also answers the PR 53 question. The trial has not been approved or run.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report and proposed trial](../results/2026-12-30-brain-pr-77/README.md).
+
 ## Brain PR 65
 
 - **Date:** 2026-12-29. **Model run:** none.
@@ -38,7 +49,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. The written rules require a full review after every update from main again. The new notice named 14 of 15 and 4 of 4 outside notes that the two approved rule sets refer to and no other of 145 files. It skips the decision log. The list for updates now expands ranges, and its median length on 66 past automatic merges rose from 1 place to 8.5. Of 15 earlier findings 5 are settled, 3 partly fixed and 7 open.
 - **Limits:** one evaluator wrote the probes after reading the code. Real history covers one day. Whether anyone acts on the notice or reads the longer list with care is unmeasured.
 - **Sent to Brain:** the notice ignores the decision log and the table rows of named rules, sources and gaps, three of the four changes that gave it since the approval of MSG-09 name no rule, the list does not state its limits, French article numbers are read as ranges, some ordinary log lines are reported as damaged records and three of 16 new breakages passed the tests.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 77](https://github.com/banking-lab/brain/pull/77), rechecked by us. Rows and decisions are announced, notices that name no rule are shorter, the list states its limits, and article numbers and ordinary log lines are read correctly. One of the three breakages is caught. The shorter notice also hides changes to common rules without an ID.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-65/README.md).
 
 ## Brain PR 61
@@ -48,7 +59,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. The warning appeared for every changed note behind the two approved rule sets and for no other of 141 files. It stays silent when at least six other notes change, although the approved message rules send the reader to them. Brain documents that boundary.
 - **Limits:** one evaluator wrote the probes after reading the code. Only two rule sets are approved, so there is little real history.
 - **Sent to Brain:** those six notes are outside the approval, "rules and checks are unchanged" can be wrong when the check code changes, new review lines in a slightly wrong form are ignored, a change to the revision code is reported as an older problem and two deliberate breakages passed the tests.
-- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The false "unchanged" and the ignored record forms are fixed. Changes to notes outside the approval are now announced, but not changes to the decision log or to table rows, and one of the two breakages is caught. A change to the revision code is still blamed on the past.
+- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The false "unchanged" and the ignored record forms are fixed. Changes to notes outside the approval are now announced, but not changes to the decision log or to table rows, and one of the two breakages is caught. A change to the revision code was then still blamed on the past. [Brain PR 77](https://github.com/banking-lab/brain/pull/77) then added table rows and decisions to the notice and no longer blames a committed change to the revision code on the past. Whether an approval should cover the notes it relies on is for the owner. One breakage is still missed.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-61/README.md).
 
 ## Brain PR 54
@@ -58,7 +69,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. No local check was skipped for changed files that can be committed. The `update` command agreed with a real merge on 103 of 103 past merges of main and refused all 12 kinds of manual change we tried. The merge code and hosted check are unchanged, but an automatic update from main now needs a reviewer's confirmation instead of a repeated review.
 - **Limits:** one evaluator wrote the probes after reading the code. Unusual local Git settings can still make an edited merge look automatic. Whether a confirmation finds what a full review finds is unmeasured.
 - **Sent to Brain:** the list of meeting places misses ranges of IDs, rules named on unchanged lines, log entries and code names, confirmations leave no record and two deliberate breakages passed the tests.
-- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The full review is required again, so confirmations no longer need a record. Ranges are fixed, and rules on unchanged lines are found unless neither side edits near the name. Log entries, code names and the two breakages are still missed.
+- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The full review is required again, so confirmations no longer need a record. Ranges are fixed, and rules on unchanged lines are found unless neither side edits near the name. Log entries, code names and the two breakages were then still missed. [Brain PR 77](https://github.com/banking-lab/brain/pull/77) then made the list say that it leaves out log entries and code names, and caught one breakage. We agree that the other changes no result. The gap on unchanged lines remains.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-54/README.md).
 
 ## Brain PR 53
@@ -68,7 +79,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** a reasonable provisional step whose effect is unknown. Brain's own test cannot separate the program from the list of events that its readers were given.
 - **Limits:** this is a review of the text. Whether the step finds more defects, how many gaps are false and what it costs need an authorized trial.
 - **Sent to Brain:** five findings on the wording, first that the skill does not ask for a count of false gaps, and a proposed trial of 16 runs, or 24 to separate the list from the program.
-- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65) asks for the count of true and false gaps, rechecked by us. The other four wording findings are open. The trial has not been approved or run.
+- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65) asks for the count of true and false gaps, rechecked by us. The other four wording findings were then still open. The trial has not been approved or run. [Brain PR 77](https://github.com/banking-lab/brain/pull/77) then addressed the other four wording findings. The proposed trial is now part of a shared one, see [Brain PR 77](#brain-pr-77).
 - **Evidence:** the pull request above. [Full report and proposed trial](../results/2026-12-29-brain-pr-53/README.md).
 
 ## Pilot, 24 trials
