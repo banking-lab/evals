@@ -8,7 +8,7 @@ All checks ran in disposable copies. Nothing was written to Brain.
 
 ## Verdict
 
-No reason to revert. All 15 journeys are on the map, and none that is really missing is called excluded. The method now names the end of a bank and the monthly and yearly work. Two things need a follow-up: leaving one service or the account at FR is marked missing but has no task and no question, and the method still names no walk for rare events that nobody can plan.
+No reason to revert. All 15 journeys are on the map, and none that is really missing is called excluded. The method now names the end of a bank and the monthly and yearly work. Two things need a follow-up: leaving one service or the account at FR is marked missing but has no task and no question, and the method's list of rare days has only those with a date.
 
 | Objective | Result |
 |---|---|
@@ -21,9 +21,9 @@ No reason to revert. All 15 journeys are on the map, and none that is really mis
 
 **What is left,** most important first:
 
-1. **Rare events without a date have no walk.** We sorted the 15 journeys by the walk that would reach them. By our reading the old walks lead to 6 of them: 5, 6, 9, 10, 25 and 27. The new ones add 38 and 39, and also keys and reports, 7 and 29, if the reader thinks of them as periodic work. Five remain that begin when somebody outside asks or something changes: a customer's data change (11), a product is withdrawn (12), a customer moves away (22), an authority asks (30) and a customer asks for their data (31). Suggestion: add "and what comes rarely and without notice, such as a question from an authority or the end of a product".
+1. **The list of rare days has only those with a date.** Step 1 speaks of "the ends and the rare days", then names leaving, closing, failing and what is due once a month or a year. We sorted the 15 journeys by the walk that would reach them. By our reading the old walks lead to 5, 6, 9, 10, 27 and 29, and to the business day in 25. The new ones add 38 and 39, the month and year in 25, and keys (7) if the reader thinks of their renewal as periodic work. Five remain that begin when somebody outside asks or something changes: a customer's data change (11), a product is withdrawn (12), a customer moves away (22), an authority asks (30) and a customer asks for their data (31). Suggestion: add "and what comes without notice, such as a question from an authority or the end of a product".
 2. **The record of a walk has no place.** Step 1 asks for it, but no step says where it is kept, and the map has none. So the next reader cannot see whether the walk to a failed bank was made. Suggestion: name the place in step 4, for example a short list for each walk under the map.
-3. **The new walk was not made yet.** The map has rows for closing a bank and for the protected deposits. It has none for what a failure means for the others, for example payments on their way when BE stops for good. That is the first thing that a walk to a failed bank should meet. Our list missed it too.
+3. **A sudden failure of a bank is still missing.** The new journey "A service or a bank ends" follows a payment that is on its way, but only when the end was announced. No row and no journey says what the other banks do when BE stops for good without notice. That is what a walk to a failed bank should meet first. Our list missed it too.
 
 ## 2. The table
 
@@ -32,7 +32,7 @@ We compared each of the 15 with its row and checked the rules that the row names
 | Number in our list | Row in Brain's table | State there | Follow-up there |
 |---|---|---|---|
 | 5 | The bank's own accounts | Partly | Task |
-| 6 | Join a payment service | Drafted | **None**, one question in the row |
+| 6 | Join a payment service | Drafted | **None** in the row, only an open question |
 | 7 | Keys | Partly | **None** |
 | 9 | Go live in steps | Drafted | None needed, one remark |
 | 10 | First login and device | Partly | Task |
@@ -49,13 +49,14 @@ We compared each of the 15 with its row and checked the rules that the row names
 
 Findings, most important first:
 
-1. **Leaving a service or the account at FR has no owner.** The row says itself that question 75 does not ask it and that no rule covers it. "A row without a task or a question waits until somebody takes it up", so this gap can wait unseen. It is also not only a wish: Moroccan-Exchange-Controls tells a bank to end the relationship with a correspondent that cannot comply, and no rule says how. Suggestion: add a task, or widen question 75 to "leave the lab, one service or its account at FR". Splitting the row would help.
-2. **"Drafted" is too favourable for joining a service.** Our journey included a test of the link. The row asks what shows that the link works before a customer uses it, and no rule answers. By the table's own definition that is "partly".
+1. **Leaving a service or the account at FR has no owner.** The row says itself that question 75 does not ask it and that no rule covers it. "A row without a task or a question waits until somebody takes it up", so this gap can wait unseen. The case can also arise from Brain's own notes: Moroccan-Exchange-Controls has MA end the relationship with a correspondent that cannot comply. It refers to a procedure of the Moroccan central bank, and we found no rule on what then happens to open payments and the balance. Suggestion: add a task, or widen question 75 to "leave the lab, one service or its account at FR". Splitting the row would help.
+2. **"Drafted" is too favourable for joining a service.** Our journey included a test of the link. The row asks what shows that the link works before a customer uses it, and no rule answers. By the table's own definition that is "partly". The queued task `installation-review` asks a fresh reader to follow the first journeys on our list, so it may settle this. The row does not name it.
 3. **Three more rows wait without a task or question:** keys, the move between BE and FR, and what happens to an account whose only product is withdrawn. Brain says so in general, but the handoff only says that six tasks cover seven of the 15.
-4. **The list of exclusions is not complete.** Brain says that other notes may hold more. By reading we found:
-   - associations, foundations, trusts, listed companies and companies with a foreign seat, in Business-Account-Opening
+4. **The list of exclusions is not complete.** Brain says that other notes may hold more. Among others we found:
+   - foundations, trusts, listed companies and companies with a foreign seat, in Business-Account-Opening. Associations are not covered there either, but the queued task `other-businesses` drafts rules for them, so the map should link that task
    - partners who run a business together, in Sole-Trader-Accounts
    - accounts in euros and convertible accounts for customers of MA, in Payment-Mesh
+   - savings and securities accounts, in Dormant-Accounts
    - yearly tax documents for a customer, in Customer-Information, which belong with question 77
 
    The first two are the most useful, because they are customers whom a bank would meet on its first day.

@@ -45,7 +45,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Compared:** [`69ece9c2a5180939770677e9f056792856bd30b1`](https://github.com/banking-lab/brain/commit/69ece9c2a5180939770677e9f056792856bd30b1) with [`6e19f8450fa4b3d7d8155cff80b39186de002f10`](https://github.com/banking-lab/brain/commit/6e19f8450fa4b3d7d8155cff80b39186de002f10), [brain PR 128](https://github.com/banking-lab/brain/pull/128), by reading only. Each of the 15 journeys was compared with its row and with the rules that the row names.
 - **Result:** no reason to revert. All 15 journeys are on Brain's map, and no real omission is called excluded. The method now names a bank that leaves, closes or fails and the monthly and yearly work. Leaving one service or the account at FR is marked missing, but no task or question covers it.
 - **Limits:** the evaluator who read the texts also wrote the list of 40. Whether the new method leads a fresh reviewer to these places is unmeasured.
-- **Sent to Brain:** three findings on the method, first that rare events without a date have no walk, and six on the table. We described a trial of 14 runs and do not recommend it now. It has not been approved or run.
+- **Sent to Brain:** three findings on the method, first that its list of rare days has only those with a date, and six on the table. We described a trial of 14 runs and do not recommend it now. It has not been approved or run.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-128/README.md).
 
