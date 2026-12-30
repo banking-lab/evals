@@ -1,0 +1,41 @@
+# Findings on the open-source tools we use
+
+We are a user of these tools. Whenever one of them breaks, lacks something we had to build or wastes someone's time, it gets one page here. The owner tests each page, then opens the issue or pull request personally. Agents never contact these projects.
+
+| Page | Tool and version | Kind | Who it affects | Known upstream | Status |
+|---|---|---|---|---|---|
+| [Processes survive a timeout on Alpine](Inspect-Alpine-Timeout.md) | Inspect AI 0.3.299 | Bug | Agents and people | Partly, in a [comment on issue 4971](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4971) | Ready to test |
+| [A killed container looks like a failed command](Inspect-Killed-Container.md) | Inspect AI 0.3.299 | Bug | People who read scores | Not found | Ready to test |
+| [Memory-only volumes need an "unsafe" switch](Inspect-Memory-Volume.md) | Inspect AI 0.3.299 | Missing feature | People | Not found | Ready to test |
+| [A lost answer is scored as 0](Harbor-Lost-Artifact.md) | Harbor 0.32.0 | Bug | People who read scores | Yes, [issue 3924](https://github.com/harbor-framework/harbor/issues/3924) for another cause | Ready to test |
+| [A mistyped path is called a missing command](SkillEvaluator-Mistyped-Path.md) | SkillEvaluator 1.5.0 | Friction | People and agents | Not found | Ready to test |
+| ["Before" and "after" do not count as a trigger](SkillEvaluator-Trigger-Words.md) | SkillEvaluator 1.5.0 | Friction | Agents that act on warnings | Not found | Ready to test |
+
+"Not found" means that a few searches of the public issues on 2026-12-30 showed nothing. Search again before you open one.
+
+We also met one problem that is already reported, so it has no page. Under Harbor's `no-network` setting a connection attempt seems to succeed although nothing gets through ([issue 3821](https://github.com/harbor-framework/harbor/issues/3821)). An agent or a check that only tries to connect wrongly concludes that the network is open.
+
+## Tools
+
+| Tool | Package | Version we use | Newest version reviewed | Reviewed |
+|---|---|---|---|---|
+| SkillEvaluator | `skillevaluator` | 1.5.0 | 1.5.0 | 2026-12-30 |
+| Inspect AI | `inspect-ai` | 0.3.298 | 0.3.299 | 2026-12-30 |
+| Harbor | `harbor` | Not installed | 0.32.0 | 2026-12-30 |
+
+The review of SkillEvaluator covers only the schema check, the one part we use. `make docs` fails when an installed version differs from this table, so an update always brings a review.
+
+## Add a finding
+
+The [track-upstream skill](../../.agents/skills/track-upstream/SKILL.md) has the full procedure, which also runs every week on its own. In short:
+
+1. Reproduce it with the newest release and without our code. A suspicion gets no page.
+2. Search the project's public issues, open and closed. Reading is fine. Do not post, react or open anything.
+3. Copy the headings of an existing page: the ask, before, after, what it improves, reproduce it, known upstream. Keep it to one page. Write the steps for someone on their own computer, and run them exactly as written.
+4. Add a row above. Name who is affected: people, agents or both.
+
+Status moves from *Ready to test* to *Confirmed* when the owner has seen it, then to *Reported* with a link, and last to *Fixed in* a version or *Declined*. After an upgrade of a tool, run its open pages again.
+
+## Before you start
+
+The pages on Inspect AI and Harbor need Docker and [uv](https://docs.astral.sh/uv/). SkillEvaluator needs only uv. Run each page in a new empty folder. No page needs an account or calls a model.

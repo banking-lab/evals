@@ -1,0 +1,38 @@
+# SkillEvaluator: a mistyped path is called a missing command
+
+**SkillEvaluator 1.5.0. Friction. Checked 2026-12-30.**
+
+## The ask
+
+When `skillevaluator tier1 NAME` gets a name that is neither a folder nor a command, say that no such folder exists.
+
+## Before
+
+`tier1` accepts a path or a command. A missing path without a slash is taken for a command. The same mistake with a slash gets a clear message.
+
+## After
+
+Both forms say that the folder does not exist, for example `Directory 'my-skil' does not exist, and it is not a tier1 command.`
+
+## What it improves
+
+- **People** see the typing mistake at once.
+- **Agents** act on the text of an error. This one sends them to the list of commands instead of the path.
+
+## Reproduce it
+
+```sh
+uvx --python 3.13 skillevaluator@1.5.0 tier1 my-skil --checks schema --no-llm
+uvx --python 3.13 skillevaluator@1.5.0 tier1 ./my-skil --checks schema --no-llm
+```
+
+We saw, as the last line of each:
+
+```text
+Error: No such command 'my-skil'.
+Error: Invalid value for 'PATH': Directory './my-skil' does not exist.
+```
+
+## Known upstream
+
+Not found.
