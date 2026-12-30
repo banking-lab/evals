@@ -5,6 +5,7 @@ Each test has one folder here, named by date and test. The [evaluation log](../d
 | Date | Test | Cases |
 |---|---|---|
 | 2026-12-29 | [First pilot, 24 trials](2026-12-29-first-pilot/README.md) | Used |
+| 2026-12-29 | [Brain PR 65](2026-12-29-brain-pr-65/README.md) | Not published |
 | 2026-12-29 | [Brain PR 61](2026-12-29-brain-pr-61/README.md) | Not published |
 | 2026-12-29 | [Brain PR 54](2026-12-29-brain-pr-54/README.md) | Not published |
 | 2026-12-29 | [Brain PR 53, review and proposed trial](2026-12-29-brain-pr-53/README.md) | None |
