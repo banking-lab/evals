@@ -4,6 +4,8 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 159](#brain-pr-159) | No | Careful results keep real use blocked, no existing check is weaker, three gaps to close before the first pick | None yet |
+| 2026-12-30 | [Brain PR 158](#brain-pr-158) | No | Issues follow the list of tasks, a quoted mark can close or overwrite a member's issue, no reason not to merge | None yet |
 | 2026-12-30 | [Trial of ingest-directive, 18 runs](#trial-of-ingest-directive-18-runs) | Yes | No difference, Sonnet made no false decision on either side, the cases were too easy | None yet |
 | 2026-12-30 | [Brain PR 147](#brain-pr-147) | No | Order of text, review and record is clear, new check blocks two kinds of honest records and lets some early ones pass, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 145](#brain-pr-145) | No | First walk through outside events mostly repeatable, its note names the wrong instruction, no reason to revert | None yet |
@@ -46,6 +48,26 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PR 159
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`28678e4a8975e8120552df8a235008bff32de312`](https://github.com/banking-lab/brain/commit/28678e4a8975e8120552df8a235008bff32de312) with [`52b5dc4d77df3ea2f29d1cf77803f06744d8f87a`](https://github.com/banking-lab/brain/commit/52b5dc4d77df3ea2f29d1cf77803f06744d8f87a), [brain PR 159](https://github.com/banking-lab/brain/pull/159), before its merge. 28 made-up cases on Brain's public test fixture, and both sets of scripts on all 454 rules of main.
+- **Result:** no reason not to merge. The release check stays blocked while the mark stands, also for rules that build on a marked one. Old and new scripts give identical results for main.
+- **Limits:** one evaluator wrote the cases after reading the code. Whether an agent follows the note was judged by reading only.
+- **Sent to Brain:** a conditional policy or scheme question does not block, nothing compares the recorded text with what the owner saw, the author of a result can challenge it, and a rule can contradict its result. The error messages after a mistaken closing lead towards removing the mark.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-159/README.md).
+
+## Brain PR 158
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`77e579be49a41913abc8a7ebf71e822566b1f304`](https://github.com/banking-lab/brain/commit/77e579be49a41913abc8a7ebf71e822566b1f304) with [`971c823fb36437b2988ca3685abc48d5308012bb`](https://github.com/banking-lab/brain/commit/971c823fb36437b2988ca3685abc48d5308012bb), two versions of [brain PR 158](https://github.com/banking-lab/brain/pull/158), before its merge. Later commits were not checked. The script ran against a made-up GitHub.
+- **Result:** no reason not to merge the second version. It repairs most changes made by hand, never publishes local work and does not undo a merge when GitHub fails.
+- **Limits:** the made-up GitHub copies only what the script uses. One evaluator wrote the probes after reading the code.
+- **Sent to Brain:** a quoted mark can close or overwrite a member's issue, a task that quotes one makes duplicates, two changes by hand make a duplicate, a label with other capitals never settles, a clone of a fork publishes the queue of the fork, and the note does not say where the owner should answer.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-158/README.md).
 
 ## Trial of ingest-directive, 18 runs
 
