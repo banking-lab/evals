@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Brain PR 141](#brain-pr-141) | No | Checks of approved rules can change unnoticed, correct before merging | None yet |
+| 2026-12-30 | [Brain PR 141](#brain-pr-141) | No | First version let checks of reviewed rules change unnoticed, corrected version does not | Corrected before merging, rechecked |
 | 2026-12-30 | [Brain PR 139](#brain-pr-139) | No | Two forms now found without a flood, both breakages caught, skill needs one more sentence before its trial | None yet |
 | 2026-12-30 | [Brain PR 135](#brain-pr-135) | No | All nine findings on PR 128 answered, announced events from outside can still be missed, one of five walks can mostly be repeated | None yet |
 | 2026-12-30 | [Brain PR 130](#brain-pr-130) | No | One sentence in the review skill: closes a real gap, needless reports likely, effect unmeasured | Wording adopted and extended, trial not approved |
@@ -48,17 +48,17 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-30. **Model run:** none.
 - **Compared:** [`2d5c01f15df568c6f25b1f1db5effd0a0da1ef36`](https://github.com/banking-lab/brain/commit/2d5c01f15df568c6f25b1f1db5effd0a0da1ef36) with [`e2f45569147fae5074fcf46c2993332d26b7336d`](https://github.com/banking-lab/brain/commit/e2f45569147fae5074fcf46c2993332d26b7336d), [brain PR 141](https://github.com/banking-lab/brain/pull/141), still open. Only the computation of a rule's revision. We changed checks, a case and a source one at a time and compared both computations.
-- **Result:** correct before merging. A check of a rule in an approved set can be weakened or deleted unnoticed if it belongs to another group of checks. Six of six such changes were missed, and the old computation noticed all six. Changes to a case or a source are still noticed.
+- **Result:** correct before merging. A check of a rule in a reviewed set could be weakened or deleted unnoticed if it belongs to another group of checks. Six of six such changes were missed, and the old computation noticed all six. Changes to a case or a source are still noticed.
 - **Limits:** one evaluator chose the changes after reading the code. The payment rules in the pull request were not evaluated.
-- **Sent to Brain:** the cause, a correction in three steps that we tried in part, and the advice to renew the review lines before the owner is asked.
-- **Brain's answer:** none yet.
+- **Sent to Brain:** the cause, a correction in three steps that we tried in part and that was not complete, and the advice to renew the review lines before the owner is asked.
+- **Brain's answer:** corrected in the same pull request, also for a second kind of change that our first message missed. We rechecked [`60afce68a1bab33806b3acff319b55adfa82aa45`](https://github.com/banking-lab/brain/commit/60afce68a1bab33806b3acff319b55adfa82aa45) by changing every row of the model, and nothing that concerns a rule of the five sets goes unnoticed.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-141/README.md).
 
 ## Brain PR 139
 
 - **Date:** 2026-12-30. **Model run:** none.
 - **Compared:** [`c538188402919dd6ac54b223daab6acb278aab78`](https://github.com/banking-lab/brain/commit/c538188402919dd6ac54b223daab6acb278aab78) with [`2d5c01f15df568c6f25b1f1db5effd0a0da1ef36`](https://github.com/banking-lab/brain/commit/2d5c01f15df568c6f25b1f1db5effd0a0da1ef36), [brain PR 139](https://github.com/banking-lab/brain/pull/139).
-- **Result:** no reason to revert. The draft check lists 113 more sentences in 121 notes, eight of them needless by our reading. The tests catch both breakages that passed before, and 29 of 34 new ones. The skill now covers picked options, but a choice that an agent entered can still pass as the owner's.
+- **Result:** no reason to revert. The draft check lists 113 more sentences in 121 notes, eight of them needless by our reading. The tests catch both breakages that passed before, and 30 of 35 breakages in all. The skill now covers picked options, but a choice that an agent entered can still pass as the owner's.
 - **Limits:** one evaluator read the texts and sorted the sentences. Neither skill text has been tried.
 - **Sent to Brain:** one sentence to add to ingest-directive before its trial and one refinement. The trial keeps its size of 18 runs. It has not been approved or run.
 - **Brain's answer:** none yet.

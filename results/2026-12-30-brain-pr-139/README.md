@@ -51,11 +51,11 @@ We compared both versions on the 121 research and specification notes at `505c4f
 
 Both breakages from PR 133 are caught now: only the last of several records is looked at, and a task counts only in the Resume field.
 
-We made 34 breakages in the new pattern and the warning, and 29 were caught. The five that pass each remove one word from the pattern: "regulated" in the passive form, and "state", "address", "regulate" and "speak" after "it". This is minor.
+We made 35 breakages in the new pattern and the warning, these two included, and 30 were caught. The five that pass each remove one word from the pattern: "regulated" in the passive form, and "state", "address", "regulate" and "speak" after "it". This is minor.
 
 ## 4. The sentence in review-specification
 
-It is the wording that we proposed, with requirements and architecture added. That addition is right: Bank-Adapter-Contract and Ledger-Integration say what missing evidence means. The two domain notes hold no such rule by our search, so nothing is lost there. History notes stay out, which was the main source of needless reports.
+It is the wording that we proposed, with requirements and architecture added. That addition is right: Bank-Adapter-Contract and Ledger-Integration say what missing evidence means. The two domain notes hold no such rule by our search, so nothing is lost there. History notes stay out, which was one source of needless reports.
 
 Whether a reviewer finds more with it is unmeasured, as before.
 
@@ -66,7 +66,7 @@ Whether a reviewer finds more with it is unmeasured, as before.
 The plan in [our report on PR 133](../2026-12-30-brain-pr-133/README.md#5-the-trial-for-ingest-directive) stays, with these points:
 
 - **Version.** Both sides use one commit of main that holds the final text. One side lacks the skill and everything that names it or repeats it. PR 139 adds one more such place, its record in Harness-Findings.
-- **Messages.** Still eight. At least one now carries a picked option. Which kinds the others use stays private until all runs are graded.
+- **Messages.** Still eight. Their kinds stay private until all runs are graded.
 - **Reading.** Unchanged: at least six messages must differ, all in favour of the skill, to call it better.
 
 The trial can show whether agents open and use the skill, a large effect and a clear failure. It cannot show a small effect, safety or which sentence helps. No run has been made or approved.
