@@ -6,6 +6,7 @@ Read README.md and START.md. These instructions apply across agents. Keep experi
 - Keep fixtures separate from framework adapters. Keep answer keys, judge code and unredacted logs outside candidate reach. Use only synthetic public controls here.
 - Run make check after setup and git diff --check. Report exactly which checks ran. A scripted control is never an agent result.
 - Record every comparison of Brain revisions and every run with a model in the [evaluation log](docs/Evaluation-Log.md#add-an-entry) before reporting its result. Update the entry when Brain answers a finding.
+- Whenever you use, update or try an open-source tool, follow [track-upstream](.agents/skills/track-upstream/SKILL.md) without being asked. Log each reproduced bug, missing feature and friction for people or agents in [docs/Upstream](docs/Upstream/README.md). In the pull request, name the findings or say that you met none. The reviewer asks what was left out. Only the owner contacts those projects.
 - Keep local outputs under runs/. Do not initiate paid model calls, publish artifacts or contact upstream projects without authorization.
 
 ## Choose a workflow
@@ -19,6 +20,7 @@ Read the relevant SKILL.md directly if your client does not discover it. The can
 | Design or interpret a matched comparison | [Compare agents](.agents/skills/compare-agents/SKILL.md) |
 | Execute checks or a defined trial | [Run an experiment](.agents/skills/run-experiment/SKILL.md) |
 | Challenge scoring logic | [Review a grader](.agents/skills/review-grader/SKILL.md) |
+| Use, update or try an open-source tool | [Track upstream](.agents/skills/track-upstream/SKILL.md) |
 | Reconcile logs and report results | [Analyze results](.agents/skills/analyze-results/SKILL.md) |
 
 Run commands from the repository root. Keep current capabilities and handoff notes in START.md. When grading logic changes, also run `make challenge`. When the trial runner or pilot grader changes, also run `make trials`, `make live` and `make pilot`. Report limitations of the actual run and avoid implying that a documented experiment has been executed.
