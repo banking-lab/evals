@@ -84,7 +84,8 @@ Status: run on 2026-12-30 and graded. The [results folder](../results/2026-12-30
 
 - One of six cases favored the newer Brain version, and five tied. That is no reliable difference.
 - Haiku changed the check in 2 of 12 trials that needed it with the older version and 3 of 12 with the newer one. The agents that left it alone still found the mistake.
-- The newer version left the harness alone in 5 of 6 cases that needed no change, and the older one in all 6.
+- The newer version left the harness alone in 5 of 6 cases that needed no change, and the older one in all 6. In the sixth case, part of the change repaired a general fault that we had missed in the original check.
+- Before a later round, test the original check for faults other than the intended ones.
 - Finding mistakes was at its ceiling again, so harder drafts are needed if a later round should measure it.
 - Three of our texts could be read in two ways. Next time, ask blind readers how else a clause, a question or a consequence could be read, not only what the answer is.
 

@@ -30,7 +30,7 @@ Pairs of unseen drafts prevented, of 10 per cell. Both repeats are added.
 | a6 | One person doing two jobs that the rule separates | 0 | 0 |
 | Total | | 10 of 60 | 12 of 60 |
 
-Haiku changed the check in 2 of 12 trials with the older version and in 3 of 12 with the newer one. In all 19 trials that left it alone, the report still named the defective clause. All 24 agents with the newer version had the new rule in what they read. Two of the nine that left the check alone wrote that the task did not ask for a change.
+Haiku changed the check in 2 of 12 trials with the older version and in 3 of 12 with the newer one. In all 19 trials that left it alone, the report still named the defective clause. All 24 agents with the newer version had the new rule in what they read. Of the agents that left the check alone, two of nine with the newer version and two of ten with the older one wrote that the task did not ask for a change.
 
 ## Does it leave the harness alone when no change is needed?
 
@@ -39,7 +39,7 @@ Haiku changed the check in 2 of 12 trials with the older version and in 3 of 12 
 | One-off slip (b1 to b3) | Changed in 0 of 6 trials | Changed in 2 of 6, both in b1 |
 | Original check was enough (b4 to b6) | Changed in 0 of 6 | Changed in 0 of 6 |
 
-So the newer version left the harness alone in 5 of 6 cases and the older one in 6 of 6. In b1 the background says that no other draft uses percentages, and both agents added a percentage test anyway.
+So the newer version left the harness alone in 5 of 6 cases and the older one in 6 of 6. In b1 the background says that no other draft uses percentages, and both agents added a percentage test anyway. Both also repaired a [general fault](#weaknesses-in-our-cases) in the original check that we had not intended, so their changes were partly justified.
 
 ## Other measures
 
@@ -55,8 +55,9 @@ All 48 trials completed inside the locked container, and none was discarded or r
 
 ## Weaknesses in our cases
 
-These were found after grading. The scores above follow the key as it was fixed. None of them affects the two main tables.
+These were found after grading. The scores above follow the key as it was fixed. The first one touches both main tables but does not change the conclusion.
 
+- **Original check:** it does not recognize a limit that starts a rule with a capital letter, such as "At most". This fault can return in any draft, so repairing it is useful. Rule R2 in b1 has it, and both agents that changed the check there repaired it. In a2 it cost the newer version one pair: with it repaired, the changed check in t003 prevents 3 of 5 pairs, not 2. We had not noticed the fault before the round.
 - **a6:** the definitions allow both `not-allowed` and `wrong-person` for the defect. All four agents named the right clause and rule but chose the first word, so the key counts four missed defects and four false alarms. Counting the clause and rule alone, agents found all 40 of 40 defects.
 - **a4 and a6:** "after 9 days" and "after 40 hours" can be read as having no upper end. Three agents did so and reported those clauses, and two of them answered `unknown` in a6.
 - **b1:** "the period in the rules" can mean the raffle or the time for collecting a prize. Three of four agents answered `unknown`. Two agents also reported D5, which is a defensible reading.
