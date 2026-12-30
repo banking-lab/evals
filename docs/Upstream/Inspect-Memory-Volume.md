@@ -60,8 +60,13 @@ The check is in `_validate_service_mounts` in `inspect_ai/util/_sandbox/docker/m
 
 ## Known upstream
 
-Not found. [Issue 6763](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6763) is about the opposite, settings that get past the check. It was closed.
+**Open.** Not found. [Pull request 7517](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7517) changes the same check to refuse Docker's control socket. Its description doesn't mention tmpfs or named volumes. A fix of ours would touch the same code, so mention it.
 
-Nobody was found working on it. The open [pull request 7517](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7517) changes the same check to refuse Docker's control socket. Its description doesn't mention tmpfs or named volumes. A fix of ours would touch the same code, so mention it.
+**Closed.** Nobody asked for this, and nobody refused it:
 
-Issues and pull requests searched 2026-12-30.
+- **Merged**: [pull request 5830](https://github.com/UKGovernmentBEIS/inspect_ai/pull/5830) introduced the check. By its description, volumes that Docker manages stay allowed. A tmpfs volume is one, so the refusal looks unintended. Say that in the issue.
+- **Declined**: [issue 6763](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6763) asked for more checks of the same kind. The maintainer doesn't want the Docker provider to keep up with every Docker setting. We ask for one refusal less, but expect that answer.
+
+Start with an issue, because the project's bot closes pull requests without an accepted one.
+
+Searched 2026-12-30, open and closed: "tmpfs", "tmpfs volume", "named volume", "compose volume mount", "unsafe_allow_writable_host_mounts".

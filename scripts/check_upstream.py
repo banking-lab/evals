@@ -9,7 +9,8 @@ PARTS = ["The ask", "Before", "After", "What it improves", "Reproduce it", "Know
 KINDS = ("Bug", "Missing feature", "Friction")
 STATUS = re.compile(r"Ready to test|Tracking|Confirmed|\[Reported\]\(https://\S+\)|Fixed in v?\d\S*|Declined")
 WORKED_ON = re.compile(r"No|Yes, .*\[[^\]]+\]\(https://github\.com/[^\s/)]+/[^\s/)]+/pull/\d+\).*|Partly, .*\[[^\]]+\]\(https://[^\s)]+\).*")
-SEARCHED = re.compile(r"^Issues and pull requests searched (\S+)\.$", re.M)
+SEARCHED = re.compile(r'^Searched (\S+), open and closed: ("[^"\n]+"(?:, "[^"\n]+")*)\.', re.M)
+OUTCOME = re.compile(r"- \*\*(Fixed|Merged|Declined|Duplicate|Stale|Moved|Unclear)\*\*: .*\[[^\]]+\]\(https://[^\s)]+\).*")
 MAX_LINES = 110  # One page, with its example.
 
 
@@ -34,6 +35,20 @@ def real_date(text):
         return False
 
 
+def check_search(text):
+    """Return what is missing in the record of a search: open and closed matches, why those were closed, the words."""
+    parts, errors = re.fullmatch(r"\s*\*\*Open\.\*\* (\S.*?)^\*\*Closed\.\*\* (.*?)^(Searched .*)", text, re.S | re.M), []
+    if not parts:
+        return ["'Known upstream' needs **Open.**, **Closed.** and a line starting with Searched, in this order"]
+    items = re.findall(r"^[ \t]*[-*] .*$", parts[2], re.M)
+    if not parts[2].startswith("Nothing matched.") and not items or not all(OUTCOME.fullmatch(i) for i in items):
+        errors.append("must list each closed match as - **Outcome**: [link](https://…), or say Nothing matched.")
+    searched = SEARCHED.match(parts[3])
+    if not searched or not real_date(searched[1]) or len(set(re.findall('"([^"]+)"', searched[2].lower()))) < 3:
+        errors.append('needs the line: Searched YYYY-MM-DD, open and closed: "word", "other word", "third word".')
+    return errors
+
+
 def check_page(path):
     """Return the problems of one page and its tool, version and kind."""
     text, errors = path.read_text(), []
@@ -54,9 +69,7 @@ def check_page(path):
             if part[1] == "Reproduce it" and not re.search(r"^\s*[^\s#]", commands, re.M):
                 errors.append("'Reproduce it' needs a command to run, in a block marked sh")
             if part[1] == "Known upstream":
-                searched = SEARCHED.search(prose[part.end():end])
-                if not searched or not real_date(searched[1]):
-                    errors.append("'Known upstream' needs the line: Issues and pull requests searched YYYY-MM-DD.")
+                errors += check_search(prose[part.end():end])
     if len(text.splitlines()) > MAX_LINES:
         errors.append(f"is longer than {MAX_LINES} lines")
     facts = re.search(r"^\*\*(.+) (\d\S*)\. (.+)\. Checked (\S+)\.\*\*$", prose, re.M)

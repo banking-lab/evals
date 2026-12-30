@@ -73,8 +73,14 @@ The check is near the end of `exec` in `inspect_ai/util/_sandbox/docker/docker.p
 
 ## Known upstream
 
-Partly. The closest is the open [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709), "Inspect doesn't notice when a sample's sandbox stops working", so a comment there may fit better than a new issue. [Issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754) is about telling a failure of Docker from one of the command.
+**Open.** Partly known. The closest is [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709), "Inspect doesn't notice when a sample's sandbox stops working". A maintainer is assigned. [Issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754) is about telling a failure of Docker from one of the command. We found no open pull request for our case.
 
-A maintainer is assigned to issue 4709 and merged [pull request 4740](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4740) in August 2026. It recognizes a container that had already stopped. Its description doesn't mention one that is killed while a command runs, and this example still fails in 0.3.299. We found no open pull request for that part. What is left for us is a comment with this example, not a fix.
+**Closed.** Nobody refused this, and the fixes so far leave our case out:
 
-Issues and pull requests searched 2026-12-30.
+- **Merged**: [pull request 4740](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4740), August 2026, a first part of issue 4709. It recognizes a container that had already stopped. Its description doesn't mention one that is killed while a command runs.
+- **Fixed**: [issue 5894](https://github.com/UKGovernmentBEIS/inspect_ai/issues/5894) and [pull request 6308](https://github.com/UKGovernmentBEIS/inspect_ai/pull/6308) separate a slow command from a sandbox that doesn't answer. The issue doesn't mention a killed container.
+- **Moved**: [issue 6011](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6011) is the same trap on Kubernetes, where a trial went on in a new, empty container. The maintainers agreed that the sandbox provider must keep raising the error. For Docker, that provider is part of Inspect.
+
+What is left for us is a comment on issue 4709 with this example, not a fix.
+
+Searched 2026-12-30, open and closed: "sandbox unavailable", "container killed", "container stopped exec", "137", "docker container".
