@@ -3,7 +3,7 @@
 - **Date:** 2026-12-30. **Model run:** none.
 - **Pull request:** [brain PR 154](https://github.com/banking-lab/brain/pull/154), merged
 - **Brain commits:** `1682523332163a680769e94fdea8840c03e0d9ec` (before) and `82574d50959b4b4e80512ae078fc591ac534b1c8`
-- **Method:** 55 made-up keys and formats against the old and the new pattern, and 25 probes of review records in throwaway repositories. All keys were invented.
+- **Method:** 55 made-up keys and formats against the old and the new pattern, and 25 probes of review records in throwaway repositories. The independent reviewer of this report added the case of a rebase over a changed note. All keys were invented.
 
 ## Verdict
 
@@ -28,7 +28,7 @@ No reason to revert.
 | Names and values | `PASSWORD=...` and `api_key: ...` without quotes, `apiKey`, `client_secret`, an AWS secret key, a password in a database URL |
 | Written differently | The hyphen as `\u002d` or `%2D`, UTF-16, a key split over two lines |
 
-Suggestion: add the fixed beginnings and an optional quote before the colon first, because they should cause few false alarms. Test unquoted values against the notes before adding them.
+Suggestion: add the fixed beginnings and an optional quote before the colon first, because they should cause few false alarms. The present files of Brain give no match for these two, nor for unquoted values. Still test unquoted values on new notes before adding them.
 
 **False alarms.** The file name from the European Central Bank that started this change passes. No file of the merged version is reported. A name with a number, a capital letter at the start of each word or an underscore after "risk-", "desk-" or "task-" is still reported. Brain names the case with a year.
 
@@ -45,7 +45,9 @@ Suggestion: add the fixed beginnings and an optional quote before the colon firs
 | Honest: text and record, then main merged | Accepted |
 | Honest: main merged between the text and the record | Accepted |
 | Honest: the record staged together with the merge of main | Accepted |
-| Honest: the branch rebased after the review | Accepted |
+| Honest: the branch rebased after the review, main changed something unrelated | Accepted |
+| Honest: the same, main changed a note that the revision covers | **Refused.** The message names a rebase. With a merge instead of a rebase it is accepted |
+| Early: a revision in capital letters or one character short, or an approval line with another list mark | Accepted here, refused elsewhere or without effect, as for PR 147 |
 | Honest: squashed into one commit, or reviewed on another branch | Refused, as before. The message now names both |
 
 The method now says who writes the record and what to record when a text changes after its review. That answers both of our points on [PR 147](../2026-12-30-brain-pr-147/README.md). AGENTS.md also asks to read every warning before a merge, which was our third suggestion there.
@@ -54,7 +56,7 @@ All 249 tests and the hosted audit pass at the merged commit.
 
 ## Limits
 
-- One evaluator chose the keys and the records after reading the code. They show what can happen and not how often.
+- One evaluator chose the keys and the records after reading the code. They show what can happen and not how often. Our first message to Brain said that a rebase is accepted without naming the exception. We corrected it.
 - The list of key formats is not complete.
 - The limit of 50 commits was only read, not probed.
 - Whether agents follow the new wording was not tested.
