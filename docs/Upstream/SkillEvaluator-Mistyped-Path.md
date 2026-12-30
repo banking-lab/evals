@@ -35,4 +35,8 @@ Error: Invalid value for 'PATH': Directory './my-skil' does not exist.
 
 ## Known upstream
 
-Not found.
+**Open.** Not found among the titles of all 37 open pull requests and of the open issues that match "path". The unreleased part of the [changelog](https://github.com/NVIDIA/SkillEvaluator/blob/main/CHANGELOG.md) doesn't mention it either, as far as it loaded.
+
+**Closed.** Nothing matched.
+
+Searched 2026-12-30, open and closed: "No such command", "path does not exist error message", "tier1 CLI subcommand", "unknown command", "path", "command". We read the titles of all 40 pull requests that were closed without a merge. Of the merged ones we read only the first page of each search.

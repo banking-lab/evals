@@ -2,18 +2,18 @@
 
 We are a user of these tools. Whenever one of them breaks, lacks something we had to build or wastes someone's time, it gets one page here. The owner tests each page, then opens the issue or pull request personally. Agents never contact these projects.
 
-| Page | Tool and version | Kind | Who it affects | Known upstream | Status |
-|---|---|---|---|---|---|
-| [Processes survive a timeout on Alpine](Inspect-Alpine-Timeout.md) | Inspect AI 0.3.299 | Bug | Agents and people | Partly, in a [comment on issue 4971](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4971) | Ready to test |
-| [A killed container looks like a failed command](Inspect-Killed-Container.md) | Inspect AI 0.3.299 | Bug | People who read scores | Partly, close to [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709) | Ready to test |
-| [Memory-only volumes need an "unsafe" switch](Inspect-Memory-Volume.md) | Inspect AI 0.3.299 | Missing feature | People | Not found | Ready to test |
-| [A lost answer is scored as 0](Harbor-Lost-Artifact.md) | Harbor 0.32.0 | Bug | People who read scores | Yes, [issue 3924](https://github.com/harbor-framework/harbor/issues/3924) for another cause | Ready to test |
-| [A mistyped path is called a missing command](SkillEvaluator-Mistyped-Path.md) | SkillEvaluator 1.5.0 | Friction | People and agents | Not found | Ready to test |
-| ["Before" and "after" do not count as a trigger](SkillEvaluator-Trigger-Words.md) | SkillEvaluator 1.5.0 | Friction | Agents that act on warnings | Not found | Ready to test |
+| Page | Tool and version | Kind | Who it affects | Known upstream | Being worked on | Status |
+|---|---|---|---|---|---|---|
+| [Processes survive a timeout on Alpine](Inspect-Alpine-Timeout.md) | Inspect AI 0.3.299 | Bug | Agents and people | Partly, in a [comment on issue 4971](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4971) | No | Ready to test |
+| [A killed container looks like a failed command](Inspect-Killed-Container.md) | Inspect AI 0.3.299 | Bug | People who read scores | Partly, close to [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709) | Partly, a maintainer is assigned and merged [a first part](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4740) | Ready to test |
+| [Memory-only volumes need an "unsafe" switch](Inspect-Memory-Volume.md) | Inspect AI 0.3.299 | Missing feature | People | Not found | No | Ready to test |
+| [A lost answer is scored as 0](Harbor-Lost-Artifact.md) | Harbor 0.32.0 | Bug | People who read scores | Yes, [issue 3924](https://github.com/harbor-framework/harbor/issues/3924) for another cause | Yes, in [pull request 3546](https://github.com/harbor-framework/harbor/pull/3546) | Tracking |
+| [A mistyped path is called a missing command](SkillEvaluator-Mistyped-Path.md) | SkillEvaluator 1.5.0 | Friction | People and agents | Not found | No | Ready to test |
+| ["Before" and "after" do not count as a trigger](SkillEvaluator-Trigger-Words.md) | SkillEvaluator 1.5.0 | Friction | Agents that act on warnings | Not found | No | Ready to test |
 
-"Not found" means that a few searches of the public issues on 2026-12-30 showed nothing. Search again before you open one.
+*Being worked on* shows whether somebody else already has it. Skip those marked *Yes*, because we only follow them. *Partly* means that the page says what is left. *No* and *Not found* mean that the searches named on the page found nothing by its date, among open and closed issues and pull requests. Search again before you open one.
 
-We also met one problem that is already reported, so it has no page. Under Harbor's `no-network` setting a connection attempt seems to succeed although nothing gets through ([issue 3821](https://github.com/harbor-framework/harbor/issues/3821)). An agent or a check that only tries to connect wrongly concludes that the network is open.
+We also met one problem that is already reported, so it has no page. Under Harbor's `no-network` setting a connection attempt seems to succeed although nothing gets through ([issue 3821](https://github.com/harbor-framework/harbor/issues/3821)). The open [pull request 3822](https://github.com/harbor-framework/harbor/pull/3822) says that it fixes this. An agent or a check that only tries to connect wrongly concludes that the network is open.
 
 ## Tools
 
@@ -27,14 +27,14 @@ The review of SkillEvaluator covers only the schema check, the one part we use. 
 
 ## Add a finding
 
-The [track-upstream skill](../../.agents/skills/track-upstream/SKILL.md) has the full procedure, which also runs every week on its own. In short:
+The [track-upstream skill](../../.agents/skills/track-upstream/SKILL.md) has the full procedure, which applies in every task that meets a problem and also runs every week on its own. In short:
 
-1. Reproduce it with the newest release and without our code. A suspicion gets no page.
-2. Search the project's public issues, open and closed. Reading is fine. Do not post, react or open anything.
+1. Search the project's issues and pull requests, open and closed, and read the matches. Somebody may work on it, or the maintainers may have fixed or refused it. Reading is fine. Do not post, react or open anything.
+2. Reproduce it with the newest release and without our code. A suspicion gets no page.
 3. Copy the headings of an existing page: the ask, before, after, what it improves, reproduce it, known upstream. Keep it to one page. Write the steps for someone on their own computer, and run them exactly as written.
 4. Add a row above. Name who is affected: people, agents or both.
 
-Status moves from *Ready to test* to *Confirmed* when the owner has seen it, then to *Reported* with a link, and last to *Fixed in* a version or *Declined*. After an upgrade of a tool, run its open pages again.
+The status moves from *Ready to test* to *Confirmed* when the owner has seen it, then to *Reported* with a link, and last to *Fixed in* a version or *Declined*. *Tracking* takes the place of *Ready to test* while somebody else's pull request covers the finding. It never replaces *Confirmed* or *Reported*. After an upgrade of a tool, run its open pages again.
 
 ## Before you start
 

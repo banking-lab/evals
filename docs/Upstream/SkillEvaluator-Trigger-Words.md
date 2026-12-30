@@ -49,4 +49,13 @@ Change "Use before you hand" to "Use when you hand" and the warning is gone. The
 
 ## Known upstream
 
-Not found.
+**Open.** Not found among the titles of all 37 open pull requests and of the open issues that match "description". The unreleased part of the [changelog](https://github.com/NVIDIA/SkillEvaluator/blob/main/CHANGELOG.md) doesn't mention it either, as far as it loaded.
+
+**Closed.** Nobody asked for this. Similar wishes for another check were granted, which speaks for ours:
+
+- **Merged**: [pull request 526](https://github.com/NVIDIA/SkillEvaluator/pull/526) introduced this warning. It doesn't say why these words were chosen.
+- **Fixed**: [issue 865](https://github.com/NVIDIA/SkillEvaluator/issues/865) asked the quality check to accept trigger words in other languages. The word lists were extended and can now be configured.
+- **Fixed**: [issue 30](https://github.com/NVIDIA/SkillEvaluator/issues/30) reported that the quality check looked for parts of words, so that "before" passed because it contains "for".
+- **Merged**: [pull request 1180](https://github.com/NVIDIA/SkillEvaluator/pull/1180) changes another warning about the same field.
+
+Searched 2026-12-30, open and closed: "trigger", "description", "Use when", "DESCRIPTION_TRIGGER_PATTERN". We read the titles of all 40 pull requests that were closed without a merge. Of the merged ones we read only the first page of each search.

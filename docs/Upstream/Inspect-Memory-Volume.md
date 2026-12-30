@@ -60,4 +60,13 @@ The check is in `_validate_service_mounts` in `inspect_ai/util/_sandbox/docker/m
 
 ## Known upstream
 
-Not found. [Issue 6763](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6763) is about the opposite, settings that get past the check. It was closed.
+**Open.** Not found. [Pull request 7517](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7517) changes the same check to refuse Docker's control socket. Its description doesn't mention tmpfs or named volumes. A fix of ours would touch the same code, so mention it.
+
+**Closed.** Nobody asked for this, and nobody refused it:
+
+- **Merged**: [pull request 5830](https://github.com/UKGovernmentBEIS/inspect_ai/pull/5830) introduced the check. The refusal is deliberate: the [documentation](https://inspect.aisi.org.uk/sandboxing.html) names volumes with driver options among those that need the switch. It is only broader than it has to be, because a tmpfs volume cannot reach the host. Ask for that exception.
+- **Declined**: [issue 6763](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6763) asked for more checks of the same kind. The maintainer doesn't want the Docker provider to keep up with every Docker setting. We ask for one refusal less, but expect that answer.
+
+Start with an issue, because the project's bot closes pull requests without an accepted one.
+
+Searched 2026-12-30, open and closed: "tmpfs", "driver_opts", "named volume", "compose volume mount", "unsafe_allow_writable_host_mounts".

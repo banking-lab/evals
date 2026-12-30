@@ -73,4 +73,15 @@ The check is near the end of `exec` in `inspect_ai/util/_sandbox/docker/docker.p
 
 ## Known upstream
 
-This exact case was not found. The closest is the open [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709), "Inspect doesn't notice when a sample's sandbox stops working", so a comment there may fit better than a new issue. [Issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754) is about telling a failure of Docker from one of the command.
+**Open.** Partly known. The closest is [issue 4709](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4709), "Inspect doesn't notice when a sample's sandbox stops working". A maintainer is assigned. [Issue 4754](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4754) is about telling a failure of Docker from one of the command. We found no open pull request for our case.
+
+**Closed.** Nobody refused this. The maintainers handled the silent case and left out the one with output:
+
+- **Merged**: [pull request 4957](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4957), August 2026, added the check that we describe. It looks at the container after an exit code above 128 without output. A comment in the code assumes that a dying container leaves no output. Our example shows that a single line is enough to miss the dead container.
+- **Merged**: [pull request 4740](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4740), August 2026, a first part of issue 4709. It recognizes a container that had already stopped.
+- **Fixed**: [issue 5894](https://github.com/UKGovernmentBEIS/inspect_ai/issues/5894) and [pull request 6308](https://github.com/UKGovernmentBEIS/inspect_ai/pull/6308) separate a slow command from a sandbox that doesn't answer. The issue doesn't mention a killed container. By its description, the pull request counts exit code 137 as a timeout only at or after the deadline. An early one stays an ordinary failure. It can also mean that only the command was killed, so don't ask to treat every 137 as an error.
+- **Moved**: [issue 6011](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6011) is the same trap on Kubernetes, where a trial went on in a new, empty container. The maintainers agreed that the sandbox provider must keep raising the error. For Docker, that provider is part of Inspect.
+
+What is left for us is a comment on issue 4709 with this example, not a fix. Ask to look at the container also when the command had printed something.
+
+Searched 2026-12-30, open and closed: "sandbox unavailable", "container killed", "container stopped exec", "137", "docker container", "container dies".
