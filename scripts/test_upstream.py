@@ -83,7 +83,7 @@ CASES = [
     ("no record of the search", swap(PAGE, "\nSearched 20", "\nLooked 20"), "needs **Open.**, **Closed.**"),
     ("a search of open matches only", swap(PAGE, ", open and closed:", ", open:"), "needs the line: Searched"),
     ("a search in the future", swap(PAGE, "Searched 20", "Searched 29"), "needs the line: Searched"),
-    ("a search with one word", swap("SkillEvaluator-Mistyped-Path.md", '", "path does not exist error message", "tier1 CLI subcommand", "unknown command".', '".'), "needs the line: Searched"),
+    ("a search with one word", swap("SkillEvaluator-Trigger-Words.md", '"trigger", "description", "Use when", "DESCRIPTION_TRIGGER_PATTERN"', '"trigger"'), "needs the line: Searched"),
     ("the same word three times", swap("SkillEvaluator-Trigger-Words.md", '"trigger", "description", "Use when", "DESCRIPTION_TRIGGER_PATTERN"', '"trigger", "Trigger", "trigger"'), "needs the line: Searched"),
     ("a closed match without a reason", swap(PAGE, "- **Declined**: [", "- ["), "must list each closed match"),
     ("a closed match with an unknown reason", swap(PAGE, "- **Declined**:", "- **Closed**:"), "must list each closed match"),
