@@ -53,7 +53,8 @@ Put the answer in the list under *Being worked on*:
 3. For each open finding, and each known problem linked below the table, [search the project](#search-the-project) again, with the words on the page, for what is new or was closed since the last search. Read the linked issues and pull requests. Update the page, its search date and the list:
    - Merged and released: run the page's steps with that version, then set *Fixed in* if they pass.
    - Merged only: keep *Tracking* and say that it waits for a release.
-   - Refused on purpose: set *Declined*, unless we have something new for the maintainers.
+   - The maintainers refused the change itself: set *Declined*, unless we have something new for them.
+   - They refused only this solution: say what they want instead. The finding is open to us again, as below.
    - Given up by its author, or quiet for two months: say so. The finding is open to us again, so set *Being worked on* to *No* or *Partly*, and *Tracking* back to *Ready to test*. *Confirmed* and *Reported* stay.
 4. Search our own merged pull requests, notes and reports since the last review for workarounds and complaints about these tools that never became a finding. Treat each as a note above.
 5. Update the table of tools only if something changed. Deliver as AGENTS.md describes.
