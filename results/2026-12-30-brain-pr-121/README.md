@@ -8,7 +8,7 @@ All checks ran in disposable copies. Nothing was written to Brain.
 
 ## Verdict
 
-No reason to revert. The skill asks for the right distinction, and the method points at most of the right places. Whether either changes what an agent does is unknown. Our own list of missing journeys has 18 of 40 that Brain's notes do not name. The most useful correction is small: the skill should keep the owner's words and send open questions to the list that already collects them.
+No reason to revert. The skill asks for the right distinction, and the method points at most of the right places. Whether either changes what an agent does is unknown. Our own list of missing journeys has 40 entries, and 15 of them are neither on Brain's map nor ruled out in its notes. The most useful correction is small: the skill should keep the owner's words and send open questions to the list that already collects them.
 
 ## 1. ingest-directive
 
@@ -27,40 +27,45 @@ That is also the first weakness:
 
 **It would find many missing journeys, but not those at the end of a bank's life and few of the rare ones.** Its three starting points are an ordinary customer day, an operator's shift and a new installation. We sorted our list by the stage where each journey belongs:
 
-| Stage in our list | Journeys | Brain names | Partly | Asked of the owner or excluded | Not named |
+| Stage in our list | Journeys | Brain names | Partly | Asked of the owner or excluded | Not found |
 |---|---:|---:|---:|---:|---:|
 | Setting up the bank | 9 | 3 | 2 | 0 | 4 |
-| Customers and products | 15 | 1 | 0 | 8 | 6 |
+| Customers and products | 15 | 1 | 1 | 9 | 4 |
 | Running the bank | 8 | 0 | 3 | 0 | 5 |
-| Changing, failing and leaving | 8 | 2 | 2 | 1 | 3 |
-| **All** | **40** | **6** | **7** | **9** | **18** |
+| Changing, failing and leaving | 8 | 2 | 2 | 2 | 2 |
+| **All** | **40** | **6** | **8** | **11** | **15** |
+
+Section 3 says how we sorted them.
 
 Findings on the method, most important first:
 
 1. **No starting point covers leaving.** Closing the installation, and leaving a payment service with payments outstanding, follow from none of the three. Suggestion: add "a bank that leaves or fails" and "a day that comes once a year" as starting points.
 2. **The operator's shift is named, but the first map shows little of it.** It has no closing of the business day, no refilling of settlement money, no handover and no reports to authorities. Suggestion: write down the walk itself, step by step, so that a reader can see what was walked.
-3. **The map does not yet follow the method.** Step 4 asks to separate missing, investigating, drafted and deferred scope. The table has no such column, so a reader cannot count or compare. Step 1 asks to compare with documented products and standards and to give dated evidence. The map cites none. It calls itself an initial map, so this is work left and not a false claim.
+3. **The map follows the method only in part.** Step 4 asks to separate missing, investigating, drafted and deferred scope. The table marks optional and excluded rows, and one row says that no draft exists. The other rows give no state, so a reader cannot count or compare. Step 1 asks to compare with documented products and standards and to give dated evidence. The map cites none. It calls itself an initial map, so this is work left and not a false claim.
+4. **Exclusions are scattered.** Payment initiation services and attacks on the bank's own systems are outside the lab, but only Lost-Logins and Payment-Exception-Basics say so. We missed both when we wrote our list. Suggestion: collect every exclusion on the map with a link to its note.
 
 **A strength:** asking for a list that others make without seeing Brain's is the right check, and it worked here. The refusal to turn counts into a percentage of completion is right too.
 
 ## 3. Our list against Brain's
 
-We wrote [our list](independent-list.md) from the commit before the pull request and saved it before opening the change. We compared it with Product-Coverage, Owner-Choices and the handoff in START.
+We wrote [our list](independent-list.md) from the commit before the pull request and saved it before opening the change, in commit [`b48f2c8`](https://github.com/banking-lab/evals/commit/b48f2c83af3825d25a666c29a5767ef47d0287e7). That shows when it was saved. That we had not opened Brain's list is our word. We compared it with Product-Coverage, Owner-Choices and the handoff in START, and searched the specifications for exclusions.
 
-**The 18 that Brain does not name:**
+- **Named (6):** 1, 2, 3, 20, 33 and 35. Saved payees (20) is on the map as an open question.
+- **Asked of the owner or excluded (11):** 13 to 19, 21, 23, 37 and 40. For 13 only fees are excluded and interest is not mentioned. For 23 only starting a payment is excluded, not viewing an account. For 37 an attack is excluded, an accidental leak is not mentioned.
+- **Partly named (8):** staff roles (4), a customer who cannot use the usual channel or language (24, only the channel), migration (8, unclear whether it means customer data from an older system), settlement money (26, only as a test with too little of it), screening (28), auditor access (32), a setting for the whole bank (34) and loss of a site (36, one backend stops).
+
+**The 15 that we did not find there:**
 
 | Stage | Journeys, with the number in our list |
 |---|---|
 | Setting up | Internal accounts and opening balances (5), joining a payment service and testing the link (6), keys and certificates (7), going live in steps and going back (9) |
-| Customers | First login and first device (10), keeping customer data current (11), changing or withdrawing a product (12), moving an account from or to another bank (22), access for another licensed provider (23), a customer who cannot use the usual channel or language (24) |
+| Customers | First login and first device (10), keeping customer data current (11), changing or withdrawing a product (12), moving an account from or to another bank (22) |
 | Running | Opening and closing the business day (25), handover and work queues (27), reports to authorities (29), orders from courts and offices (30), a customer's request for their data (31) |
-| Failing and leaving | Intrusion or leak for the whole bank (37), leaving a payment service or correspondent (38), closing the installation (39) |
+| Leaving | Leaving a payment service or correspondent (38), closing the installation (39) |
 
-"Not named" means not on Brain's map. For 10 of the 18 we marked in our list that existing rules cover a step.
+For 8 of the 15 we marked in our list that existing rules cover a step, so "not found" does not mean that Brain has nothing on them.
 
 **We would start with 5, 6 and 10.** A bank with an empty database cannot take part in the first BE to FR transfer without its internal accounts, its place at the settlement service with money in it, and a customer who can sign in. The existing examples start with all three in place.
-
-**Partly named (7):** staff roles (4), migration (8, unclear whether it means customer data from an older system), settlement money (26, only as a test with too little of it), screening (28), auditor access (32), a setting for the whole bank (34) and loss of a site (36, one backend stops).
 
 **What Brain has and we missed:**
 
@@ -69,7 +74,7 @@ We wrote [our list](independent-list.md) from the commit before the pull request
 - extensions
 - the interface for software agents, as a role of its own
 
-These follow from the vendor decision, which we had not read. So neither list is complete, and agreement between them would not show completeness.
+Most of these follow from the vendor decision, which we had not read. So neither list is complete, and agreement between them would not show completeness. One entry of ours is also too strong: number 26 says that nobody refills settlement money. Clearing-Settlement lets each test run declare such refills. No role decides on them.
 
 **Two numbers in Brain's map are right.** R1, SCT-01, CLR-04 and SCT-05 together reach the gaps G014 and G015, and R1 and CLR-04 reach neither.
 
@@ -88,8 +93,8 @@ These follow from the vendor decision, which we had not read. So neither list is
 - **Task:** the agent gets the repository and the message and is asked to handle it. The task does not mention the skill or the distinction.
 - **Fixed before the first run:** for each message, which facts must be recorded as decided and which must not. The main measure is the number of messages with a false decision. The second is settled facts that are missing.
 - **Reading:** at least six messages must differ, all in favour of the skill, to call it better. Any false decision with the skill is worth a look by itself.
-- **It could show** a large and consistent effect, a clear failure of the skill, and whether agents open it at all.
-- **It could not show** a small effect, an effect for other models, or safety. If the older version already makes no mistake, the round says only that these messages were too easy.
+- **It could show** a large and consistent effect, a clear failure of the skill, and whether agents open it at all. It compares the whole change, because the new section in Brain's main instructions also asks to keep unapproved suggestions separate.
+- **It could not show** a small effect, an effect for other models, or safety. The older instructions already say that an approval is recorded only when the owner has decided, so the older version may make no mistake. Then the round says only that these messages were too easy.
 
 We suggest settling findings 1 to 4 first, so that the round tests the final text. No run has been made or approved.
 
