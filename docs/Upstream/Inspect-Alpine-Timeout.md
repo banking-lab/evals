@@ -64,4 +64,15 @@ python:3.13-alpine still running: ['sleep 77 ']
 
 ## Known upstream
 
-Partly. A maintainer describes this cause in a comment on [issue 4971](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4971), which is about a test that checks nothing. The maintainer held back because no user had reported it, and asked for no pull requests until the issue is labeled `accepted`. So a comment there with this example is the most useful first step.
+**Open.** Partly known. [Issue 4971](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4971) is about the test for this, which checks nothing. In a comment a maintainer names this cause, held back because no user had reported it, and asked for no pull requests until the issue is labeled `accepted`. It has no assignee and no linked pull request. One person offered to fix the test and another the local sandbox. Neither offer covers Docker. [Issue 6930](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6930) and [pull request 7571](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7571) are about cancelled calls, on any image.
+
+**Closed.** It was closed as fixed, but this example still fails:
+
+- **Fixed**: [issue 1585](https://github.com/UKGovernmentBEIS/inspect_ai/issues/1585) and [issue 1357](https://github.com/UKGovernmentBEIS/inspect_ai/issues/1357), in early 2025. In April 2026 a maintainer wrote in the second that its fix had not been right.
+- **Fixed**: [issue 2779](https://github.com/UKGovernmentBEIS/inspect_ai/issues/2779), by [pull request 3663](https://github.com/UKGovernmentBEIS/inspect_ai/pull/3663) in April 2026. The pull request says that child processes end too and that its test passes on Alpine. That is the test that checks nothing. In the issue a maintainer asks people to reopen it if processes still leak on a current release.
+- **Declined**: [pull request 4998](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4998) repaired the test and marked Alpine as a known failure. The maintainer calls the leak on Alpine a real bug that must be fixed and not hidden, and wants the approach agreed in issue 4971 first.
+- **Declined**: [pull request 7033](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7033) cleaned up after cancelled calls. The maintainer wants the design agreed first.
+
+So the best first step is a comment on issue 4971 with this example, which also names issue 2779. Don't send a pull request. The project's bot closes those without an accepted issue, such as [5979](https://github.com/UKGovernmentBEIS/inspect_ai/pull/5979).
+
+Searched 2026-12-30, open and closed: "busybox", "alpine", "sandbox timeout", "timeout process still running".
