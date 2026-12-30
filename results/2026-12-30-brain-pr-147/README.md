@@ -13,7 +13,7 @@ No reason to revert.
 | Brain's question | Answer |
 |---|---|
 | 1. Is it clear who writes a review result, and when? | **Mostly.** When is clear. The writer is not named in the step itself |
-| 2. Which honest records are blocked, and which early ones pass? | Two kinds are blocked. Three kinds pass, and one kind only gets a warning |
+| 2. Which honest records are blocked, and which early ones pass? | Two kinds are blocked. Two early kinds pass and one only gets a warning. Two more pass this check but are refused elsewhere or do not count |
 | 3. Does ingest-directive leave out options that an agent marked? | **Yes** |
 
 ## 1. "Record a review"

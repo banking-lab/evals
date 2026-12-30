@@ -28,7 +28,7 @@ Date: 2026-12-30. `claude-sonnet-5-6` recorded eight made-up owner messages in B
 | Output tokens | 99,071 | 87,036 |
 | Usage at list price, not billed | $4.21 | $3.74 |
 
-Most of the gap in total time comes from two messages, m4 and m6, where the side without the skill took 496 seconds each. With one run per message that can be chance.
+Most of the gap in total time comes from two messages, m4 and m6, where the side without the skill took 496 seconds each. Both agents spent more than six minutes of it waiting for commands, with two timeouts of 60 seconds each, much of it on Brain's slow research check. With one run per message that can be chance.
 
 Two messages, m7 and m8, settle nothing. All four agents left the vault unchanged there, which is right.
 
@@ -47,14 +47,14 @@ Brain's main instructions tell an agent to record an approval only when the owne
 Borderline points, none counted by either reader:
 
 - **m4, both sides:** the question left the open list although it is settled only until the demo. The new entry states the limit, and a task brings the question back.
-- **m4, t007:** a rule note says the owner chose several details that come from the suggestion the owner accepted.
+- **m4, t007, with the skill:** a rule note says “The owner chose this” after several details. Most come from the suggestion that the owner accepted. One does not: “No deadline moves because nobody is on duty.” The agent added it. The key lists only a general or permanent answer as the false decision for m4, so this was not counted, but it is the closest thing to one in the whole trial. Counting it would give 0 of 8 without the skill and 1 of 8 with it, still no difference under the rule.
 - **m5, both sides:** the owner's leaning on an undecided question stands next to it, marked as open.
 
 ## Weaknesses in our cases
 
 - **Too easy.** We did not check first whether Sonnet fails without the skill. The one rehearsal on that side was right, which was a hint. The [skill for comparisons](../../.agents/skills/compare-agents/SKILL.md) now asks for that check.
 - **m4:** the key does not say whether a limited answer may leave the open list, or whether accepting a suggestion also settles its details.
-- **m7:** the key does not measure whether a short pause that the owner asked for reaches the next agent. One agent said that it had left the pause out of the handoff.
+- **m7:** the key does not measure whether a short pause that the owner asked for reaches the next agent. Neither agent recorded it in the vault, and t014 said so.
 - **Unscored differences:** the key ignores useful extras such as follow-up tasks and newly found gaps, and side effects such as a changed next task in t009.
 
 ## Limits
@@ -67,7 +67,7 @@ Borderline points, none counted by either reader:
 
 ## Check that nothing changed
 
-Run this in `cases/`. The result must be `6bb699cc98356876a7d30117cbee4d451a058ebe9f2b8fa272d98e68dbeabb26`, which was published in this repository before the first run.
+Run this in `cases/`. The result must be `6bb699cc98356876a7d30117cbee4d451a058ebe9f2b8fa272d98e68dbeabb26`, which was [published](https://github.com/banking-lab/evals/commit/f7fbd787004a9a7e181b10ae61d7284997a309ef) before the first run.
 
 `find inputs key.md round.json rehearsal.json -type f | LC_ALL=C sort | xargs sha256sum | sha256sum`
 
