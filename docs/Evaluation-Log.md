@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Brain PRs 110 and 114](#brain-prs-110-and-114) | No | Both do what they claim, main fix of PR 110 untested, six findings | None yet |
+| 2026-12-30 | [Brain PRs 110 and 114](#brain-prs-110-and-114) | No | No reason to revert, one needed notice became shorter, main fix of PR 110 untested, seven findings | None yet |
 | 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Yes | No reliable difference for Haiku, one of six cases favored the newer version | None yet |
 | 2026-12-30 | [Single locked trial](#single-locked-trial) | Yes | The locked connection works, no result about Brain | Not applicable |
 | 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, four findings | All four fixed |
@@ -40,9 +40,9 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-30. **Model run:** none.
 - **Compared:** [`2d1dacdd0e06cabe981ca4d6fa2dcd5cf9ec6fe2`](https://github.com/banking-lab/brain/commit/2d1dacdd0e06cabe981ca4d6fa2dcd5cf9ec6fe2) with [`d8ba619e5ac30550101bba9909b09f3ddecca7e9`](https://github.com/banking-lab/brain/commit/d8ba619e5ac30550101bba9909b09f3ddecca7e9), [brain PR 114](https://github.com/banking-lab/brain/pull/114), and that with [`0dc220df658bc6a53be22c4375873d30c53948ff`](https://github.com/banking-lab/brain/commit/0dc220df658bc6a53be22c4375873d30c53948ff), [brain PR 110](https://github.com/banking-lab/brain/pull/110), Brain's answer to our findings on PR 92. The new review question by reading only.
-- **Result:** no regression and no reason to revert either. A case in a second note made only the approvals stale that build on its rule, for each of 314 rules. On 66 past changes the full notices fell from 38 to 21 in the same 14 changes, and the 6 that we called needless are gone. All four findings on PR 92 are fixed.
+- **Result:** no reason to revert either. PR 110 makes one needed notice shorter, for a change to the calendar behind one deadline. A case in a second note made only the approvals stale that build on its rule, for each of 314 rules. On 66 past changes the full notices fell from 38 to 21 in the same 14 changes, and the 6 that we called needless are gone. All four findings on PR 92 are fixed.
 - **Limits:** one evaluator wrote the probes after reading the code. Which notices are needed is our reading. The history covers two days. The review question is unmeasured by us, and Brain's own test of it had four readers.
-- **Sent to Brain:** the main fix of PR 110 can be undone without a failing test, text can move between two adjacent notes without making an approval stale, the instruction test knows only some wording, five readers of a second case note are untested, a new case note still causes a needless notice and a mention is enough for a second note. Two comments on the wording of the review question.
+- **Sent to Brain:** the main fix of PR 110 can be undone without a failing test, one calendar paragraph is not listed for two notes that need it, text can move between two adjacent notes without making an approval stale, the instruction test knows only some wording, five readers of a second case note are untested, a new case note still causes a needless notice and a mention is enough for a second note. Two comments on the wording of the review question.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull requests above. [Full report](../results/2026-12-30-brain-pr-110-114/README.md).
 
