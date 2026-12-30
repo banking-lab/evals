@@ -41,8 +41,19 @@ with tempfile.TemporaryDirectory() as tmp:
         "commit", "-qm", "Independent history", "--allow-empty")
     reject("pinned banking-lab/brain history", BRAIN_REF="HEAD")
     reject("full lowercase commit ID", BRAIN_REF="other/main")
+    reject("is not in ../brain", BRAIN_REF="0" * 40)
+    # A clone cut to its newest commit has to name the remedy in every script that reads Brain.
+    source = parent / "source"
+    clone.rename(source)
+    subprocess.run(["git", "-C", str(source), "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+                    "commit", "-qm", "Second", "--allow-empty"], env=env, check=True)
+    subprocess.run(["git", "clone", "-q", "--depth", "1", source.as_uri(), str(clone)], env=env, check=True)
+    git("remote", "set-url", "origin", "https://github.com/banking-lab/brain.git")
+    for script in (adapter, bench):
+        reject("fetch --unshallow", script)
+    reject("fetch --unshallow", BRAIN_REF="HEAD")
     clone.rename(parent / "other")
     clone.symlink_to(parent / "other", target_is_directory=True)
     reject("standalone")
     reject("standalone", bench)
-    print("All nine repository scope checks passed.")
+    print("All 13 repository scope checks passed.")

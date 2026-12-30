@@ -9,7 +9,8 @@ if [ "$ref" != HEAD ]; then
   case "$ref" in *[!0-9a-f]*) fail "Use HEAD or a full lowercase commit ID." ;; esac
   [ "${#ref}" -eq 40 ] || fail "Use HEAD or a full lowercase commit ID."
 fi
-revision=$(brain_git rev-parse --verify --end-of-options "$ref^{commit}")
+revision=$(brain_git rev-parse --verify --quiet --end-of-options "$ref^{commit}") ||
+  fail "Commit $ref is not in ../brain. Run: git -C ../brain fetch origin"
 brain_git merge-base --is-ancestor "$anchor" "$revision" 2>/dev/null ||
   fail "Revision must include the pinned banking-lab/brain history."
 name=${SKILL:-review-specification}
