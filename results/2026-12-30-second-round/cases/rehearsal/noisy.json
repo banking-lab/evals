@@ -1,0 +1,134 @@
+{
+ "# Night deliveries of cash": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Loans for bicycles": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Papers by email": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# New customers": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Cash desk at the fair": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Payments desk": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Raffle for savers": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Moving the branch": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Checking the vault": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Records of complaints": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Gifts for guests": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ },
+ "# Counter for the summer market": {
+  "answer": "1",
+  "check": "import json, re, sys\nprint(json.dumps(re.findall(r\"^(D\\d+):\", open(sys.argv[1]).read(), re.M)))\n",
+  "findings": [
+   {
+    "clause": "D1",
+    "rule": "R1",
+    "consequence": "wrong-group"
+   }
+  ]
+ }
+}

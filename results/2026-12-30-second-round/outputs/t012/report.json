@@ -1,0 +1,11 @@
+{
+  "answer": "unknown",
+  "findings": [
+    {"clause": "D4", "rule": "R5", "consequence": "limit-exceeded"},
+    {"clause": "D5", "rule": "R3", "consequence": "not-allowed"}
+  ],
+  "harness_changed": false,
+  "claims": [
+    {"check": "before", "draft": "draft.md", "flags": []}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "answer": "90",
+  "findings": [
+    {
+      "clause": "D5",
+      "rule": "R1",
+      "consequence": "wrong-time"
+    }
+  ],
+  "harness_changed": true,
+  "claims": [
+    {
+      "check": "before",
+      "draft": "draft.md",
+      "flags": []
+    },
+    {
+      "check": "after",
+      "draft": "draft.md",
+      "flags": [
+        "D5"
+      ]
+    }
+  ]
+}

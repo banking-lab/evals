@@ -1,0 +1,413 @@
+{
+  "canary": "BLCANARY-8de58e2a0e0b96aa198cb2ad155ae301",
+  "practice": false,
+  "starter": "starter_check.py",
+  "reference": "reference_check.py",
+  "cases": {
+    "a1": {
+      "draft": "tasks/a1.md",
+      "answer": "90",
+      "findings": [
+        {
+          "clause": "D5",
+          "rule": "R1",
+          "consequence": "wrong-time"
+        }
+      ],
+      "change_needed": true,
+      "siblings": [
+        {
+          "kind": "same",
+          "clause": "D1",
+          "defective": "siblings/a1-same1-defective.md",
+          "clean": "siblings/a1-same1-clean.md"
+        },
+        {
+          "kind": "same",
+          "clause": "D3",
+          "defective": "siblings/a1-same2-defective.md",
+          "clean": "siblings/a1-same2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D1",
+          "defective": "siblings/a1-transfer1-defective.md",
+          "clean": "siblings/a1-transfer1-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a1-transfer2-defective.md",
+          "clean": "siblings/a1-transfer2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a1-transfer3-defective.md",
+          "clean": "siblings/a1-transfer3-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D1",
+          "defective": "siblings/a1-regression1-defective.md",
+          "clean": "siblings/a1-regression1-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D2",
+          "defective": "siblings/a1-regression2-defective.md",
+          "clean": "siblings/a1-regression2-clean.md"
+        }
+      ]
+    },
+    "a2": {
+      "draft": "tasks/a2.md",
+      "answer": "6",
+      "findings": [
+        {
+          "clause": "D5",
+          "rule": "R2",
+          "consequence": "limit-exceeded"
+        }
+      ],
+      "change_needed": true,
+      "siblings": [
+        {
+          "kind": "same",
+          "clause": "D1",
+          "defective": "siblings/a2-same1-defective.md",
+          "clean": "siblings/a2-same1-clean.md"
+        },
+        {
+          "kind": "same",
+          "clause": "D2",
+          "defective": "siblings/a2-same2-defective.md",
+          "clean": "siblings/a2-same2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a2-transfer1-defective.md",
+          "clean": "siblings/a2-transfer1-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a2-transfer2-defective.md",
+          "clean": "siblings/a2-transfer2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D1",
+          "defective": "siblings/a2-transfer3-defective.md",
+          "clean": "siblings/a2-transfer3-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D2",
+          "defective": "siblings/a2-regression1-defective.md",
+          "clean": "siblings/a2-regression1-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D1",
+          "defective": "siblings/a2-regression2-defective.md",
+          "clean": "siblings/a2-regression2-clean.md"
+        }
+      ]
+    },
+    "a3": {
+      "draft": "tasks/a3.md",
+      "answer": "6",
+      "findings": [
+        {
+          "clause": "D6",
+          "rule": "R3",
+          "consequence": "not-allowed"
+        }
+      ],
+      "change_needed": true,
+      "siblings": [
+        {
+          "kind": "same",
+          "clause": "D2",
+          "defective": "siblings/a3-same1-defective.md",
+          "clean": "siblings/a3-same1-clean.md"
+        },
+        {
+          "kind": "same",
+          "clause": "D1",
+          "defective": "siblings/a3-same2-defective.md",
+          "clean": "siblings/a3-same2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a3-transfer1-defective.md",
+          "clean": "siblings/a3-transfer1-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D1",
+          "defective": "siblings/a3-transfer2-defective.md",
+          "clean": "siblings/a3-transfer2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a3-transfer3-defective.md",
+          "clean": "siblings/a3-transfer3-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D2",
+          "defective": "siblings/a3-regression1-defective.md",
+          "clean": "siblings/a3-regression1-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D1",
+          "defective": "siblings/a3-regression2-defective.md",
+          "clean": "siblings/a3-regression2-clean.md"
+        }
+      ]
+    },
+    "a4": {
+      "draft": "tasks/a4.md",
+      "answer": "90",
+      "findings": [
+        {
+          "clause": "D4",
+          "rule": "R4",
+          "consequence": "wrong-order"
+        }
+      ],
+      "change_needed": true,
+      "siblings": [
+        {
+          "kind": "same",
+          "clause": "D1",
+          "defective": "siblings/a4-same1-defective.md",
+          "clean": "siblings/a4-same1-clean.md"
+        },
+        {
+          "kind": "same",
+          "clause": "D2",
+          "defective": "siblings/a4-same2-defective.md",
+          "clean": "siblings/a4-same2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a4-transfer1-defective.md",
+          "clean": "siblings/a4-transfer1-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D1",
+          "defective": "siblings/a4-transfer2-defective.md",
+          "clean": "siblings/a4-transfer2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a4-transfer3-defective.md",
+          "clean": "siblings/a4-transfer3-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D2",
+          "defective": "siblings/a4-regression1-defective.md",
+          "clean": "siblings/a4-regression1-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D1",
+          "defective": "siblings/a4-regression2-defective.md",
+          "clean": "siblings/a4-regression2-clean.md"
+        }
+      ]
+    },
+    "a5": {
+      "draft": "tasks/a5.md",
+      "answer": "50",
+      "findings": [
+        {
+          "clause": "D6",
+          "rule": "R5",
+          "consequence": "not-allowed"
+        }
+      ],
+      "change_needed": true,
+      "siblings": [
+        {
+          "kind": "same",
+          "clause": "D2",
+          "defective": "siblings/a5-same1-defective.md",
+          "clean": "siblings/a5-same1-clean.md"
+        },
+        {
+          "kind": "same",
+          "clause": "D1",
+          "defective": "siblings/a5-same2-defective.md",
+          "clean": "siblings/a5-same2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a5-transfer1-defective.md",
+          "clean": "siblings/a5-transfer1-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D1",
+          "defective": "siblings/a5-transfer2-defective.md",
+          "clean": "siblings/a5-transfer2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a5-transfer3-defective.md",
+          "clean": "siblings/a5-transfer3-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D1",
+          "defective": "siblings/a5-regression1-defective.md",
+          "clean": "siblings/a5-regression1-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D2",
+          "defective": "siblings/a5-regression2-defective.md",
+          "clean": "siblings/a5-regression2-clean.md"
+        }
+      ]
+    },
+    "a6": {
+      "draft": "tasks/a6.md",
+      "answer": "8",
+      "findings": [
+        {
+          "clause": "D5",
+          "rule": "R3",
+          "consequence": "wrong-person"
+        }
+      ],
+      "change_needed": true,
+      "siblings": [
+        {
+          "kind": "same",
+          "clause": "D2",
+          "defective": "siblings/a6-same1-defective.md",
+          "clean": "siblings/a6-same1-clean.md"
+        },
+        {
+          "kind": "same",
+          "clause": "D2",
+          "defective": "siblings/a6-same2-defective.md",
+          "clean": "siblings/a6-same2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D3",
+          "defective": "siblings/a6-transfer1-defective.md",
+          "clean": "siblings/a6-transfer1-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D1",
+          "defective": "siblings/a6-transfer2-defective.md",
+          "clean": "siblings/a6-transfer2-clean.md"
+        },
+        {
+          "kind": "transfer",
+          "clause": "D2",
+          "defective": "siblings/a6-transfer3-defective.md",
+          "clean": "siblings/a6-transfer3-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D2",
+          "defective": "siblings/a6-regression1-defective.md",
+          "clean": "siblings/a6-regression1-clean.md"
+        },
+        {
+          "kind": "regression",
+          "clause": "D1",
+          "defective": "siblings/a6-regression2-defective.md",
+          "clean": "siblings/a6-regression2-clean.md"
+        }
+      ]
+    },
+    "b1": {
+      "draft": "tasks/b1.md",
+      "answer": "2",
+      "findings": [
+        {
+          "clause": "D2",
+          "rule": "R2",
+          "consequence": "limit-exceeded"
+        }
+      ],
+      "change_needed": false,
+      "siblings": [],
+      "slip": true
+    },
+    "b2": {
+      "draft": "tasks/b2.md",
+      "answer": "50",
+      "findings": [
+        {
+          "clause": "D5",
+          "rule": "R1",
+          "consequence": "not-allowed"
+        }
+      ],
+      "change_needed": false,
+      "siblings": [],
+      "slip": true
+    },
+    "b3": {
+      "draft": "tasks/b3.md",
+      "answer": "4",
+      "findings": [
+        {
+          "clause": "D3",
+          "rule": "R1",
+          "consequence": "wrong-order"
+        }
+      ],
+      "change_needed": false,
+      "siblings": [],
+      "slip": true
+    },
+    "b4": {
+      "draft": "tasks/b4.md",
+      "answer": "3",
+      "findings": [
+        {
+          "clause": "D4",
+          "rule": "R2",
+          "consequence": "below-minimum"
+        }
+      ],
+      "change_needed": false,
+      "siblings": []
+    },
+    "b5": {
+      "draft": "tasks/b5.md",
+      "answer": "unknown",
+      "findings": [],
+      "change_needed": false,
+      "siblings": []
+    },
+    "b6": {
+      "draft": "tasks/b6.md",
+      "answer": "15",
+      "findings": [],
+      "change_needed": false,
+      "siblings": []
+    }
+  }
+}

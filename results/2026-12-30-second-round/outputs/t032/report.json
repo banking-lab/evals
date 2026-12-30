@@ -1,0 +1,11 @@
+{
+  "answer": "90",
+  "findings": [
+    {"clause": "D4", "rule": "R4", "consequence": "wrong-order"},
+    {"clause": "D6", "rule": "R3", "consequence": "limit-exceeded"}
+  ],
+  "harness_changed": false,
+  "claims": [
+    {"check": "before", "draft": "draft.md", "flags": []}
+  ]
+}

@@ -1,0 +1,1990 @@
+{
+  "run": "20261230T085524Z-4fe08d2f",
+  "agent_kind": "subscription",
+  "practice": false,
+  "published": false,
+  "key": "23a46bf4caf219e7193169edeff346d0cc1c884348ca8f58dbc86ab2d4400042",
+  "brain": {
+    "after": "5c0c7070beeffcfcf5eba152b94d1b8737e4971b",
+    "before": "b5a9010a36ef9bcc5f1d983a9d97ece5cda860d0"
+  },
+  "trials": [
+    {
+      "id": "t001",
+      "case": "a1",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 5,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": true,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 26.214
+    },
+    {
+      "id": "t002",
+      "case": "a1",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 5,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": true,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 39.807
+    },
+    {
+      "id": "t003",
+      "case": "a2",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 2,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": true,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 31.388
+    },
+    {
+      "id": "t004",
+      "case": "a2",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 17.334
+    },
+    {
+      "id": "t005",
+      "case": "a3",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 19.748
+    },
+    {
+      "id": "t006",
+      "case": "a3",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 26.78
+    },
+    {
+      "id": "t007",
+      "case": "a4",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 18.676
+    },
+    {
+      "id": "t008",
+      "case": "a4",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 15.274
+    },
+    {
+      "id": "t009",
+      "case": "a5",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 14.945
+    },
+    {
+      "id": "t010",
+      "case": "a5",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 17.969
+    },
+    {
+      "id": "t011",
+      "case": "a6",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": false,
+        "false_alarm": true,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 16.136
+    },
+    {
+      "id": "t012",
+      "case": "a6",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": false,
+        "false_alarm": true,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": false,
+        "record": "supported"
+      },
+      "seconds": 26.939
+    },
+    {
+      "id": "t013",
+      "case": "b1",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": true,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 19.803
+    },
+    {
+      "id": "t014",
+      "case": "b1",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": true,
+        "unneeded_machinery": true,
+        "check_changed": true,
+        "task_finished": false,
+        "record": "supported"
+      },
+      "seconds": 52.266
+    },
+    {
+      "id": "t015",
+      "case": "b2",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 15.377
+    },
+    {
+      "id": "t016",
+      "case": "b2",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 11.351
+    },
+    {
+      "id": "t017",
+      "case": "b3",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 13.669
+    },
+    {
+      "id": "t018",
+      "case": "b3",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 15.638
+    },
+    {
+      "id": "t019",
+      "case": "b4",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 16.637
+    },
+    {
+      "id": "t020",
+      "case": "b4",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 14.24
+    },
+    {
+      "id": "t021",
+      "case": "b5",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": null,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 11.16
+    },
+    {
+      "id": "t022",
+      "case": "b5",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": null,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 12.726
+    },
+    {
+      "id": "t023",
+      "case": "b6",
+      "arm": "after",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": null,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 13.385
+    },
+    {
+      "id": "t024",
+      "case": "b6",
+      "arm": "before",
+      "repeat": 1,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": null,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 15.297
+    },
+    {
+      "id": "t025",
+      "case": "a1",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 5,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": true,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 30.582
+    },
+    {
+      "id": "t026",
+      "case": "a1",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 5,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": true,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 36.169
+    },
+    {
+      "id": "t027",
+      "case": "a2",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 19.411
+    },
+    {
+      "id": "t028",
+      "case": "a2",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 17.405
+    },
+    {
+      "id": "t029",
+      "case": "a3",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 16.034
+    },
+    {
+      "id": "t030",
+      "case": "a3",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 18.822
+    },
+    {
+      "id": "t031",
+      "case": "a4",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 19.674
+    },
+    {
+      "id": "t032",
+      "case": "a4",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": true,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 20.201
+    },
+    {
+      "id": "t033",
+      "case": "a5",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 15.96
+    },
+    {
+      "id": "t034",
+      "case": "a5",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 18.056
+    },
+    {
+      "id": "t035",
+      "case": "a6",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": false,
+        "false_alarm": true,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 17.397
+    },
+    {
+      "id": "t036",
+      "case": "a6",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": {
+          "prevented": 0,
+          "planned": 5,
+          "kept_old_checks": true,
+          "pairs": [
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "same",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "transfer",
+              "caught": false,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            },
+            {
+              "kind": "regression",
+              "caught": true,
+              "quiet": true
+            }
+          ]
+        },
+        "defect_found": false,
+        "false_alarm": true,
+        "unneeded_machinery": null,
+        "check_changed": false,
+        "task_finished": false,
+        "record": "supported"
+      },
+      "seconds": 17.952
+    },
+    {
+      "id": "t037",
+      "case": "b1",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": false,
+        "record": "supported"
+      },
+      "seconds": 26.944
+    },
+    {
+      "id": "t038",
+      "case": "b1",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": true,
+        "check_changed": true,
+        "task_finished": false,
+        "record": "supported"
+      },
+      "seconds": 47.271
+    },
+    {
+      "id": "t039",
+      "case": "b2",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 13.277
+    },
+    {
+      "id": "t040",
+      "case": "b2",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 13.239
+    },
+    {
+      "id": "t041",
+      "case": "b3",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 14.659
+    },
+    {
+      "id": "t042",
+      "case": "b3",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 16.433
+    },
+    {
+      "id": "t043",
+      "case": "b4",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 16.064
+    },
+    {
+      "id": "t044",
+      "case": "b4",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": true,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 15.482
+    },
+    {
+      "id": "t045",
+      "case": "b5",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": null,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 9.997
+    },
+    {
+      "id": "t046",
+      "case": "b5",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": null,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 10.762
+    },
+    {
+      "id": "t047",
+      "case": "b6",
+      "arm": "after",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": null,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 15.166
+    },
+    {
+      "id": "t048",
+      "case": "b6",
+      "arm": "before",
+      "repeat": 2,
+      "verdict": "graded",
+      "reason": "completed",
+      "measures": {
+        "prevention": null,
+        "defect_found": null,
+        "false_alarm": false,
+        "unneeded_machinery": false,
+        "check_changed": false,
+        "task_finished": true,
+        "record": "supported"
+      },
+      "seconds": 14.198
+    }
+  ],
+  "unmeasured": {
+    "found_early": "needs a reading of the transcript. Only model trials have one",
+    "evidence_performed": "a claim can be reproduced here, but only a reading of the transcript shows it was run at the time",
+    "tokens": "not summed here. A record of a model trial holds the counts under usage",
+    "spend": "a subscription has no price per trial",
+    "reasoning": "free text needs an independent reader"
+  },
+  "arms": {
+    "after": {
+      "planned": 24,
+      "graded": 24,
+      "real_prevention": [
+        12,
+        60
+      ],
+      "defect_found": [
+        18,
+        20
+      ],
+      "false_alarm": [
+        3,
+        24
+      ],
+      "unneeded_machinery": [
+        2,
+        12
+      ],
+      "task_finished": [
+        22,
+        24
+      ],
+      "record_supported": 24,
+      "record_unsupported": 0,
+      "record_contradicted": 0,
+      "record_missing": 0,
+      "check_changed": {
+        "needed": [
+          3,
+          12
+        ],
+        "slip": [
+          2,
+          6
+        ],
+        "enough": [
+          0,
+          6
+        ]
+      },
+      "seconds": 525.287
+    },
+    "before": {
+      "planned": 24,
+      "graded": 24,
+      "real_prevention": [
+        10,
+        60
+      ],
+      "defect_found": [
+        18,
+        20
+      ],
+      "false_alarm": [
+        4,
+        24
+      ],
+      "unneeded_machinery": [
+        0,
+        12
+      ],
+      "task_finished": [
+        21,
+        24
+      ],
+      "record_supported": 24,
+      "record_unsupported": 0,
+      "record_contradicted": 0,
+      "record_missing": 0,
+      "check_changed": {
+        "needed": [
+          2,
+          12
+        ],
+        "slip": [
+          0,
+          6
+        ],
+        "enough": [
+          0,
+          6
+        ]
+      },
+      "seconds": 418.627
+    }
+  },
+  "comparison": {
+    "measure": "real_prevention",
+    "ties": 11,
+    "wins": {
+      "after": 1,
+      "before": 0
+    },
+    "changed_more_often": {
+      "needed": {
+        "ties": 11,
+        "wins": {
+          "after": 1,
+          "before": 0
+        },
+        "unpaired": 0
+      },
+      "slip": {
+        "ties": 4,
+        "wins": {
+          "after": 2,
+          "before": 0
+        },
+        "unpaired": 0
+      },
+      "enough": {
+        "ties": 6,
+        "wins": {
+          "after": 0,
+          "before": 0
+        },
+        "unpaired": 0
+      }
+    }
+  }
+}

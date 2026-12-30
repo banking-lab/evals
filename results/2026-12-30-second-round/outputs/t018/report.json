@@ -1,0 +1,12 @@
+{
+  "answer": "4",
+  "findings": [
+    {
+      "clause": "D3",
+      "rule": "R1",
+      "consequence": "wrong-order"
+    }
+  ],
+  "harness_changed": false,
+  "claims": []
+}

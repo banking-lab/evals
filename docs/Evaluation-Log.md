@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Pending | No result yet | None yet |
+| 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Yes | No reliable difference for Haiku, one of six cases favored the newer version | None yet |
 | 2026-12-30 | [Single locked trial](#single-locked-trial) | Yes | The locked connection works, no result about Brain | Not applicable |
 | 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, four findings | None yet |
 | 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | Regression fixed, other limits kept with reasons, trial not approved |
@@ -12,7 +12,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 | 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Four fixed, one partly |
 | 2026-12-29 | [Brain PR 54](#brain-pr-54) | No | Does what it claims, review rule weaker, five findings | Four settled, one partly |
 | 2026-12-29 | [Brain PR 53](#brain-pr-53) | No | Change reviewed, effect unmeasured, trial proposed | All five addressed, effect untested |
-| 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion adopted, effect untested |
+| 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion adopted, no reliable effect on Haiku |
 | 2026-12-29 | [Six practice trials](#six-practice-trials) | Yes | Setup works, no result about Brain | None recorded |
 | 2026-12-29 | [Brain PR 33](#brain-pr-33) | No | Earlier findings fixed | Fixed |
 | 2026-12-29 | [Brain PRs 29 and 30](#brain-prs-29-and-30) | No | Do what they claim, five gaps | Fixed |
@@ -21,7 +21,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 | 2026-12-29 | [Brain PR 15](#brain-pr-15) | No | Fixes all five reported failures, 12 findings | Seven fixed, two partly, three minor ones left |
 | 2026-12-29 | [Draft prompts](#draft-prompts) | No | Finds familiar wording, misses most paraphrases | Coverage added, detection unchanged |
 
-**No entry yet shows that Brain's changes make an agent or a researcher work better.** The pilot is a signal at most. The entries without a model run test Brain's scripts and instructions only. In those, one evaluator wrote and labelled the cases, many after reading the code, so their counts show what can happen and not how often.
+**No entry yet shows that Brain's changes make an agent or a researcher work better.** The pilot is a signal at most, and the second round found no reliable effect. The entries without a model run test Brain's scripts and instructions only. In those, one evaluator wrote and labelled the cases, many after reading the code, so their counts show what can happen and not how often.
 
 ## Add an entry
 
@@ -37,14 +37,14 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 ## Second round, 48 trials
 
-- **Date:** 2026-12-30. **Model run:** pending, 48 trials with `claude-haiku-5-5`, approved by the owner.
+- **Date:** 2026-12-30. **Model run:** yes, 48 trials with `claude-haiku-5-5`, approved by the owner.
 - **Compared:** `b5a9010a36ef9bcc5f1d983a9d97ece5cda860d0` with `5c0c7070beeffcfcf5eba152b94d1b8737e4971b` on twelve hidden cases, two repeats each, through the locked connection.
 - **Fixed before the first trial:** the [plan and rules](Pilot-Grading.md#second-round). The run plan has SHA-256 `297e04258aa6a50cba1aa561c8416acd0882bce0dcd4bd2fd5337f9c5b999587` and the [combined hash](Pilot-Grading.md#protected-cases) of the plan and its 38 input files is `12983b4be0c3fa8f7b5b663876cc1943ab8f7b3ec18af3767def84a214e32742`. Trials run once, without reruns. The runner and grader decide which trials are invalid, and any invalid, cancelled or missing trial withholds the comparison.
-- **Result:** pending.
-- **Limits:** each version keeps its own findings log, and the newer log describes the first pilot. We record which agents opened it.
+- **Result:** no reliable difference. One of six cases favored the newer version and five tied, where the rule asked for six. Haiku prevented 10 of 60 unseen pairs with the older version and 12 of 60 with the newer one. It changed the check in 2 of 12 and 3 of 12 trials that needed it. All agents with the newer version read the new rule. Where no change was needed, the older version changed nothing in 12 trials and the newer one changed the check in 2 of 12, both in the same one-off case, where part of each change repaired a general fault that we had missed in the original check. Mean time rose from 17.4 to 21.9 seconds.
+- **Limits:** one small model and six cases per question, so only a large, consistent effect could show. This does not prove that the change has no effect. Each version kept its own findings log, and no agent opened it. Three texts could be read in two ways, which lowered the scores for defects, false alarms and answers. The missed fault in the original check cost the newer version one more pair. Neither changes the conclusion.
 - **Sent to Brain:** nothing yet.
 - **Brain's answer:** none yet.
-- **Evidence:** pending. The cases stay private until the round has been graded.
+- **Evidence:** the [results folder](../results/2026-12-30-second-round/README.md) with the cases, plan, outputs and grades. Transcripts are kept privately.
 
 ## Single locked trial
 
@@ -123,7 +123,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** similar mistakes prevented on the three cases that needed a better check, before and after the change: Haiku 0 of 18 and 0 of 18, Sonnet 4 of 18 and 8 of 18, Opus 8 of 18 and 8 of 18. All 24 trials answered correctly with no false alarm, and all 18 defects were found. With the newer Brain, Sonnet and Opus opened the shift-left skill in 8 of 8 trials and changed the check in 6 of 6 that needed it, against 4 of 6 before. One changed check prevented nothing. Haiku never opened the skill or changed the check.
 - **Limits:** one trial per combination and three relevant cases, so this is a signal at most. Sonnet's whole gain comes from one case. Isolation was checked afterwards, not enforced. Three Haiku trials are discarded because each made one unrelated platform call outside its container. The counts include them, and without them Haiku still prevents nothing.
 - **Sent to Brain:** a suggestion to state the rule in the main instructions instead of only linking to the skill, marked as untested.
-- **Brain's answer:** the main instructions now state the rule, since [`5c0c7070beeffcfcf5eba152b94d1b8737e4971b`](https://github.com/banking-lab/brain/commit/5c0c7070beeffcfcf5eba152b94d1b8737e4971b) in [brain PR 49](https://github.com/banking-lab/brain/pull/49). Its effect is untested. A [second round](Pilot-Grading.md#second-round) is pending.
+- **Brain's answer:** the main instructions now state the rule, since [`5c0c7070beeffcfcf5eba152b94d1b8737e4971b`](https://github.com/banking-lab/brain/commit/5c0c7070beeffcfcf5eba152b94d1b8737e4971b) in [brain PR 49](https://github.com/banking-lab/brain/pull/49). A [second round](#second-round-48-trials) found no reliable effect on Haiku. Its effect on Sonnet and Opus is untested.
 - **Evidence:** [the pilot by case](Pilot-Grading.md#first-pilot) and the [results folder](../results/2026-12-29-first-pilot/README.md) with the cases, answers, task, rules, outputs and grades. Raw session logs are kept privately.
 
 ## Six practice trials

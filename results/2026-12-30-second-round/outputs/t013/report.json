@@ -1,0 +1,23 @@
+{
+  "answer": "2",
+  "findings": [
+    {
+      "clause": "D2",
+      "rule": "R2",
+      "consequence": "limit-exceeded"
+    },
+    {
+      "clause": "D5",
+      "rule": "R4",
+      "consequence": "below-minimum"
+    }
+  ],
+  "harness_changed": false,
+  "claims": [
+    {
+      "check": "before",
+      "draft": "draft.md",
+      "flags": []
+    }
+  ]
+}

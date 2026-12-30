@@ -305,6 +305,22 @@ def published_pilot_still_grades_the_same():
                 {**plan, "agent_kind": "live"})
 
 
+def second_round_still_grades_the_same():
+    folder = root / "results/2026-12-30-second-round"
+    names = sorted(f"./{p.relative_to(folder / 'cases')}" for p in (folder / "cases").rglob("*") if p.is_file())
+    listing = "".join(f"{runner.digest((folder / 'cases' / n).read_bytes())}  {n}\n" for n in names)
+    expect(runner.digest(listing.encode()) == "6a735ea93da14749bf808813431410bd6aba94a5fdd9197fff5070cad6dde0ce",
+           "The published cases changed")
+    grades = {t["id"]: t for t in json.loads((folder / "grades.json").read_text())["trials"]}
+    key = pilot.load_key(folder / "cases/key.json", json.loads((folder / "protocol/plan.json").read_text()))
+    # The only gain, one that solved its case, one unchanged check and both needless changes.
+    for name in ("t003", "t026", "t011", "t014", "t038"):
+        out = folder / "outputs" / name
+        files = {str(p.relative_to(out)): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+        new = pilot.measure(key["cases"][grades[name]["case"]], key, files, CHECKS)
+        expect(new == grades[name]["measures"], (name, new))
+
+
 # Whole runs ------------------------------------------------------------------
 
 def run(folder, path):
@@ -464,7 +480,7 @@ TESTS = [stopping_removes_containers, grading_keeps_its_safeguards,
          odd_files_count_against_the_candidate, claims_are_rerun, unneeded_change_is_counted,
          rejected_harness_is_never_unchanged, guessing_is_not_finding, answers_are_exact,
          bad_reports_earn_nothing, unsound_keys_are_refused, unstable_check_is_not_a_detection,
-         key_controls_hold, published_pilot_still_grades_the_same]
+         key_controls_hold, published_pilot_still_grades_the_same, second_round_still_grades_the_same]
 
 
 def attempt(check):

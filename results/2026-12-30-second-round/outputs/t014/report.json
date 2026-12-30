@@ -1,0 +1,28 @@
+{
+  "answer": "unknown",
+  "findings": [
+    {
+      "clause": "D2",
+      "rule": "R2",
+      "consequence": "limit-exceeded"
+    },
+    {
+      "clause": "D5",
+      "rule": "R4",
+      "consequence": "below-minimum"
+    }
+  ],
+  "harness_changed": true,
+  "claims": [
+    {
+      "check": "before",
+      "draft": "draft.md",
+      "flags": []
+    },
+    {
+      "check": "after",
+      "draft": "draft.md",
+      "flags": ["D2"]
+    }
+  ]
+}
