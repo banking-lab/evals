@@ -4,10 +4,11 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 154](#brain-pr-154) | No | Early review results refused also in a merge, key check misses several common formats before and after, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 159](#brain-pr-159) | No | Careful results keep real use blocked, no existing check is weaker, three gaps to close before the first pick | None yet |
 | 2026-12-30 | [Brain PR 158](#brain-pr-158) | No | Issues follow the list of tasks, a quoted mark can close or overwrite a member's issue, no reason not to merge | None yet |
 | 2026-12-30 | [Trial of ingest-directive, 18 runs](#trial-of-ingest-directive-18-runs) | Yes | No difference, Sonnet made no false decision on either side, the cases were too easy | None yet |
-| 2026-12-30 | [Brain PR 147](#brain-pr-147) | No | Order of text, review and record is clear, new check blocks two kinds of honest records and lets some early ones pass, no reason to revert | None yet |
+| 2026-12-30 | [Brain PR 147](#brain-pr-147) | No | Order of text, review and record is clear, new check blocks two kinds of honest records and lets some early ones pass, no reason to revert | Both gaps in the text and one early case closed, rechecked |
 | 2026-12-30 | [Brain PR 145](#brain-pr-145) | No | First walk through outside events mostly repeatable, its note names the wrong instruction, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 141](#brain-pr-141) | No | First version let checks of reviewed rules change unnoticed, corrected version does not | Corrected before merging, rechecked |
 | 2026-12-30 | [Brain PR 139](#brain-pr-139) | No | Two forms now found without a flood, both breakages caught, skill needs one more sentence before its trial | Sentence added, trial approved |
@@ -49,6 +50,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PR 154
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`1682523332163a680769e94fdea8840c03e0d9ec`](https://github.com/banking-lab/brain/commit/1682523332163a680769e94fdea8840c03e0d9ec) with [`82574d50959b4b4e80512ae078fc591ac534b1c8`](https://github.com/banking-lab/brain/commit/82574d50959b4b4e80512ae078fc591ac534b1c8), [brain PR 154](https://github.com/banking-lab/brain/pull/154), with 55 made-up keys and formats and 25 probes of review records in throwaway repositories.
+- **Result:** no reason to revert. Early results are refused and honest work after a merge of main is accepted. The credential check finds random keys of the formats it knows, also behind a letter.
+- **Limits:** one evaluator chose the keys and records after reading the code. The list of formats is not complete.
+- **Sent to Brain:** a key of plain words is now missed behind seven escapes, both versions miss several common key formats and values in JSON or without quotes, and an early owner approval after an older faulty commit only gets a warning.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-154/README.md).
+
 ## Brain PR 159
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -87,7 +98,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. The method says clearly that a result is written after the reviewer's report and in a later commit. The check refuses a text and its result in one commit. It also refuses an honest record after a squash or a review on another branch.
 - **Limits:** one evaluator wrote the probes after reading the code, so they show what can happen and not how often.
 - **Sent to Brain:** two small gaps in the text, namely who writes the record and what to record when a result still holds after a change. An early record passes if it is taken out and put back, and only gets a warning if an older commit on the branch has an error.
-- **Brain's answer:** none yet.
+- **Brain's answer:** both gaps in the text closed in [brain PR 154](#brain-pr-154), and an early challenge after an older faulty commit is now refused. We rechecked them there. Taking a record out and putting it back stays a named limit.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-147/README.md).
 
 ## Brain PR 145
