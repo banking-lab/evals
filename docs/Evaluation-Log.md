@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 130](#brain-pr-130) | No | One sentence in the review skill: closes a real gap, needless reports likely, effect unmeasured | None yet |
 | 2026-12-30 | [Brain PR 133](#brain-pr-133) | No | Four findings on the skill closed in its text, warning and draft check work, two common wordings still missed, trial of 18 runs still recommended | None yet |
 | 2026-12-30 | [Brain PR 128](#brain-pr-128) | No | All 15 journeys on the map, none wrongly excluded, leaving one service has no task, effect of the method unmeasured | None yet |
 | 2026-12-30 | [Brain PR 115](#brain-pr-115) | No | Two findings on PR 110 fixed, new warning works but any new task silences it | Only a named open task silences it, all tests added, phrases on our trials corrected |
@@ -39,6 +40,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PR 130
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`505c4f4256cf5c9ab454fc42f8c8b7587685c6a1`](https://github.com/banking-lab/brain/commit/505c4f4256cf5c9ab454fc42f8c8b7587685c6a1) with [`6345196c20444bdfb159a30204336dabfb18f81c`](https://github.com/banking-lab/brain/commit/6345196c20444bdfb159a30204336dabfb18f81c), [brain PR 130](https://github.com/banking-lab/brain/pull/130), only the sentence added to the skill review-specification. We read it and followed it by hand on two passages for which it was not written.
+- **Result:** no reason to revert. The sentence covers rules in drafts, which the skill left out before. On one of the two passages it led to an open point: Brain does not say what holds for a false refusal that has already lifted a hold after a key was stolen. Some needless reports are likely, because the sentence does not exclude rules that are already safe or conflicts that the text settles.
+- **Limits:** one evaluator who knew the background. Whether another reviewer finds more, and how many reports are needless, is unmeasured.
+- **Sent to Brain:** a clearer wording, the open point on the stolen key, and a proposal to add 8 runs to the 40-run review trial instead of a separate round. No run has been approved or made.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-130/README.md).
 
 ## Brain PR 133
 
