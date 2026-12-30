@@ -22,19 +22,19 @@ Setup installs the locked packages into separate Python 3.13 environments. Run i
 | `make skill` | NVIDIA checks review-specification at a pinned brain commit and prints a local report directory. Warnings can accompany a pass. |
 | `BRAIN_REF=HEAD SKILL=verify-sources make skill` | Check another skill at the current committed brain revision. Replace verify-sources with any committed skill directory name. |
 | `make controls` | Inspect prints four correct grades for known answers and one correct grade for the always-agree reviewer. |
-| `make challenge` | Eight altered copies of the Inspect fixture must be rejected. Synthetic checkers and altered cases challenge the draft scorer. |
+| `make challenge` | Eight altered copies of the Inspect fixture must be rejected. Synthetic checkers and altered cases challenge the draft scorer, and broken copies challenge the check of [tool findings](docs/Upstream/README.md). |
 | `make benchmark` | Two pinned Brain draft checkers must match their recorded results, including known misses and false alarms. |
 | `make candidate` | The same, plus the lifecycle checker and its later revision. |
 | `make trials` | Scripted hostile agents challenge the [isolated trial runner](docs/Frameworks/Trial-Runner.md). Needs local Docker and the Brain clone. |
 | `make live` | A scripted model tries to leave the [locked model connection](docs/Frameworks/Trial-Runner.md#run-a-model-on-a-subscription). Needs local Docker and npm. |
 | `make pilot` | Scripted agents try to game the [pilot grader](docs/Pilot-Grading.md). Needs local Docker. |
-| `make docs` | Verify shared instructions, skill pointers and local Markdown links. |
+| `make docs` | Verify shared instructions, skill pointers and local Markdown links, and that every [finding on a tool](docs/Upstream/README.md) is complete and listed. |
 
 NVIDIA reports stay in runs/nvidia and Inspect logs in runs/inspect. Git ignores both. A schema pass says nothing about whether the skill improves a review.
 
 ## Work with an agent
 
-Open this repository and ask, for example, “Read AGENTS.md and START.md, then check review-specification and design a paired experiment to measure its effect.” The [workflow table](AGENTS.md#choose-a-workflow) links to the six portable skills. [START.md](START.md) records what works today.
+Open this repository and ask, for example, “Read AGENTS.md and START.md, then check review-specification and design a paired experiment to measure its effect.” The [workflow table](AGENTS.md#choose-a-workflow) links to the seven portable skills. [START.md](START.md) records what works today.
 
 ## Guides
 
@@ -46,6 +46,7 @@ Open this repository and ask, for example, “Read AGENTS.md and START.md, then 
 - [Grading standards](docs/Grading-Standards.md) distinguish failure, uncertainty and invalid runs.
 - Installed tools include [NVIDIA SkillEvaluator](docs/Frameworks/NVIDIA-SkillEvaluator.md) and [Inspect AI](docs/Frameworks/Inspect-AI.md).
 - The [trial runner](docs/Frameworks/Trial-Runner.md) isolates scripted agents in containers.
+- [Findings on open-source tools](docs/Upstream/README.md) lists what we found in them, ready to test and report.
 - Future integrations include [Promptfoo](docs/Frameworks/Promptfoo.md) and [Harbor](docs/Frameworks/Harbor.md).
 
 ## Continuous checks

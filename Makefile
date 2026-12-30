@@ -16,10 +16,12 @@ controls:
 
 docs:
 	python3 scripts/check_docs.py
+	python3 -B scripts/check_upstream.py
 
 challenge:
 	frameworks/inspect/.venv/bin/python scripts/test_controls.py
 	python3 -B scripts/test_drafts.py
+	python3 -B scripts/test_upstream.py
 
 .PHONY: scope
 scope:
