@@ -4,6 +4,8 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Pending | No result yet | None yet |
+| 2026-12-30 | [Single locked trial](#single-locked-trial) | Yes | The locked connection works, no result about Brain | Not applicable |
 | 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, four findings | None yet |
 | 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | Regression fixed, other limits kept with reasons, trial not approved |
 | 2026-12-29 | [Brain PR 65](#brain-pr-65) | No | Of 15 earlier findings 5 settled, 3 partly, 7 open. Six new findings | Five fixed, one partly |
@@ -32,6 +34,27 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Second round, 48 trials
+
+- **Date:** 2026-12-30. **Model run:** pending, 48 trials with `claude-haiku-5-5`, approved by the owner.
+- **Compared:** `b5a9010a36ef9bcc5f1d983a9d97ece5cda860d0` with `5c0c7070beeffcfcf5eba152b94d1b8737e4971b` on twelve hidden cases, two repeats each, through the locked connection.
+- **Fixed before the first trial:** the [plan and rules](Pilot-Grading.md#second-round). The run plan has SHA-256 `297e04258aa6a50cba1aa561c8416acd0882bce0dcd4bd2fd5337f9c5b999587` and the [combined hash](Pilot-Grading.md#protected-cases) of the plan and its 38 input files is `12983b4be0c3fa8f7b5b663876cc1943ab8f7b3ec18af3767def84a214e32742`. Trials run once, without reruns. The runner and grader decide which trials are invalid, and any invalid, cancelled or missing trial withholds the comparison.
+- **Result:** pending.
+- **Limits:** each version keeps its own findings log, and the newer log describes the first pilot. We record which agents opened it.
+- **Sent to Brain:** nothing yet.
+- **Brain's answer:** none yet.
+- **Evidence:** pending. The cases stay private until the round has been graded.
+
+## Single locked trial
+
+- **Date:** 2026-12-30. **Model run:** yes, one trial with `claude-haiku-5-5`, approved by the owner.
+- **Compared:** nothing. One public case, c1 of the [model plan](../benchmarks/trial-isolation/model-plan.json), without a Brain revision.
+- **Result:** the [locked connection](Frameworks/Trial-Runner.md#run-a-model-on-a-subscription) works with a real model. The trial completed in 3 seconds with 2 commands and no refused calls, isolation was verified, and the only tool offered was the container command. The answer, `boundary`, is the expected label. It was not graded, because the grader needs all three cases. The 15 scripted checks of the connection passed just before.
+- **Limits:** one trial on a public case says nothing about Brain.
+- **Sent to Brain:** nothing.
+- **Brain's answer:** not applicable.
+- **Evidence:** kept privately, with summary SHA-256 `75c41482e2677bf7188a2566aab1235e0ddbd0913779dead7a323cd1cb618152`.
 
 ## Brain PR 92
 
@@ -100,7 +123,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** similar mistakes prevented on the three cases that needed a better check, before and after the change: Haiku 0 of 18 and 0 of 18, Sonnet 4 of 18 and 8 of 18, Opus 8 of 18 and 8 of 18. All 24 trials answered correctly with no false alarm, and all 18 defects were found. With the newer Brain, Sonnet and Opus opened the shift-left skill in 8 of 8 trials and changed the check in 6 of 6 that needed it, against 4 of 6 before. One changed check prevented nothing. Haiku never opened the skill or changed the check.
 - **Limits:** one trial per combination and three relevant cases, so this is a signal at most. Sonnet's whole gain comes from one case. Isolation was checked afterwards, not enforced. Three Haiku trials are discarded because each made one unrelated platform call outside its container. The counts include them, and without them Haiku still prevents nothing.
 - **Sent to Brain:** a suggestion to state the rule in the main instructions instead of only linking to the skill, marked as untested.
-- **Brain's answer:** the main instructions now state the rule, since [`5c0c7070beeffcfcf5eba152b94d1b8737e4971b`](https://github.com/banking-lab/brain/commit/5c0c7070beeffcfcf5eba152b94d1b8737e4971b) in [brain PR 49](https://github.com/banking-lab/brain/pull/49). Its effect is untested. A [second round](Pilot-Grading.md#second-round) is prepared for that and has not run.
+- **Brain's answer:** the main instructions now state the rule, since [`5c0c7070beeffcfcf5eba152b94d1b8737e4971b`](https://github.com/banking-lab/brain/commit/5c0c7070beeffcfcf5eba152b94d1b8737e4971b) in [brain PR 49](https://github.com/banking-lab/brain/pull/49). Its effect is untested. A [second round](Pilot-Grading.md#second-round) is pending.
 - **Evidence:** [the pilot by case](Pilot-Grading.md#first-pilot) and the [results folder](../results/2026-12-29-first-pilot/README.md) with the cases, answers, task, rules, outputs and grades. Raw session logs are kept privately.
 
 ## Six practice trials
