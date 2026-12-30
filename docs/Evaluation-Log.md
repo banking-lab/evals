@@ -58,7 +58,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Compared:** [`fee7fd6b1c91bf8df82d56bed50cc5699d5c0b73`](https://github.com/banking-lab/brain/commit/fee7fd6b1c91bf8df82d56bed50cc5699d5c0b73), [brain PR 158](https://github.com/banking-lab/brain/pull/158), with our [findings before the merge](#brain-pr-158). Made-up issues, 20,000 simulated pairs of close runs, and a look at the real issues without changing them.
 - **Result:** no reason to revert. The earlier findings are fixed apart from rare cases. The next run closes a copy from two close runs and keeps the oldest issue. The 24 issues match the 24 open tasks.
 - **Limits:** one evaluator wrote the probes after reading the code. The calls to GitHub were not tested. What a reader understands was judged by reading.
-- **Sent to Brain:** a member's issue that ends with the pasted closing sentence is closed, a labelled issue with the title of a task loses its text, and the issues show neither the approved rules nor the 101 open questions for the owner.
+- **Sent to Brain:** a member's issue that ends with the pasted closing sentence is closed, an issue labelled by hand with the title of a task is closed or loses its text, and the issues show neither the approved rules nor the 101 open questions for the owner.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-158-merged/README.md).
 

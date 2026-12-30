@@ -30,8 +30,8 @@ A quote in a member's issue is now safe if it is marked as a quote, stands in a 
 
 Two rare cases remain:
 
-- **A. The closing sentence pasted at the end.** A member writes an issue without the label and ends it with the script's own closing sentence and mark. The script closes it as a duplicate.
-- **B. The label added by hand.** An issue with the label "work queue" and the exact title of a task counts as the script's own, and its text is replaced. If it is older than the script's issue, the script closes its own issue and keeps this one. This way of matching repairs an issue whose text somebody replaced. Suggestion: an issue with the mark wins over one that only has the title.
+- **A. The closing sentence pasted at the end.** A member writes an issue without the label and ends it with the script's own closing sentence and mark. The script closes it as a duplicate. If the task has no issue yet, the script takes this one over and replaces its title and text.
+- **B. The label added by hand.** An issue with the label "work queue" and the exact title of a task counts as the script's own. Usually the script's issue is older, and then this one is closed with its text unchanged. If this one is older, or the task has no issue yet, its text is replaced, and a newer issue of the script is closed. This way of matching repairs an issue whose text somebody replaced. Suggestion: an issue with the mark wins over one that only has the title.
 
 ## 2. Two runs at the same time
 

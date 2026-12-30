@@ -27,7 +27,7 @@ The code explains it. A rule passes only if the log holds its exact approval lin
 
 In the 4,026 variations the full count never added an error and never crashed. In 557 more, an error in the notes was found before the count, as before. In 217 the notes could not be read at all, with either way.
 
-By reading, one thing is lost. A fault in the script that affects only rules without an approval line would have stopped the default report. Now it shows only with `--ready` or `--review` for such a rule.
+By reading, one thing is lost. A fault in the script that affects only rules without an approval line would have stopped the default report. Now it shows only with `--ready` or `--status` for such a rule. Our first message to Brain named `--review` instead of `--status`.
 
 ## 3. Time
 
@@ -36,9 +36,9 @@ By reading, one thing is lost. A fault in the script that affects only rules wit
 | Report at `1682523`, with only this change added | 166 s | 6 s |
 | Report at the direct parent `49bc315` | 27 to 30 s | 6 to 8 s |
 | Main step of the hosted check on main, one run each | 169 s | 116 s |
-| The same step in recent successful runs, median | 206 s (41 runs) | 115 s (4 runs) |
+| The same step in recent successful runs, median | 208 s (39 runs) | 115 s (6 runs) |
 
-The output was the same in both comparisons of the report. Brain's numbers, 163 and about 6 seconds, hold. Other changes had already saved most of the time before this one was merged. The hosted runs differ in many other ways, and those without the change took between 112 and 296 seconds. From the first two rows we expect this change to save about 20 seconds of a hosted check at today's size.
+The output was the same in both comparisons of the report. Brain's numbers, 163 and about 6 seconds, hold. Other changes had already saved most of the time before this one was merged. The hosted runs differ in many other ways, and those without the change took between 120 and 296 seconds. From the second row we expect this change to save about 20 seconds of a hosted check at today's size.
 
 All 261 tests pass here at the merged commit.
 
