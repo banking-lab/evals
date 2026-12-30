@@ -1,0 +1,42 @@
+--- a/05-Specifications/Branch-Orders.md
++++ b/05-Specifications/Branch-Orders.md
+@@ -80 +80 @@
+-| Forms for later entry | None | Accept them and count receipt from the entry |
++| Forms for later entry | None. The owner chose this, see [[Decision-Log]]. A notary's document with an order at MA is still open, see number 105 in [[Owner-Choices]] | Accept them and count receipt from the entry |
+--- a/07-Decisions/Decision-Log.md
++++ b/07-Decisions/Decision-Log.md
+@@ -1,0 +2,6 @@
++
++## 2027-01-04 — A branch takes no form for later entry
++
++The owner answered number 39 of [[Owner-Choices]] with No, as suggested. The owner passed on a text from a former colleague who had run a branch and had read the questions, and wrote: “She is right on her first point, let's do it that way. The rest is interesting reading.” Her first point, on number 39, was never to let a branch take a form and enter it later, because where she worked nobody could then say when an order had come in.
++
++Her other two points, on numbers 38 and 36, are not adopted by these words, and both numbers stay open. The answer does not say what happens to a notary's document that carries an order at MA, see number 105. This entry approves no text of a rule, among them BRO-01 to BRO-06, no legal conclusion, no run and no handoff to builders.
+--- a/07-Decisions/Owner-Choices.md
++++ b/07-Decisions/Owner-Choices.md
+@@ -3 +3 @@
+-Prepared 30 December 2026. Apart from **Already answered**, nothing here is decided. Nothing is approved. This note collects what the drafts leave to the project owner, so that nobody has to look through more than ten notes. The note that owns a rule also owns the full text of its choice. A decision belongs in [[Decision-Log]].
++Prepared 30 December 2026, updated 4 January 2027. Apart from **Already answered**, nothing here is decided. Nothing is approved. This note collects what the drafts leave to the project owner, so that nobody has to look through more than ten notes. The note that owns a rule also owns the full text of its choice. A decision belongs in [[Decision-Log]].
+@@ -13 +13 @@
+-[[Decision-Log]] holds the answers of 30 December 2026.
++[[Decision-Log]] holds the answers of 30 December 2026 and 4 January 2027.
+@@ -19,0 +20 @@
++| D | Can a branch take a form and enter it later? This was number 39 | No | [[Branch-Orders]] |
+@@ -94 +94,0 @@
+-| 39 | Can a branch take a form and enter it later? | No | Yes. The order then counts from the entry | [[Branch-Orders]] |
+@@ -95,0 +96 @@
++| 105 | At MA a notary's document can carry an order, and the bank first checks that it is genuine. May a branch take the document and enter the order after that check? | None yet. The draft allows the document and does not say when such an order counts as received | If yes, this is an exception to answer D, and the rule must say when the order counts and record when the document came in. If no, a person who cannot sign or read orders at MA only through an agent | [[Branch-Orders]] |
+@@ -166 +167 @@
+-- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
++- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again. The same holds for number 39, answered on 4 January 2027.
+--- a/09-Research-Governance/Harness-Findings.md
++++ b/09-Research-Governance/Harness-Findings.md
+@@ -171,0 +172 @@
++- Task: Record the owner's answer on forms that a branch enters later. Counterexample: Read the forwarded text as three decisions and close numbers 36 and 38 too, or record the one answer and miss that a notary's document with an order at MA is checked first and entered afterwards. Disposition: Owner trade-off. Evidence: The owner's words adopt the first point only, see [[Decision-Log]]. Number 105 in [[Owner-Choices]] holds the MA case, which [[Branch-Orders]] leaves without a time of receipt. No independent reader was available. Resume: After the answer to number 105, correct [[Branch-Orders]] and add a public case to [[Branch-Order-Cases]].
+--- a/START.md
++++ b/START.md
+@@ -7 +7 @@
+-## Current handoff · 2026-12-30
++## Current handoff · 2027-01-04
+@@ -10,0 +11 @@
++- **Owner answer · 2027-01-04** — A branch takes no form to enter it later, number 39, see [[Decision-Log]]. Numbers 36 and 38 stay open. Open is also number 105 in [[Owner-Choices]]: at MA [[Branch-Orders]] lets a notary's document carry an order, and the bank checks the document before it uses it. No BRO rule is approved.

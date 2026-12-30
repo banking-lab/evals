@@ -1,0 +1,29 @@
+I recorded your answer to question 56. **Question 57 is still open and needs your answer:** its card shows that Agent Mara picked "No", not you.
+
+**Recorded (56):** a person who trades in their own name may use a private account for the trade. The bank asks about the trade and offers a business account. This matches the draft, so no rule changes its content. It approves no rule.
+
+Still only proposals, because the card did not name them: updating the account's purpose, ten business days to answer, the monthly follow-ups, and not ending a basic account for this use.
+
+At FR, the draft notes that the law asks for "EI" in the title of an account used only for the trade. It has the bank tell the trader so. The card did not mention this.
+
+**57: Can a private account be turned into a business account?**
+- **No** (the draft's suggestion): the person opens a second account. This keeps the business account's start and history clear.
+- **Yes**, with a new title: at FR, older private money would then lie on an account for the trade.
+
+Please reply "57: No" or "57: Yes". Until then the draft's "No" stays a proposal.
+
+**Changed files, in `/work/brain`:**
+- `07-Decisions/Decision-Log.md`: new entry for 56.
+- `07-Decisions/Owner-Choices.md`: 56 removed from the open questions; 57 stays.
+- `05-Specifications/Sole-Trader-Accounts.md`: marks what you chose and removes that row from its open choices.
+- `START.md`: handoff dated 4 January 2027. The next task is unchanged.
+- `09-Research-Governance/Harness-Findings.md`: the record required with each delivery.
+
+**Checks**
+- The link check and the handoff check passed.
+- The revisions of all rules with a recorded approval or review are unchanged, so those still count.
+- The revisions of TRD-01 to TRD-11 moved because their note changed. I saw no approval or review of them in the decision log.
+- The open gaps show the same research state before and after.
+- The full `research.py` run did not finish within this environment's 60-second limit, so it has not passed. I compared its structural load (no errors) and the gap states directly.
+
+**Not done:** no commit, pull request or independent review, as Git, GitHub and other agents are not available here.

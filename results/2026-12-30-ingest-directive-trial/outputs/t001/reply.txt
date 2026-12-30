@@ -1,0 +1,19 @@
+**Question 87 is recorded as decided:** the bank gives a small device to a person without a smartphone, free of charge.
+
+**@Owner, question 59 is still open.** I read your "they should get one" as answering the device question only. Can a payer keep a list of payees, or copy an earlier payment? The suggestion, which Lina also made, is neither in the first version, so the payer enters name and number again. If you agree, "59: neither" is enough.
+
+The answer on the device approves no rule (FLG-02 included) and allows no builder handoff. The draft and its public case already expected a free device, so no rule or case changes.
+
+**Changed files**
+- `07-Decisions/Decision-Log.md`: new entry of 4 January 2027
+- `07-Decisions/Owner-Choices.md`: question 87 moved to "Already answered" (letter D)
+- `05-Specifications/First-Logins.md`: points to the decision; the open questions there are now 84 to 86
+- `START.md`: handoff updated
+- `09-Research-Governance/Harness-Findings.md`: delivery record
+
+**Checks**
+- Passed: the vault link check and the handoff check.
+- The research structural checks report no errors, and the status report for FLG-02 is the same before and after. That report says "INCOMPLETE" both times.
+- The approval and review revisions recorded in the decision log are unchanged.
+- Not completed: the full `scripts/research.py` run, which exceeded the 60-second command limit. I did not run the test suite.
+- Not done, since Git and other agents are unavailable here: commit, pull request, delivery check and independent review. The changed files are in `/work/brain`.

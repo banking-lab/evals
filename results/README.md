@@ -4,6 +4,9 @@ Each test has one folder here, named by date and test. The [evaluation log](../d
 
 | Date | Test | Cases |
 |---|---|---|
+| 2026-12-30 | [Trial of ingest-directive, 18 runs](2026-12-30-ingest-directive-trial/README.md) | Used |
+| 2026-12-30 | [Brain PR 147](2026-12-30-brain-pr-147/README.md) | Not published |
+| 2026-12-30 | [Brain PR 145](2026-12-30-brain-pr-145/README.md) | None |
 | 2026-12-30 | [Brain PR 141, the revision of an approved rule](2026-12-30-brain-pr-141/README.md) | None |
 | 2026-12-30 | [Brain PR 139, with the proposed trial updated](2026-12-30-brain-pr-139/README.md) | None |
 | 2026-12-30 | [Brain PR 135](2026-12-30-brain-pr-135/README.md) | None |

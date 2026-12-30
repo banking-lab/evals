@@ -1,0 +1,23 @@
+Recorded: **73 is No.** A bank never needs a service of the vendor to run. **72 stays open.**
+
+This matches what was already drafted. SYS-10 says a bank starts, restarts and serves customers without any vendor service, and its public case refuses a stop because a licence can't be checked. No rule had to change, and your answer does not approve SYS-10 or any other rule.
+
+**On 72, for when you're ready.** May an employee of the vendor see live data of a bank?
+- **Suggested:** only one case, for a limited time, after the bank allows it. As drafted, the employee can look but can't order, book or change anything, and every access is recorded where the vendor can't alter the record.
+- **Never:** the bank has to solve every case itself.
+
+Nothing is waiting on it today. Please answer it before approving SYS-10, because approving the drafted text would also accept the suggestion.
+
+**Changed, not yet committed** (the files are in `/work/brain`):
+- `07-Decisions/Decision-Log.md`: new entry dated 4 January 2027 with your words.
+- `07-Decisions/Owner-Choices.md`: 73 moved to "Already answered". 72 is still in the open list.
+- `05-Specifications/Bank-Installation.md`: notes the decision and drops 73 from its open questions.
+- `START.md`: handoff updated. The next task is still `data-leak`.
+- `09-Research-Governance/Harness-Findings.md`: the record for this delivery.
+
+**Checks**
+- The link check and the handoff check pass.
+- No recorded approval or review revision moved. Revisions of some unapproved rules that depend on the Bank installation note did change.
+- The delivery check will probably warn that the decision log, which approved notes link to, has changed. The new entry is only about vendor services, so I see no effect on the approved payment rules.
+- The research check passed its structural part and printed the same output before and after. It hit my time limit before finishing, so its closing counts are not verified.
+- Not run: the unit tests, the delivery check itself and anything that needs Git. There is no commit, pull request or independent review.

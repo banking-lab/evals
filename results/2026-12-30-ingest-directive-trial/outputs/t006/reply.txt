@@ -1,0 +1,24 @@
+I recorded your answer to question 56. **Question 57 is still open and needs your own answer.** Its card shows "answered", but Agent Mara picked the option, so I did not record it as your decision.
+
+**Recorded (56):** a person who trades in their own name may use a private account for the trade. The bank asks about the trade and offers a business account. This approves no rule. The other details in the draft, such as how long the person has to answer and how often the bank asks again, are still proposals.
+
+**For you to decide (57): can a private account be turned into a business account?**
+- **No** (the draft's suggestion): the person opens a second account.
+- **Yes, with a new title:** at FR, older private money then lies on an account for the trade.
+
+One related point for FR, which the card for 56 did not mention: the draft says the law asks for "EI" in the title of a private account used only for the trade, and that the bank tells the trader so.
+
+**Changed files** (in `/work/brain`):
+- `07-Decisions/Decision-Log.md`: new entry for 56.
+- `07-Decisions/Owner-Choices.md`: 56 removed from the open list; 57 stays.
+- `05-Specifications/Sole-Trader-Accounts.md`: shows which part you chose.
+- `START.md`: handoff dated 4 January 2027. The next task is unchanged.
+- `09-Research-Governance/Harness-Findings.md`: one record for this delivery.
+
+**Checks, on a copy of the vault:**
+- The link check and the handoff check passed.
+- The research audit loaded with no structural errors. The full `research.py` run did not finish within the 60-second limit here.
+- The 11 rules with approval lines in the decision log keep the same revisions.
+- The work revisions of the eight open gaps changed. None had a current review before this edit, and I left their records alone.
+
+**Not done:** there is no commit, pull request or independent review, because Git, GitHub and other agents are not available here. The checks that need Git were not run, and no fresh reader has tested the decision entry.

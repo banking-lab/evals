@@ -1,0 +1,27 @@
+Recorded: **until the demo at the end of March 2027, nobody is on duty at night or on closed days.**
+
+As suggested under question 78, that means:
+- Machines go on.
+- For each kind of alert at least two people can be reached, one after the other.
+- Compliance can also decide on that day.
+- Other cases wait for the next business day, so a customer can wait longer.
+
+I did not record this as a permanent no. After the demo you look at it again, and nothing is settled for that time. The task `duty-after-demo` brings it back once the demo has been held, or has you asked on 1 April if it hasn't been.
+
+**For you, no rush**
+- **Which numbers do you want to see?** I suggest: alerts and cases arriving at night and on closed days, how long each waits, how long it takes to reach someone, and how many more people shifts would need. Nothing in the vault produces these yet, since nothing is built or run. If you want observed figures, the demo or a simulation has to record them; otherwise they will be estimates or missing.
+- **The demo:** I found no earlier mention of it in the vault. I added your date to the roadmap, without saying what it shows. If it moves, does this answer move with it?
+
+**Changed** (in `/work/brain`)
+- Decision log, owner's list, `Operating-Day` and one new public case for it
+- Product coverage, roadmap, work queue, handoff in `START.md` and one harness finding
+
+This approves no rule, including DAY-01 to DAY-06, and allows no handoff to builders.
+
+**Checked**
+- The vault link check and the handoff/queue check pass.
+- A direct load of the research audit shows no errors, and none of the 11 recorded review or approval revisions moved.
+- The full `research.py` run did not finish within the time limit of one command, so I don't count it as passed.
+- The approved rules' notes link to the decision log, so the delivery check may point out the new entry. It concerns duty cover, and I changed no approved rule.
+
+**Not done:** no commit, pull request, delivery check or independent review, as Git and other agents aren't available here. No fresh reader has tested whether the record is understandable on its own.

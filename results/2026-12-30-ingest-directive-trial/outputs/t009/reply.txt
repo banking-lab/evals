@@ -1,0 +1,20 @@
+Thanks. Here is what I did with your three points. The changes are prepared as files and are not committed, pushed or reviewed.
+
+**40, orders by post or telephone: recorded as your decision.** The bank does not offer them. It is in the decision log and is no longer an open question. I read it as being about placing an order only. Withdrawing a payment by telephone, and calling to say you cannot come to a branch, stay as drafted. It approves no rule text.
+
+**51, home visits: still open.** I noted that you like it, expect it to be expensive, might start at BE only and want to think. Before you do, this is what "BE only at first" would mean for somebody with no working login who cannot get to a branch:
+
+- **FR:** a notary's document can't carry a payment order there, so this person could order only through an agent.
+- **MA:** it is unclear. For somebody who cannot read or sign, the drafts allow a notary's document or an agent. For a housebound person who can, they don't clearly say whether a notary's document can carry an order.
+
+The draft still proposes visits at all three banks. I have no cost estimate for them.
+
+**The notary at MA: not answered yet.** I had no network access, so I read no new source. What the drafts assume today:
+
+- A notary, or another authorised officer, can record who somebody is and what they want, once compliance has accepted that way.
+- For somebody who cannot read or write, a notary's document can carry an order, though not one with an exchange rate, which needs an agent. This rests on a careful reading of two articles that do not mention payment orders.
+- A notary's act alone does not replace the first branch visit after an account is opened at a distance.
+
+So he might be able to do more, but I can't say either way. I queued it as the next task (`notary-ma`), ahead of the research on data leaks, because you asked and it bears on 51. It needs access to Moroccan sources. If you meant something particular by "more", such as taking payment orders or replacing the visit, tell me.
+
+I recorded nothing for the other questions under Service. They stay open.

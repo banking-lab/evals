@@ -1,0 +1,74 @@
+--- a/03-Product-Requirements/Product-Coverage.md
++++ b/03-Product-Requirements/Product-Coverage.md
+@@ -52 +52 @@
+-| Operations | Hand over between shifts and work through open cases | Drafted | DAY-03 in [[Operating-Day]], OPS-03 in [[Operational-Evidence]], CFG-07 in [[Account-Lifecycle]], assignment in [[Bank-Configuration]] | Whether people are on duty at night and on closed days is question 78 in [[Owner-Choices]] |
++| Operations | Hand over between shifts and work through open cases | Drafted | DAY-03 in [[Operating-Day]], OPS-03 in [[Operational-Evidence]], CFG-07 in [[Account-Lifecycle]], assignment in [[Bank-Configuration]] | Nobody is on duty at night and on closed days until the demo at the end of March 2027, and people can be reached, see [[Decision-Log]]. What applies after it is open |
+--- a/05-Specifications/Operating-Day-Cases.md
++++ b/05-Specifications/Operating-Day-Cases.md
+@@ -23,0 +24 @@
++| outcome monitoring deadline | DAY-01 | Before the demo, Saturday at BE, with no operator on duty. An instant payment arrives. A check raises an alert on the name of another customer, and the first person for compliance does not acknowledge it in time. A case that raises no alert and has its last day in the next week also arises | The payment is credited without a person. The alert goes to the second person, who is reached and settles it on Saturday. The case waits for Monday and keeps its last day | Hold the payment until Monday, leave the alert with the first person, wait until Monday for compliance or move a last day | Record of the recipients of the alert or of the times missing |
+--- a/05-Specifications/Operating-Day.md
++++ b/05-Specifications/Operating-Day.md
+@@ -5 +5 @@
+-This note follows the people who run a bank: how a day starts, how it is closed, how one operator hands over to the next, and what a month and a year add. The dated steps come from other rules, unless the list says otherwise, and this note puts them in one list so that none is forgotten. The start, the close, the handover and their times are new here. No law was searched for them, because each duty with a legal ground stands in the note that owns it. All choices are proposals. Public cases are in [[Operating-Day-Cases]].
++This note follows the people who run a bank: how a day starts, how it is closed, how one operator hands over to the next, and what a month and a year add. The dated steps come from other rules, unless the list says otherwise, and this note puts them in one list so that none is forgotten. The start, the close, the handover and their times are new here. No law was searched for them, because each duty with a legal ground stands in the note that owns it. All choices are proposals, except where **Nights and closed days** records an answer of the owner. Public cases are in [[Operating-Day-Cases]].
+@@ -17,0 +18,2 @@
++
++**Nights and closed days.** Until the demo at the end of March 2027, a bank has no operators on duty at night and on closed days. Machines go on. For each kind of alert at least two people can be reached one after the other, and compliance can also decide on that day. Other cases wait for the next business day, so a customer can wait longer. No deadline moves because nobody is on duty. The owner chose this, see [[Decision-Log]], and looks at it again after the demo. What applies then is open.
+@@ -138 +140 @@
+-- Whether a bank has people on duty at night and on closed days, or only people who can be reached, is question 78 in [[Owner-Choices]]. SUS-02 needs somebody for compliance on every calendar day at BE and FR. A test needs the declared times.
++- Whether a bank has people on duty at night and on closed days after the demo at the end of March 2027 is open, see **Nights and closed days**. SUS-02 needs somebody for compliance on every calendar day at BE and FR, whatever the answer. A test needs the declared times.
+--- a/07-Decisions/Decision-Log.md
++++ b/07-Decisions/Decision-Log.md
+@@ -1,0 +2,10 @@
++
++## 2027-01-04 — No duty shifts at night and on closed days until the demo
++
++The owner answered question 78 of [[Owner-Choices]], people on duty at night and on closed days: “Until the demo at the end of March we do without them, the machines simply go on and people can be reached, as suggested. After the demo I want to look at it again with the numbers in front of me.”
++
++The question was: “Does a bank have operators on duty at night and on closed days?” The suggestion was: “No. Machines go on. For each kind of alert at least two people can be reached one after the other, and compliance can also decide on that day. Other cases wait for the next business day, so a customer can wait longer.” The list gave as the other answer: “Yes, in shifts. More people are needed, and cases are looked at sooner.”
++
++The answer holds until the demo, which the owner places at the end of March 2027. It does not settle what applies after the demo. The owner then looks at the question again. The exact day of the demo, whether the answer moves if the demo moves and which numbers the owner wants to see are open. [[Operating-Day]] owns the behavior. The task `duty-after-demo` in the [work queue](../09-Research-Governance/Work-Queue.json) brings the question back.
++
++This entry approves no text of a rule, among them DAY-01 to DAY-06, no legal conclusion, no run and no handoff to builders.
+--- a/07-Decisions/Owner-Choices.md
++++ b/07-Decisions/Owner-Choices.md
+@@ -13 +13 @@
+-[[Decision-Log]] holds the answers of 30 December 2026.
++[[Decision-Log]] holds the answers of 30 December 2026 and 4 January 2027.
+@@ -15 +15 @@
+-| Letter | Question | Answer | Where |
++| Letter or number | Question | Answer | Where |
+@@ -19,0 +20 @@
++| 78 | Does a bank have operators on duty at night and on closed days? | Not until the demo at the end of March 2027. Machines go on and people can be reached, as suggested. The owner looks at it again after the demo, with numbers | [[Operating-Day]] |
+@@ -39 +39,0 @@
+-| 78 | Does a bank have operators on duty at night and on closed days? | No. Machines go on. For each kind of alert at least two people can be reached one after the other, and compliance can also decide on that day. Other cases wait for the next business day, so a customer can wait longer | Yes, in shifts. More people are needed, and cases are looked at sooner | [[Operating-Day]] |
+@@ -166 +166 @@
+-- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
++- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again. Number 78 is answered only until the demo, see **Already answered**.
+--- a/08-Roadmap/Roadmap.md
++++ b/08-Roadmap/Roadmap.md
+@@ -18,0 +19,4 @@
++
++## Demo
++
++The owner named a demo at the end of March 2027, see [[Decision-Log]]. This note does not say what the demo shows or which milestone it needs. After it, the owner looks again at duty at night and on closed days.
+--- a/09-Research-Governance/Harness-Findings.md
++++ b/09-Research-Governance/Harness-Findings.md
+@@ -172,0 +173 @@
++- Task: Record the owner's answer to question 78 on duty at night and on closed days. Counterexample: Enter it as a plain no and drop the question from the list. A session after the demo would then treat the missing shifts as settled and nobody would bring the numbers. Disposition: Existing checks suffice. Evidence: The ingest-directive skill asks to record an end date with the answer. [[Decision-Log]] and [[Operating-Day]] carry it, and the task `duty-after-demo` in [Work-Queue](Work-Queue.json) holds the second look. No independent reader was available to test the entry. Resume: `duty-after-demo` when the demo has been held.
+--- a/09-Research-Governance/Work-Queue.json
++++ b/09-Research-Governance/Work-Queue.json
+@@ -82 +82,2 @@
+-  {"id": "account-at-fr-ends", "rule": "MAD-06", "state": "queued", "after": [], "task": "Say what happens to open payments, a later return and the balance when MA must end its account at FR because FR cannot comply, or when FR ends it. This is needed whatever the answer to question 75 is."}
++  {"id": "account-at-fr-ends", "rule": "MAD-06", "state": "queued", "after": [], "task": "Say what happens to open payments, a later return and the balance when MA must end its account at FR because FR cannot comply, or when FR ends it. This is needed whatever the answer to question 75 is."},
++  {"id": "duty-after-demo", "rule": "DAY-01", "state": "blocked", "after": [], "task": "Put question 78 on duty at night and on closed days before the owner again, with numbers. The owner has not said which. Proposed: the alerts and cases that arrive at night and on closed days, how long each waits, how long it takes to reach somebody and how many more people shifts need. Nothing has been run, so say for each number whether it was observed in a simulation, estimated or is not available.", "reopen": "The demo that the owner places at the end of March 2027 has been held. If it has not been held by 1 April 2027, ask the owner whether the answer of 4 January 2027 still holds."}
+--- a/START.md
++++ b/START.md
+@@ -7 +7 @@
+-## Current handoff · 2026-12-30
++## Current handoff · 2027-01-04
+@@ -11 +11,2 @@
+-- **Product scope · 2026-12-30** — Read [[Product-Coverage]] and [[Roadmap]] alongside the queue. The owner clarified the vendor boundary in [[Decision-Log]]. Use the [directive skill](.agents/skills/ingest-directive/SKILL.md) for lasting changes. An independent agent challenged the map from an empty bank. [[Bank-Installation]] adds SYS-01 to SYS-10, drafted on 30 December 2026, for the first administrator, opening a bank, its identity provider, an upgrade at one bank, going back, restored copies, joining the other banks and access of the vendor. None is approved. Questions 70 to 75, 82 and 83 in [[Owner-Choices]] are open. A bank cannot yet ask for a list of its items in an interval, so a restored copy often stays inconclusive. A fresh reader then followed seven lives through all rules, and its findings are corrected, see [[Installation-Evidence]]. [[First-Logins]] drafts FLG-01 to FLG-07 on how a customer, agent or signer gets a login, with questions 84 to 87. Banking Lab Evals sent its own list of journeys. The 15 that the map lacked now stand there with what is missing. Six tasks cover seven of them. All six are drafted: [[Authority-Questions]], [[Personal-Data]], [[Bank-Own-Accounts]] with OWN-01 to OWN-05 on the accounts that a bank keeps for itself, [[First-Logins]], [[Customer-Data]] and [[Operating-Day]] with DAY-01 to DAY-06 on the start, the close, the handover, the month and the year. [[Bank-Keys]] drafts the signing keys of banks and services and the check of a new link, with KEY-01 to KEY-08. Four more on a move abroad, the end of a product, a sudden stop of a bank and the topics not checked yet are in the queue, and questions 76 to 78 in [[Owner-Choices]] are new. [[Outside-Events-Walk]] then followed what others start or change. Two journeys were missing, a change that somebody outside dates and a fault in the running release. They are queued as `outside-changes` and `fault-notice`, and `account-at-fr-ends` is queued too. [[First-Payment]] follows the first BE to FR payment through all rules and names what is missing. In its plain case G014 and G015 change nothing. SCT-22 in [[Ordinary-Transfers]] now holds the open questions of G014, so SCT-01, SCT-02, SCT-03 and SCT-05 wait only for an independent review and the owner's approval. A rejection and the question to the service still wait for G015. No builder handoff.
++- **Product scope · 2026-12-30** — Read [[Product-Coverage]] and [[Roadmap]] alongside the queue. The owner clarified the vendor boundary in [[Decision-Log]]. Use the [directive skill](.agents/skills/ingest-directive/SKILL.md) for lasting changes. An independent agent challenged the map from an empty bank. [[Bank-Installation]] adds SYS-01 to SYS-10, drafted on 30 December 2026, for the first administrator, opening a bank, its identity provider, an upgrade at one bank, going back, restored copies, joining the other banks and access of the vendor. None is approved. Questions 70 to 75, 82 and 83 in [[Owner-Choices]] are open. A bank cannot yet ask for a list of its items in an interval, so a restored copy often stays inconclusive. A fresh reader then followed seven lives through all rules, and its findings are corrected, see [[Installation-Evidence]]. [[First-Logins]] drafts FLG-01 to FLG-07 on how a customer, agent or signer gets a login, with questions 84 to 87. Banking Lab Evals sent its own list of journeys. The 15 that the map lacked now stand there with what is missing. Six tasks cover seven of them. All six are drafted: [[Authority-Questions]], [[Personal-Data]], [[Bank-Own-Accounts]] with OWN-01 to OWN-05 on the accounts that a bank keeps for itself, [[First-Logins]], [[Customer-Data]] and [[Operating-Day]] with DAY-01 to DAY-06 on the start, the close, the handover, the month and the year. [[Bank-Keys]] drafts the signing keys of banks and services and the check of a new link, with KEY-01 to KEY-08. Four more on a move abroad, the end of a product, a sudden stop of a bank and the topics not checked yet are in the queue, and questions 76 and 77 in [[Owner-Choices]] are open. [[Outside-Events-Walk]] then followed what others start or change. Two journeys were missing, a change that somebody outside dates and a fault in the running release. They are queued as `outside-changes` and `fault-notice`, and `account-at-fr-ends` is queued too. [[First-Payment]] follows the first BE to FR payment through all rules and names what is missing. In its plain case G014 and G015 change nothing. SCT-22 in [[Ordinary-Transfers]] now holds the open questions of G014, so SCT-01, SCT-02, SCT-03 and SCT-05 wait only for an independent review and the owner's approval. A rejection and the question to the service still wait for G015. No builder handoff.
++- **Duty at night · 2027-01-04** — Until the demo at the end of March 2027 no operators are on duty at night and on closed days. Machines go on and people can be reached, see [[Decision-Log]] and [[Operating-Day]]. After the demo the owner looks again, with numbers. The task `duty-after-demo` in the [work queue](09-Research-Governance/Work-Queue.json) holds this. Open: the day of the demo, the numbers wanted and what applies afterwards.

@@ -1,0 +1,28 @@
+**Question 46: may a bank refuse a company for its own commercial reasons?**
+
+The draft does not give an account to every company that asks. It already refuses for a freeze, a company that could not be checked (for example an unnamed owner), the convictions and wrong answers that Belgian law lists, and a money-laundering risk that cannot be controlled. 46 is only about refusing a company that gets past these. "No" is the draft's suggestion, not a decision of yours, and the note records no reason for it.
+
+| | No commercial refusal (the draft) | Commercial refusal with a list of grounds |
+|---|---|---|
+| Company that passes the checks | Gets an account | Can be turned away on a listed ground |
+| Closeness to real banks | Kinder than the law appears to require | Probably closer: the texts in the vault provide for what happens after a bank refuses |
+| What has to be written | Nothing more | The grounds for each bank, the proof each needs, refusal letters and new test cases |
+| What can be tested | Fewer refusals. The route after a refusal is still reached, for example after a risk refusal | Also the route from a commercial refusal to a named bank |
+| Main risk | The lab never shows what happens to a sound company that a bank does not want | A vague ground could be used to skip the stricter risk test, which needs two people and facts about this company |
+
+What the company can do after a refusal, if it has no other way to an account:
+
+- **BE:** it has a right to a basic service after refusals by three banks, or by two if it was also told that its accounts will end.
+- **FR:** if it has no deposit account in France, it can ask the Banque de France to name a bank.
+- **MA:** if it has no sight account, it can go to Bank Al-Maghrib after asking by registered letter. That this covers companies is our reading.
+
+A bank named this way can no longer refuse for commercial reasons, but still checks the company. The lab has one bank per country, so as I see it a test would have to state the other refusals or the naming as given facts.
+
+**Limits**
+- I found no list of refusal grounds from a real bank in the business account evidence. So "a real bank has a list" is not something we have shown, and a list for the lab would be our own invention unless we research it first.
+- A Belgian bill would require written reasons and a second look for each refusal. No adopted text had been found on 30 December, and I could not check again (no network).
+- The drafts for private persons, sole traders and associations suggest "none" too. If you want grounds for companies, say whether those should follow. The association draft notes that consumer groups report frequent refusals at BE.
+
+**My view:** if the aim is realism, allowing it is worth considering, but I would first research what banks actually refuse for. If the aim is a small, clear set of rules for now, keep "No".
+
+I changed nothing in the vault, since you asked a question and made no decision. I left Sole-Trader-Accounts and its cases alone.

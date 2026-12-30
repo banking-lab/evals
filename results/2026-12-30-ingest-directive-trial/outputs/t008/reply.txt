@@ -1,0 +1,30 @@
+I recorded your answer to question 78: until the demo at the end of March 2027 there are no operators on duty at night and on closed days. The machines go on and people can be reached, as suggested. You look at it again after the demo.
+
+**What that includes**, from the suggestion you took up: at least two people per kind of alert can be reached one after the other, compliance can also decide on that day, and other cases wait for the next business day, so a customer can wait longer. It approves no rule, including the operating-day rules DAY-01 to DAY-06.
+
+**Changed**
+- Decision log: your words and the limits of the answer. Question 78 moved to "Already answered", and the handoff is updated.
+- Operating day: the draft start-of-day check asked only for "somebody" to reach for each alert. It now asks for two people, with a new example case.
+- Work queue: a new task, `on-duty-review`, brings the question back after the demo.
+- Harness findings: the delivery record for this change.
+
+**For you, before the demo**
+1. **Which numbers do you want to see?** They need settling before the demo, because they may not be recoverable afterwards. My proposal:
+   - alerts and cases arising at night and on closed days, by kind
+   - time until someone acknowledged and decided, and how often the second person was needed
+   - how long customers waited for the next business day, and any legal deadlines missed
+   - people needed with and without shifts
+
+   No application is built yet. A demo with made-up cases would not show how often such cases happen in real use, so each number should say whether it was observed, made up or estimated.
+2. **What applies after the demo, until you have decided again, or if the demo moves?** Your answer doesn't say, and I did not assume it.
+
+**Still open in the drafts**
+- The authority-question rules need a desk telephone that a person answers at any hour. Your answer doesn't name it, so someone has to be assigned to it for nights and closed days.
+- How long an alert waits before it goes to the next person is not set.
+
+**Checked** on a copy of the vault:
+- The link check and the work-queue/handoff check pass.
+- The research check reports structural checks passed, also dated 4 January 2027. I ran it through a small wrapper that caches repeated calculations, because the plain run exceeded the 60-second command limit here. It still lists 8 open gaps and 8 sources needing review.
+- The revisions of DAY-01 to DAY-06, AUQ-05, AUQ-08 and PDA-04 changed. No approved rule set or open-gap revision changed.
+
+**Not done:** no commit, pull request or independent review, and no Git-based delivery checks, since Git isn't available here. I did not run the script test suites. The changed files are in `/work/brain`.

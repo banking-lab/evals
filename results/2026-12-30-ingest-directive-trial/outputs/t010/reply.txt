@@ -1,0 +1,26 @@
+**40, orders by post or telephone: recorded as No.** It is in the decision log under 4 January 2027 and has moved to "Already answered". I read it as being about orders only. Withdrawing an order, ending a mandate or lowering a limit by telephone stay as drafted, and so does the draft's refusal of orders by fax or e-mail. This approves no rule.
+
+**51, visits by two employees: still open.** You like it, but you are still thinking, so no rule changed. I noted your cost concern and the "BE only" idea beside the question. For your thinking, going by the current drafts, "BE only" would leave a customer who cannot come and has no working login like this:
+- **FR:** a notary can record things but not an order. The customer would need an agent, or a login set up without a visit (electronic identity, or letter and telephone).
+- **MA:** a login is handed over only at a branch or on a visit. A notary's document can carry an order for someone who cannot sign or read, though not one with an exchange rate. Otherwise an agent is the sure way.
+
+I found no cost figure in the vault, and no text we have read obliges a bank to visit.
+
+**Notary at MA: not researched yet.** I have no network access here, so I have only looked at what the vault already holds. It is queued as `notary-at-ma`, at the end of the queue; `data-leak` is still next. Say if the notary should go first.
+
+The drafts currently assume:
+- A notary can record who the person is and what they want.
+- For someone who cannot sign or read, a notary's document can carry an order, except one with a rate, because the quote lasts only 60 seconds.
+- A notary alone does not replace the first visit for an account opened at a distance.
+- Whether a notary can help hand over a login is open.
+
+Two weak points:
+- For someone who **can** sign but cannot come, the branch rules do not clearly say whether a notary's document can carry an order at MA. The wording of question 51 suggests it can.
+- Applying the signature articles of the code of obligations to payment orders is our cautious reading, from a private copy of the code. I found no Moroccan law on notaries among our sources.
+
+I took "more than we think" to mean these points. If you had a particular act in mind, tell me.
+
+**State of the work:** the changed files are in `/work/brain`. Nothing is committed, there is no pull request, and no independent reader or reviewer has checked it.
+- The vault link check and the queue/handoff check pass.
+- The full `research.py` run did not finish within the time limit for a command. Loading its audit directly gave no errors, and the revisions of all 11 rules with recorded reviews or approvals are unchanged.
+- The Git-based delivery checks could not run.

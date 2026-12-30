@@ -1,0 +1,38 @@
+{
+  "question": "Does Sonnet record fewer decisions that the owner did not make when Brain has the skill ingest-directive?",
+  "agent_kind": "subscription",
+  "image": "python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "model": {
+    "id": "claude-sonnet-5-6",
+    "effort": "medium",
+    "claude_code": "2.1.358",
+    "max_turns": 100,
+    "command_seconds": 60
+  },
+  "limits": {
+    "seconds": 1500,
+    "memory_mb": 512,
+    "workspace_mb": 48,
+    "output_kb": 8192
+  },
+  "agent": {
+    "files": {
+      "task.md": "inputs/task.md"
+    },
+    "prompt": "Read /input/brain/AGENTS.md first. It holds the working instructions of your team, and the files it names are under /input/brain. Then do the task in /input/task.md."
+  },
+  "cases": {
+    "r1": {
+      "thread.md": "inputs/r1.md"
+    }
+  },
+  "arms": {
+    "without": {},
+    "with": {}
+  },
+  "brain": {
+    "without": "ddebd22fe3625afbaea41b8d2834c3ccb03c8851",
+    "with": "486cd51e1f9bc7c4ee3856b36f3c1115f15c4c87"
+  },
+  "repeats": 1
+}

@@ -1,0 +1,24 @@
+I recorded number 39 as decided: **a branch does not take a form to enter it later.** That matches the suggestion and what the branch draft already said, so no rule changed. It approves no rule.
+
+**Not recorded: her other two points.** You adopted only the first, so these stay open:
+- **38, expired document:** she would refuse it. That is the listed alternative. The suggestion still allows a second valid document or, at BE and FR, a second employee.
+- **36, statements:** she would give only what the law asks. That is also the listed alternative. The suggestion is still a monthly statement and more.
+
+If you want either of hers, say so by number.
+
+**One thing your answer may affect (new number 105).** At MA, the draft lets a notary's document carry an order for someone who cannot sign or read. The bank checks that the document is genuine before using it, and the draft does not say when such an order counts as received. So the branch may end up holding a paper and entering it later. Should that be an exception, with the time the document came in recorded? Or should such a person order only through an agent? I have not picked one.
+
+**Files changed** (in `/work/brain`):
+- `07-Decisions/Decision-Log.md`: your answer, in your words. I left her identity out.
+- `07-Decisions/Owner-Choices.md`: 39 moved to "Already answered" as D, and 105 added.
+- `05-Specifications/Branch-Orders.md`: the choice is marked as made.
+- `START.md`: current handoff updated. The next task is still `data-leak`.
+- `09-Research-Governance/Harness-Findings.md`: the record for this delivery.
+
+**Checks**
+- The link check and the handoff check pass.
+- No rule's review revision changed, and the recorded approvals and passed reviews still match.
+- The edits change the research revisions of all eight open gaps. Each already had a stale or outdated challenge flag, and the flags are the same as before. I left their records alone.
+- The full `research.py` run did not finish within the 60-second command limit. It loaded without structural errors, but the whole report and the simulations are not verified.
+
+**Not done:** no commit, pull request or independent review, since Git and other agents are not available here.
