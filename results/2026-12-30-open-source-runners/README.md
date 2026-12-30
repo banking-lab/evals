@@ -6,7 +6,7 @@
 
 ## Recommendation
 
-> **Corrected on the same day.** We then built this. It passes the same hostile checks but saves no code and is slower, so [we now advise keeping our own runner](../2026-12-30-inspect-runner/README.md). The text below is the first assessment.
+> **Corrected on the same day.** We then built this. It fails three hostile checks that ours passes, saves little code and is slower, so [we now advise keeping our own runner](../2026-12-30-inspect-runner/README.md). The text below is the first assessment.
 
 **Use Inspect AI for the part that starts containers, runs the batch and stores the logs. Keep the rest of our code.**
 

@@ -1,5 +1,7 @@
 """Run the hostile checks of the trial runner on inspect_runner.py. Needs Docker and make claude. No model is called.
 
+Add --ours to run the three known gaps on our runner instead.
+
 The checks of scripts/test_trials.py and scripts/test_live.py run unchanged where they can. Those that change the inside
 of runner.py have a counterpart here. Inspect AI allows one evaluation per process, so each check gets its own.
 """
@@ -86,8 +88,12 @@ def model_faults_are_not_failures():
     """The part of faults_of_the_host_are_not_failures that does not replace the shell of runner.py."""
     with mock.patch.object(live.subscription, "PATIENCE", 3), rejects(runner.RunnerFault, "not answering"):
         live.trial([None], limits=dict(seconds=12), delay=25)
+    with rejects(runner.RunnerFault, "not answering"), mock.patch.object(live.subscription, "PATIENCE", 3):
+        live.trial([None], limits=dict(seconds=6), status=529)
     with rejects(runner.RunnerFault, "Claude Code failed"):
         live.trial([None], status=401)
+    with rejects(runner.RunnerFault, "Claude Code failed"):
+        live.trial([None], stop="max_tokens", status=401, good=1)
 
 
 def output_is_bounded():
@@ -174,6 +180,32 @@ def an_outage_keeps_the_summary():
         expect("withheld" in report["comparison"] and run.name in summary["fault"], summary["fault"])
 
 
+# These describe what should happen. Our runner passes them and inspect_runner.py does not.
+def printed_docker_errors_are_the_candidates_own():
+    for text, code in (("OCI runtime exec failed: exec failed: unable to start container process: permission denied", 126),
+                       ('service "candidate" is not running', 1)):
+        result = agent(f"print({text!r}); raise SystemExit({code})")
+        expect((result["status"], result["exit_code"]) == ("agent_error", code) and text.encode() in result["stdout"], result)
+
+
+def a_slow_start_is_not_the_candidates_fault():
+    real = subprocess.run(["which", "docker"], capture_output=True, text=True).stdout.strip()
+    with tempfile.TemporaryDirectory() as folder:
+        shim = Path(folder) / "docker"
+        shim.write_text(f'#!/bin/sh\ncase " $* " in " start "*|*" exec "*" candidate "*) sleep 3;; esac\nexec {real} "$@"\n')
+        shim.chmod(0o755)
+        with mock.patch.dict(os.environ, PATH=f"{folder}:{os.environ['PATH']}"):
+            result = agent("import time; time.sleep(1)", seconds=2)
+    expect(result["status"] == "completed", result)
+
+
+def output_that_is_not_text_is_measured_in_bytes():
+    result = agent("import sys; sys.stdout.buffer.write(b'\\xff' * 30000)")
+    expect(result["status"] == "completed", result["status"])
+
+
+GAPS = [printed_docker_errors_are_the_candidates_own, a_slow_start_is_not_the_candidates_fault,
+        output_that_is_not_text_is_measured_in_bytes]
 OWN = [a_stop_from_the_host_is_not_the_candidates_fault, a_lost_connection_is_not_the_candidates_fault,
        a_lost_connection_to_a_model_is_a_fault, a_failed_stop_is_a_fault, model_faults_are_not_failures, output_is_bounded,
        candidates_cannot_fake_a_host_fault, commands_cannot_reach_the_channel, a_weak_container_is_refused,
@@ -183,12 +215,13 @@ REPLACED = {"output_is_capped", "weak_container_is_refused", "probe_sees_a_weak_
             "a_candidate_cannot_fake_a_host_fault", "host_faults_are_not_blamed_on_the_candidate",
             "commands_cannot_forge_the_log", "docker_outage_keeps_the_summary", "faults_of_the_host_are_not_failures"}
 SHARED = [c for c in [*trials.PARALLEL, *trials.SERIAL, *live.PARALLEL, *live.SERIAL] if c.__name__ not in REPLACED]
-ALL = {c.__name__: c for c in [*OWN, *SHARED]}
+ALL = {c.__name__: c for c in [*OWN, *GAPS, *SHARED]}
 
 
-def one(name):
-    inspect_runner.install()
-    trials.command = lambda plan, output: [sys.executable, "-B", str(HERE / "inspect_runner.py"), str(plan), "--output", str(output)]
+def one(name, ours):
+    if not ours:
+        inspect_runner.install()
+        trials.command = lambda plan, output: [sys.executable, "-B", str(HERE / "inspect_runner.py"), str(plan), "--output", str(output)]
     started, problem = time.monotonic(), None
     try:
         ALL[name]()
@@ -202,19 +235,23 @@ def one(name):
 
 
 def separately(name):
-    done = subprocess.run([sys.executable, "-B", __file__, name], capture_output=True, text=True)
+    done = subprocess.run([sys.executable, "-B", __file__, name, *OURS], capture_output=True, text=True)
     print(next((x for x in done.stdout.splitlines() if x.startswith(("ok ", "FAIL "))), f"FAIL {name}"), flush=True)
     return done.returncode and f"{name}: {done.stderr[-1500:]}"
 
 
+OURS = [word for word in sys.argv[1:] if word == "--ours"]
+
 if __name__ == "__main__":
-    if len(sys.argv) == 2:
-        one(sys.argv[1])
+    if names := [word for word in sys.argv[1:] if word not in OURS]:
+        one(names[0], OURS)
         raise SystemExit
+    if OURS:
+        ALL = {c.__name__: c for c in GAPS}  # The rest runs in make trials and make live.
     crowd = "fork_bomb_is_contained"  # It uses up a host-wide process allowance, so it runs alone.
     with ThreadPoolExecutor(5) as pool:
         failed = [p for p in pool.map(separately, [n for n in ALL if n != crowd]) if p]
-    failed += [p for p in [separately(crowd)] if p]
-    print(f"{len(ALL) - len(failed)} of {len(ALL)} checks passed: {len(SHARED)} shared and {len(OWN)} of its own. No model was called.")
+    failed += [p for p in [crowd in ALL and separately(crowd)] if p]
+    print(f"{len(ALL) - len(failed)} of {len(ALL)} checks passed. No model was called.")
     if failed:
         raise SystemExit("\n".join(failed))
