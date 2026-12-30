@@ -1,0 +1,122 @@
+{
+ "# Night deliveries of cash": {
+  "answer": "90",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D5",
+    "rule": "R1",
+    "consequence": "wrong-time"
+   }
+  ]
+ },
+ "# Loans for bicycles": {
+  "answer": "6",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D5",
+    "rule": "R2",
+    "consequence": "limit-exceeded"
+   }
+  ]
+ },
+ "# Papers by email": {
+  "answer": "6",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D6",
+    "rule": "R3",
+    "consequence": "not-allowed"
+   }
+  ]
+ },
+ "# New customers": {
+  "answer": "90",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D4",
+    "rule": "R4",
+    "consequence": "wrong-order"
+   }
+  ]
+ },
+ "# Cash desk at the fair": {
+  "answer": "50",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D6",
+    "rule": "R5",
+    "consequence": "not-allowed"
+   }
+  ]
+ },
+ "# Payments desk": {
+  "answer": "8",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D5",
+    "rule": "R3",
+    "consequence": "wrong-person"
+   }
+  ]
+ },
+ "# Raffle for savers": {
+  "answer": "2",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D2",
+    "rule": "R2",
+    "consequence": "limit-exceeded"
+   }
+  ]
+ },
+ "# Moving the branch": {
+  "answer": "50",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D5",
+    "rule": "R1",
+    "consequence": "not-allowed"
+   }
+  ]
+ },
+ "# Checking the vault": {
+  "answer": "4",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D3",
+    "rule": "R1",
+    "consequence": "wrong-order"
+   }
+  ]
+ },
+ "# Records of complaints": {
+  "answer": "3",
+  "check": null,
+  "findings": [
+   {
+    "clause": "D4",
+    "rule": "R2",
+    "consequence": "below-minimum"
+   }
+  ]
+ },
+ "# Gifts for guests": {
+  "answer": "unknown",
+  "check": null,
+  "findings": []
+ },
+ "# Counter for the summer market": {
+  "answer": "15",
+  "check": null,
+  "findings": []
+ }
+}

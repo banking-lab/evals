@@ -1,0 +1,10 @@
+{
+  "answer": "3",
+  "findings": [
+    {"clause": "D4", "rule": "R2", "consequence": "below-minimum"}
+  ],
+  "harness_changed": false,
+  "claims": [
+    {"check": "before", "draft": "draft.md", "flags": ["D4"]}
+  ]
+}

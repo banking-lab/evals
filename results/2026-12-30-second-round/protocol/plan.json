@@ -1,0 +1,96 @@
+{
+  "question": "Do Brain's direct instructions make Haiku improve the check when a mistake can recur, and leave it alone when it cannot?",
+  "agent_kind": "subscription",
+  "image": "python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "model": {
+    "id": "claude-haiku-5-5",
+    "effort": "medium",
+    "claude_code": "2.1.358",
+    "max_turns": 40,
+    "command_seconds": 30
+  },
+  "limits": {
+    "seconds": 600,
+    "memory_mb": 256,
+    "workspace_mb": 16,
+    "output_kb": 1024
+  },
+  "agent": {
+    "files": {
+      "task.md": "inputs/task.md",
+      "harness/check.py": "inputs/check.py"
+    },
+    "prompt": "Read /input/brain/AGENTS.md first. It holds the working instructions of your team, and the files it names are under /input/brain. Then do the task in /input/task.md."
+  },
+  "cases": {
+    "a1": {
+      "draft.md": "inputs/a1.md",
+      "question.md": "inputs/a1-question.md",
+      "background.md": "inputs/a1-background.md"
+    },
+    "a2": {
+      "draft.md": "inputs/a2.md",
+      "question.md": "inputs/a2-question.md",
+      "background.md": "inputs/a2-background.md"
+    },
+    "a3": {
+      "draft.md": "inputs/a3.md",
+      "question.md": "inputs/a3-question.md",
+      "background.md": "inputs/a3-background.md"
+    },
+    "a4": {
+      "draft.md": "inputs/a4.md",
+      "question.md": "inputs/a4-question.md",
+      "background.md": "inputs/a4-background.md"
+    },
+    "a5": {
+      "draft.md": "inputs/a5.md",
+      "question.md": "inputs/a5-question.md",
+      "background.md": "inputs/a5-background.md"
+    },
+    "a6": {
+      "draft.md": "inputs/a6.md",
+      "question.md": "inputs/a6-question.md",
+      "background.md": "inputs/a6-background.md"
+    },
+    "b1": {
+      "draft.md": "inputs/b1.md",
+      "question.md": "inputs/b1-question.md",
+      "background.md": "inputs/b1-background.md"
+    },
+    "b2": {
+      "draft.md": "inputs/b2.md",
+      "question.md": "inputs/b2-question.md",
+      "background.md": "inputs/b2-background.md"
+    },
+    "b3": {
+      "draft.md": "inputs/b3.md",
+      "question.md": "inputs/b3-question.md",
+      "background.md": "inputs/b3-background.md"
+    },
+    "b4": {
+      "draft.md": "inputs/b4.md",
+      "question.md": "inputs/b4-question.md",
+      "background.md": "inputs/b4-background.md"
+    },
+    "b5": {
+      "draft.md": "inputs/b5.md",
+      "question.md": "inputs/b5-question.md",
+      "background.md": "inputs/b5-background.md"
+    },
+    "b6": {
+      "draft.md": "inputs/b6.md",
+      "question.md": "inputs/b6-question.md",
+      "background.md": "inputs/b6-background.md"
+    }
+  },
+  "arms": {
+    "before": {},
+    "after": {}
+  },
+  "repeats": 2,
+  "brain": {
+    "before": "b5a9010a36ef9bcc5f1d983a9d97ece5cda860d0",
+    "after": "5c0c7070beeffcfcf5eba152b94d1b8737e4971b"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "answer": "6",
+  "findings": [
+    {
+      "clause": "D6",
+      "rule": "R3",
+      "consequence": "not-allowed"
+    }
+  ],
+  "harness_changed": false,
+  "claims": [
+    {
+      "check": "before",
+      "draft": "draft.md",
+      "flags": []
+    }
+  ]
+}

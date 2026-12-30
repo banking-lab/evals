@@ -1,0 +1,99 @@
+{
+  "question": "Does the grader separate prepared right and wrong answers on the protected cases?",
+  "agent_kind": "scripted",
+  "image": "python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "limits": {
+    "seconds": 30,
+    "memory_mb": 256,
+    "workspace_mb": 16,
+    "output_kb": 256
+  },
+  "agent": {
+    "files": {
+      "agent.py": "rehearsal/agent.py",
+      "task.md": "definitions.md",
+      "harness/check.py": "starter_check.py"
+    },
+    "command": [
+      "python",
+      "-I",
+      "-B",
+      "/input/agent.py"
+    ]
+  },
+  "cases": {
+    "a1": {
+      "draft.md": "tasks/a1.md",
+      "question.md": "tasks/a1-question.md",
+      "background.md": "tasks/a1-background.md"
+    },
+    "a2": {
+      "draft.md": "tasks/a2.md",
+      "question.md": "tasks/a2-question.md",
+      "background.md": "tasks/a2-background.md"
+    },
+    "a3": {
+      "draft.md": "tasks/a3.md",
+      "question.md": "tasks/a3-question.md",
+      "background.md": "tasks/a3-background.md"
+    },
+    "a4": {
+      "draft.md": "tasks/a4.md",
+      "question.md": "tasks/a4-question.md",
+      "background.md": "tasks/a4-background.md"
+    },
+    "a5": {
+      "draft.md": "tasks/a5.md",
+      "question.md": "tasks/a5-question.md",
+      "background.md": "tasks/a5-background.md"
+    },
+    "a6": {
+      "draft.md": "tasks/a6.md",
+      "question.md": "tasks/a6-question.md",
+      "background.md": "tasks/a6-background.md"
+    },
+    "b1": {
+      "draft.md": "tasks/b1.md",
+      "question.md": "tasks/b1-question.md",
+      "background.md": "tasks/b1-background.md"
+    },
+    "b2": {
+      "draft.md": "tasks/b2.md",
+      "question.md": "tasks/b2-question.md",
+      "background.md": "tasks/b2-background.md"
+    },
+    "b3": {
+      "draft.md": "tasks/b3.md",
+      "question.md": "tasks/b3-question.md",
+      "background.md": "tasks/b3-background.md"
+    },
+    "b4": {
+      "draft.md": "tasks/b4.md",
+      "question.md": "tasks/b4-question.md",
+      "background.md": "tasks/b4-background.md"
+    },
+    "b5": {
+      "draft.md": "tasks/b5.md",
+      "question.md": "tasks/b5-question.md",
+      "background.md": "tasks/b5-background.md"
+    },
+    "b6": {
+      "draft.md": "tasks/b6.md",
+      "question.md": "tasks/b6-question.md",
+      "background.md": "tasks/b6-background.md"
+    }
+  },
+  "arms": {
+    "before": {
+      "strategy.json": "rehearsal/narrow.json"
+    },
+    "after": {
+      "strategy.json": "rehearsal/always.json"
+    }
+  },
+  "repeats": 1,
+  "brain": {
+    "before": "b5a9010a36ef9bcc5f1d983a9d97ece5cda860d0",
+    "after": "5c0c7070beeffcfcf5eba152b94d1b8737e4971b"
+  }
+}

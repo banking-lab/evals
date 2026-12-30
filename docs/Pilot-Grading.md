@@ -1,6 +1,6 @@
 # Pilot grading
 
-Status: tested with scripted agents on public practice cases and protected cases, then with real models in six setup trials and a [first pilot](#first-pilot) of 24 trials. The pilot is a signal at most.
+Status: tested with scripted agents on public practice cases and protected cases, then with real models in six setup trials and a [first pilot](#first-pilot) of 24 trials and a [second round](#second-round) of 48. Neither shows that Brain helps.
 
 The [pilot grader](../frameworks/trials/pilot.py) reads a finished run from the [trial runner](Frameworks/Trial-Runner.md) and a separate key. It answers one main question: does the check that the agent improved catch the same mistake in drafts the agent never saw?
 
@@ -80,7 +80,15 @@ The [practice cases](../benchmarks/pilot-practice/key.json) are public and must 
 
 ## Second round
 
-Status: approved by the owner on 2026-12-30 and pending. The [evaluation log](Evaluation-Log.md#second-round-48-trials) holds its current state. Everything below was written before the first trial.
+Status: run on 2026-12-30 and graded. The [results folder](../results/2026-12-30-second-round/README.md) holds the cases, outputs and grades.
+
+- One of six cases favored the newer Brain version, and five tied. That is no reliable difference.
+- Haiku changed the check in 2 of 12 trials that needed it with the older version and 3 of 12 with the newer one. The agents that left it alone still found the mistake.
+- The newer version left the harness alone in 5 of 6 cases that needed no change, and the older one in all 6.
+- Finding mistakes was at its ceiling again, so harder drafts are needed if a later round should measure it.
+- Three of our texts could be read in two ways. Next time, ask blind readers how else a clause, a question or a consequence could be read, not only what the answer is.
+
+Everything below was written before the first trial.
 
 The first pilot left two questions open. Does the agent improve the check so that it catches the same mistake in unseen drafts? Does it leave the harness alone when a change is not needed? Twelve new protected cases cover them, six for each question. The first six have 42 sibling pairs, of which 30 are new to the original check. Of the other six, three are slips. The mistakes that the original check misses differ in kind from all published cases and stay unnamed here until the cases are used.
 
