@@ -11,9 +11,9 @@
 Harbor could do the same part and handled all 12 trials equally well. We prefer Inspect for practical reasons:
 
 - It is already installed and used here. Harbor would be one more tool to maintain.
-- It runs on the image of our trials. Harbor needs an image with bash, and builds images for every case and arm.
+- It runs on the image of our trials. Harbor needs one with bash, and our tryout built an image for each case. A ready-made image is possible, but then the inputs must be loaded another way.
 - A plan stays one file. Harbor wants a folder per case and arm.
-- The 12 trials took about 27 seconds against 85. Both ran four at a time, but on different images.
+- The 12 trials took about 27 seconds against 85. Both ran four at a time, but on different images, and Harbor's time includes building them.
 
 Harbor has two advantages. It needs no "unsafe" switch for our workspace, and grading in a separate container is built in. If we ever publish a benchmark for others to run, look at it again.
 
