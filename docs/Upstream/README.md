@@ -13,7 +13,9 @@ We are a user of these tools. Whenever one of them breaks, lacks something we ha
 
 *Being worked on* shows whether somebody else already has it. Skip those marked *Yes*, because we only follow them. *Partly* means that the page says what is left. *No* and *Not found* mean that the searches named on the page found nothing by its date, among open and closed issues and pull requests. Search again before you open one.
 
-We also met one problem that is already reported, so it has no page. Under Harbor's `no-network` setting a connection attempt seems to succeed although nothing gets through ([issue 3821](https://github.com/harbor-framework/harbor/issues/3821)). The open [pull request 3822](https://github.com/harbor-framework/harbor/pull/3822) says that it fixes this. An agent or a check that only tries to connect wrongly concludes that the network is open.
+We also met two problems that are already reported, so they have no page. Under Harbor's `no-network` setting a connection attempt seems to succeed although nothing gets through ([issue 3821](https://github.com/harbor-framework/harbor/issues/3821)). The open [pull request 3822](https://github.com/harbor-framework/harbor/pull/3822) says that it fixes this. An agent or a check that only tries to connect wrongly concludes that the network is open.
+
+Inspect AI cuts long command output without saying so, and can keep far less than its limit. The second part is [issue 6158](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6158), open and marked as deferred. It has the cause, an example and a proposed fix. For the first part, the maintainers changed the documentation ([issue 4778](https://github.com/UKGovernmentBEIS/inspect_ai/issues/4778)) and declined a flag for cut output ([pull request 4857](https://github.com/UKGovernmentBEIS/inspect_ai/pull/4857)). In our case 1,000,000 bytes under a limit of 65,536 came back as 16,961. A length below the limit therefore doesn't show that output is complete.
 
 ## Tools
 

@@ -4,6 +4,7 @@ Each test has one folder here, named by date and test. The [evaluation log](../d
 
 | Date | Test | Cases |
 |---|---|---|
+| 2026-12-30 | [A trial runner on Inspect AI, tested beside ours](2026-12-30-inspect-runner/README.md) | In the script |
 | 2026-12-30 | [Brain PR 159 as merged](2026-12-30-brain-pr-159-merged/README.md) | Not published |
 | 2026-12-30 | [Brain PR 162, the product manager skill, with a proposed trial](2026-12-30-brain-pr-162/README.md) | None |
 | 2026-12-30 | [Brain PR 156, the rules of the first release](2026-12-30-brain-pr-156/README.md) | Not published |
