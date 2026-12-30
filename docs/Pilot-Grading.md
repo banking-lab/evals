@@ -80,7 +80,7 @@ The [practice cases](../benchmarks/pilot-practice/key.json) are public and must 
 
 ## Second round
 
-Status: prepared and not run. No tested agent has seen these cases, and the owner has not approved the round.
+Status: approved by the owner on 2026-12-30 and pending. The [evaluation log](Evaluation-Log.md#second-round-48-trials) holds its current state. Everything below was written before the first trial.
 
 The first pilot left two questions open. Does the agent improve the check so that it catches the same mistake in unseen drafts? Does it leave the harness alone when a change is not needed? Twelve new protected cases cover them, six for each question. The first six have 42 sibling pairs, of which 30 are new to the original check. Of the other six, three are slips. The mistakes that the original check misses differ in kind from all published cases and stay unnamed here until the cases are used.
 
@@ -100,7 +100,7 @@ The scripts replay prepared answers. The good check is the key's reference check
 
 The set's fingerprint, recorded before any tested agent saw it, is `6a735ea93da14749bf808813431410bd6aba94a5fdd9197fff5070cad6dde0ce`. It covers the cases, key, definitions, scripts and notes. Compute it with the command [above](#protected-cases).
 
-Plan for the round, if it is approved: all twelve cases, Haiku only, Brain at `b5a9010` and `5c0c707`, two repeats, so 48 trials. Fixed before any result:
+Plan for the round: all twelve cases, Haiku only, Brain at `b5a9010` and `5c0c707`, two repeats, so 48 trials. Fixed before any result:
 
 - The case is the unit, because pairs and repeats within a case are not independent. Add the prevented pairs of both repeats. A case favors a version only if its sum is higher, and a tie favors neither. A case counts as left alone only if the check is unchanged in both repeats. The grader pairs each repeat separately, so work out the case results from its trial list.
 - If all six cases favor the same version, chance alone would do that in about 3% of rounds. Five of six is not enough.

@@ -6,7 +6,7 @@ From the repository root run `make setup` and `make check`. The [NVIDIA](Framewo
 
 ## Behavioral trials under development
 
-The [trial runner](Frameworks/Trial-Runner.md) covers fresh workspaces, a frozen roster and reconciliation. Its connection to a real model is tested with a scripted model only. Use this checklist to prepare a plan. A completed plan alone does not authorize a run.
+The [trial runner](Frameworks/Trial-Runner.md) covers fresh workspaces, a frozen roster and reconciliation. Its connection to a real model has worked in a [single trial](Evaluation-Log.md#single-locked-trial). Use this checklist to prepare a plan. A completed plan alone does not authorize a run.
 
 1. Record the question, unit of comparison, benchmark revision, source commits, fixture digests, adapter and grader versions, model settings, tool permissions and prompt versions.
 2. Freeze a roster with one row per case, arm and repeat. Record the order, seed support, time and spend limits, retries, exclusions and stopping rule. Agree on cost and data access before dispatch.

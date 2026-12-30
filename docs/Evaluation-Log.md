@@ -4,11 +4,12 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Pending | Not run yet | None yet |
+| 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Pending | No result yet | None yet |
 | 2026-12-30 | [Single locked trial](#single-locked-trial) | Yes | The locked connection works, no result about Brain | Not applicable |
-| 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | None yet |
+| 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, four findings | None yet |
+| 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | Regression fixed, other limits kept with reasons, trial not approved |
 | 2026-12-29 | [Brain PR 65](#brain-pr-65) | No | Of 15 earlier findings 5 settled, 3 partly, 7 open. Six new findings | Five fixed, one partly |
-| 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Three fixed, two partly |
+| 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Four fixed, one partly |
 | 2026-12-29 | [Brain PR 54](#brain-pr-54) | No | Does what it claims, review rule weaker, five findings | Four settled, one partly |
 | 2026-12-29 | [Brain PR 53](#brain-pr-53) | No | Change reviewed, effect unmeasured, trial proposed | All five addressed, effect untested |
 | 2026-12-29 | [Pilot, 24 trials](#pilot-24-trials) | Yes | Signal at most, prevention rose for Sonnet only | Suggestion adopted, effect untested |
@@ -38,7 +39,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-30. **Model run:** pending, 48 trials with `claude-haiku-5-5`, approved by the owner.
 - **Compared:** `b5a9010a36ef9bcc5f1d983a9d97ece5cda860d0` with `5c0c7070beeffcfcf5eba152b94d1b8737e4971b` on twelve hidden cases, two repeats each, through the locked connection.
-- **Fixed before the first trial:** the [plan and rules](Pilot-Grading.md#second-round). The run plan has SHA-256 `297e04258aa6a50cba1aa561c8416acd0882bce0dcd4bd2fd5337f9c5b999587` and its 39 input files together `12983b4be0c3fa8f7b5b663876cc1943ab8f7b3ec18af3767def84a214e32742`. Trials run once, without reruns. The runner and grader decide which trials are invalid, and any invalid, cancelled or missing trial withholds the comparison.
+- **Fixed before the first trial:** the [plan and rules](Pilot-Grading.md#second-round). The run plan has SHA-256 `297e04258aa6a50cba1aa561c8416acd0882bce0dcd4bd2fd5337f9c5b999587` and the [combined hash](Pilot-Grading.md#protected-cases) of the plan and its 38 input files is `12983b4be0c3fa8f7b5b663876cc1943ab8f7b3ec18af3767def84a214e32742`. Trials run once, without reruns. The runner and grader decide which trials are invalid, and any invalid, cancelled or missing trial withholds the comparison.
 - **Result:** pending.
 - **Limits:** each version keeps its own findings log, and the newer log describes the first pilot. We record which agents opened it.
 - **Sent to Brain:** nothing yet.
@@ -55,6 +56,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Brain's answer:** not applicable.
 - **Evidence:** kept privately, with summary SHA-256 `75c41482e2677bf7188a2566aab1235e0ddbd0913779dead7a323cd1cb618152`.
 
+## Brain PR 92
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** [`1e62dcc80292312b40d523d57de7dfe3045f1854`](https://github.com/banking-lab/brain/commit/1e62dcc80292312b40d523d57de7dfe3045f1854) with [`6d8ca4ee448d6b2d536de88b1bb93a667b1a5a1b`](https://github.com/banking-lab/brain/commit/6d8ca4ee448d6b2d536de88b1bb93a667b1a5a1b), [brain PR 92](https://github.com/banking-lab/brain/pull/92), Brain's answer to our findings on PR 77.
+- **Result:** no regression and no reason to revert. Every edit to the five common rules, and to 140 lines in the five notes that apply as a whole, gives the full notice for the message rules. On 66 past changes the full notices rose from 32 to 38. By our reading all 6 added ones are needless.
+- **Limits:** one evaluator wrote the probes after reading the code. Which notices are needless is our reading. The history covers two days.
+- **Sent to Brain:** a listed note counts for every rule set that links to it, entries, or the whole list, can be removed without a failing test, Bank-Adapter-Contract may be missing from the list, and lower-case CFG and PRF rules stay silent.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-92/README.md).
+
 ## Brain PR 77
 
 - **Date:** 2026-12-30. **Model run:** none.
@@ -62,7 +73,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. All 129 table rows that the approved message notes name, and each of the 16 parts of the decision log, are now announced when they change, and no other row. On 42 past changes the full notice fell from 10 to 6. By our reading at least 3 of the 6 were due and 2 were false. A change to the five common rules in Business-Specifications lost its full notice, which Brain had not named.
 - **Limits:** one evaluator wrote the probes after reading the code. Which notices were due is our reading. The two skill steps are reviewed, not measured.
 - **Sent to Brain:** the lost notice on the common rules, a full notice for nearly every edit of the decision log, a few silent changes, comments on both skill steps and a proposed trial of 40 runs that also answers the PR 53 question. The trial has not been approved or run.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [brain PR 92](https://github.com/banking-lab/brain/pull/92), rechecked by us. Changes to the common rules and to notes that apply as a whole get the full notice again. The full notice for nearly every edit of the decision log stays until the next approval. The proposed trial has not been approved or run.
 - **Evidence:** the pull request above. [Full report and proposed trial](../results/2026-12-30-brain-pr-77/README.md).
 
 ## Brain PR 65
@@ -82,7 +93,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. The warning appeared for every changed note behind the two approved rule sets and for no other of 141 files. It stays silent when at least six other notes change, although the approved message rules send the reader to them. Brain documents that boundary.
 - **Limits:** one evaluator wrote the probes after reading the code. Only two rule sets are approved, so there is little real history.
 - **Sent to Brain:** those six notes are outside the approval, "rules and checks are unchanged" can be wrong when the check code changes, new review lines in a slightly wrong form are ignored, a change to the revision code is reported as an older problem and two deliberate breakages passed the tests.
-- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The false "unchanged" and the ignored record forms are fixed. Changes to notes outside the approval are now announced, but not changes to the decision log or to table rows, and one of the two breakages is caught. A change to the revision code was then still blamed on the past. [Brain PR 77](https://github.com/banking-lab/brain/pull/77) then added table rows and decisions to the notice and no longer blames a committed change to the revision code on the past. Whether an approval should cover the notes it relies on is for the owner. One breakage is still missed.
+- **Brain's answer:** [brain PR 65](https://github.com/banking-lab/brain/pull/65), rechecked by us. The false "unchanged" and the ignored record forms are fixed. Changes to notes outside the approval are now announced, but not changes to the decision log or to table rows, and one of the two breakages is caught. A change to the revision code was then still blamed on the past. [Brain PR 77](https://github.com/banking-lab/brain/pull/77) then added table rows and decisions to the notice and no longer blames a committed change to the revision code on the past. Whether an approval should cover the notes it relies on is for the owner. One breakage was then still missed. [Brain PR 92](https://github.com/banking-lab/brain/pull/92) now catches it.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-29-brain-pr-61/README.md).
 
 ## Brain PR 54
@@ -112,7 +123,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** similar mistakes prevented on the three cases that needed a better check, before and after the change: Haiku 0 of 18 and 0 of 18, Sonnet 4 of 18 and 8 of 18, Opus 8 of 18 and 8 of 18. All 24 trials answered correctly with no false alarm, and all 18 defects were found. With the newer Brain, Sonnet and Opus opened the shift-left skill in 8 of 8 trials and changed the check in 6 of 6 that needed it, against 4 of 6 before. One changed check prevented nothing. Haiku never opened the skill or changed the check.
 - **Limits:** one trial per combination and three relevant cases, so this is a signal at most. Sonnet's whole gain comes from one case. Isolation was checked afterwards, not enforced. Three Haiku trials are discarded because each made one unrelated platform call outside its container. The counts include them, and without them Haiku still prevents nothing.
 - **Sent to Brain:** a suggestion to state the rule in the main instructions instead of only linking to the skill, marked as untested.
-- **Brain's answer:** the main instructions now state the rule, since [`5c0c7070beeffcfcf5eba152b94d1b8737e4971b`](https://github.com/banking-lab/brain/commit/5c0c7070beeffcfcf5eba152b94d1b8737e4971b) in [brain PR 49](https://github.com/banking-lab/brain/pull/49). Its effect is untested. A [second round](Pilot-Grading.md#second-round) is prepared for that and has not run.
+- **Brain's answer:** the main instructions now state the rule, since [`5c0c7070beeffcfcf5eba152b94d1b8737e4971b`](https://github.com/banking-lab/brain/commit/5c0c7070beeffcfcf5eba152b94d1b8737e4971b) in [brain PR 49](https://github.com/banking-lab/brain/pull/49). Its effect is untested. A [second round](Pilot-Grading.md#second-round) is pending.
 - **Evidence:** [the pilot by case](Pilot-Grading.md#first-pilot) and the [results folder](../results/2026-12-29-first-pilot/README.md) with the cases, answers, task, rules, outputs and grades. Raw session logs are kept privately.
 
 ## Six practice trials

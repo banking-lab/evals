@@ -1,6 +1,6 @@
 # Isolated trial runner
 
-Status: tested with scripted agents and with a scripted model. The connection to a [real model](#run-a-model-on-a-subscription) is ready but has never been used.
+Status: tested with scripted agents and with a scripted model. The connection to a [real model](#run-a-model-on-a-subscription) first worked in a [single trial](../Evaluation-Log.md#single-locked-trial) on 2026-12-30.
 
 The [runner](../../frameworks/trials/runner.py) gives each trial a new container with no network and no host folders. The [grader](../../frameworks/trials/grade.py) reads the answer key later, after the containers are gone. The runner has no option that accepts a key.
 
