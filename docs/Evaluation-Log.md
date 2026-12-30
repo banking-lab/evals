@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-30 | [Brain PR 168](#brain-pr-168) | No | Stops the ordinary ways to undo an approval and none of the last 90 changes, a new gap and old unmarked lines still get past it, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, four new small problems, effect unmeasured | None yet |
 | 2026-12-30 | [Brain PR 166](#brain-pr-166) | No | Corrected count is right and no approval was lost, some ways to hide or swap rules and some false alarms remain, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 159 as merged](#brain-pr-159-as-merged) | No | Earlier findings fixed or answered, a pick in a code block still counts, a withdrawn pick needs no reason, no reason to revert | None yet |
@@ -56,6 +57,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PR 168
+
+- **Date:** 2026-12-30. **Model run:** none.
+- **Compared:** the delivery check at [`9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867`](https://github.com/banking-lab/brain/commit/9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867), [brain PR 168](https://github.com/banking-lab/brain/pull/168), with made-up changes in throwaway clones and with the last 90 changes on main.
+- **Result:** no reason to revert. Changed rules, examples, sources, links and log lines are refused if they undo an approval. None of the 90 past changes would have been refused, among them two real renewals.
+- **Limits:** one evaluator chose the changes after reading the code. The replay covers changes as merged, not the steps before.
+- **Sent to Brain:** a gap that names an approved rule stops approvals from counting with only a notice, an old approval can come back, any reason and date will do, the scripts of the pull request do the check, a renewal cannot be pushed with the script before the owner answers, and a space at the end of a line is refused.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-168/README.md).
 
 ## Brain PR 195
 
