@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, five findings | None yet |
+| 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, four findings | None yet |
 | 2026-12-30 | [Brain PR 77](#brain-pr-77) | No | Silent rows and decisions now announced, one new regression, trial of 40 runs proposed | Regression fixed, other limits kept with reasons, trial not approved |
 | 2026-12-29 | [Brain PR 65](#brain-pr-65) | No | Of 15 earlier findings 5 settled, 3 partly, 7 open. Six new findings | Five fixed, one partly |
 | 2026-12-29 | [Brain PR 61](#brain-pr-61) | No | Watches every recorded input, approved rules use at least six notes outside it, five findings | Four fixed, one partly |
@@ -39,7 +39,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Compared:** [`1e62dcc80292312b40d523d57de7dfe3045f1854`](https://github.com/banking-lab/brain/commit/1e62dcc80292312b40d523d57de7dfe3045f1854) with [`6d8ca4ee448d6b2d536de88b1bb93a667b1a5a1b`](https://github.com/banking-lab/brain/commit/6d8ca4ee448d6b2d536de88b1bb93a667b1a5a1b), [brain PR 92](https://github.com/banking-lab/brain/pull/92), Brain's answer to our findings on PR 77.
 - **Result:** no regression and no reason to revert. Every edit to the five common rules, and to 140 lines in the five notes that apply as a whole, gives the full notice for the message rules. On 66 past changes the full notices rose from 32 to 38. By our reading all 6 added ones are needless.
 - **Limits:** one evaluator wrote the probes after reading the code. Which notices are needless is our reading. The history covers two days.
-- **Sent to Brain:** a listed note counts for every rule set that links to it, four entries can be removed from the list without a failing test, one passage used by the reviewed exception rules is missing, notes that only build on reviewed rules give full notices, and lower-case CFG and PRF rules stay silent.
+- **Sent to Brain:** a listed note counts for every rule set that links to it, entries, or the whole list, can be removed without a failing test, Bank-Adapter-Contract may be missing from the list, and lower-case CFG and PRF rules stay silent.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-92/README.md).
 
