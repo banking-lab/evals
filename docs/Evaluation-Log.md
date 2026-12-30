@@ -6,7 +6,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 |---|---|---|---|---|
 | 2026-12-30 | [Brain PR 115](#brain-pr-115) | No | Two findings on PR 110 fixed, new warning works but any new task silences it | None yet |
 | 2026-12-30 | [Brain PR 121](#brain-pr-121) | No | No reason to revert, effect unmeasured, 15 of our 40 journeys not found in Brain, trial of 18 runs proposed | None yet |
-| 2026-12-30 | [Brain PRs 110 and 114](#brain-prs-110-and-114) | No | No reason to revert, one needed notice became shorter, main fix of PR 110 untested, seven findings | Two fixed, the instruction test extended, others planned |
+| 2026-12-30 | [Brain PRs 110 and 114](#brain-prs-110-and-114) | No | No reason to revert, one needed notice became shorter, main fix of PR 110 untested, seven findings | Two fixed, one partly, three recorded as open, one without an answer |
 | 2026-12-30 | [Second round, 48 trials](#second-round-48-trials) | Yes | No reliable difference for Haiku, one of six cases favored the newer version | Adds a warning instead of another instruction, effect untested |
 | 2026-12-30 | [Single locked trial](#single-locked-trial) | Yes | The locked connection works, no result about Brain | Not applicable |
 | 2026-12-30 | [Brain PR 92](#brain-pr-92) | No | Regression from PR 77 fixed, six needless notices added on past changes, four findings | All four fixed |
@@ -42,9 +42,9 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-30. **Model run:** none.
 - **Compared:** [`66a332a721e4b53b4e5b47588f590d9d1840b264`](https://github.com/banking-lab/brain/commit/66a332a721e4b53b4e5b47588f590d9d1840b264) with [`080784637e1819ad7d87abce181d07c48fb864ef`](https://github.com/banking-lab/brain/commit/080784637e1819ad7d87abce181d07c48fb864ef), [brain PR 115](https://github.com/banking-lab/brain/pull/115), Brain's answer to the second round and to two findings on PR 110.
-- **Result:** no regression and no reason to revert. The new warning appears when a change records a weakness in the method without improving a check or adding a task, and never blocks. It would have appeared in 7 of 113 past changes. In 3 more it stayed silent because of queue tasks that, by our reading, have nothing to do with the weakness. A calendar change gives five rule sets the full notice again, and the main fix of PR 110 is tested, apart from one variant that Brain names.
+- **Result:** no regression and no reason to revert. The new warning appears when a change records a weakness in the method without improving a check or adding a task, and never blocks. It would have appeared in 7 of 113 past changes. In 3 more it stayed silent because of queue tasks that, by our reading, ask for no better check. A calendar change gives five rule sets the full notice again, and the main fix of PR 110 is tested, apart from one variant that Brain named in its request.
 - **Limits:** one evaluator wrote the probes after reading the code. Whether a task fits a weakness is our reading. Whether agents act on the warning is unmeasured.
-- **Sent to Brain:** any new task silences the warning, four notes with methods are missing from its list, one untested variant that Brain knows, and two phrases about our trials that are not exact.
+- **Sent to Brain:** any new task silences the warning, four notes with methods are missing from its list, one untested variant, which Brain had named itself, and two phrases about our trials that are not exact.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-115/README.md).
 
@@ -65,7 +65,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert either. PR 110 makes one needed notice shorter, for a change to the calendar behind one deadline. A case in a second note made only the approvals stale that build on its rule, for each of 314 rules. On 66 past changes the full notices fell from 38 to 21 in the same 14 changes, and the 6 that we called needless are gone. All four findings on PR 92 are fixed.
 - **Limits:** one evaluator wrote the probes after reading the code. Which notices are needed is our reading. The history covers two days. The review question is unmeasured by us, and Brain's own test of it had four readers.
 - **Sent to Brain:** the main fix of PR 110 can be undone without a failing test, one calendar paragraph is not listed for two notes that need it, text can move between two adjacent notes without making an approval stale, the instruction test knows only some wording, five readers of a second case note are untested, a new case note still causes a needless notice and a mention is enough for a second note. Two comments on the wording of the review question.
-- **Brain's answer:** [brain PR 115](https://github.com/banking-lab/brain/pull/115), rechecked by us. The calendar paragraph is listed, the main fix is tested apart from one variant, and the instruction test knows "Applying". Brain plans the remaining points on PR 114, one of them with the next approval.
+- **Brain's answer:** [brain PR 115](https://github.com/banking-lab/brain/pull/115), rechecked by us. The calendar paragraph is listed, the main fix is tested apart from one variant, and the instruction test knows "Applying". Both comments on the review question are answered. Brain records three points on PR 114 as open, one of them for the next approval. It has not answered the seventh finding, that a mention is enough for a second note.
 - **Evidence:** the pull requests above. [Full report](../results/2026-12-30-brain-pr-110-114/README.md).
 
 ## Second round, 48 trials
