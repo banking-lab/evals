@@ -16,7 +16,7 @@
 | Average time for one trial | 1.0 second | 4.5 seconds |
 | Lines in the functions that differ | 191 | 141, with the three gaps still open |
 
-The most serious gap: **a candidate can escape its grade by printing one line.** It prints the text of a Docker error and ends with exit code 126. Inspect then reports a fault of the setup, so the trial counts as invalid and the whole comparison is withheld. On our runner the same candidate simply fails.
+The most serious gap: **a candidate can escape its grade by printing one line.** It prints the text of a Docker error and ends with exit code 126. Inspect then reports a fault of the setup, so the trial counts as invalid and the whole comparison is withheld. On our runner the same candidate simply fails. An agent that uses Inspect's own tools, such as `bash`, is not affected.
 
 This corrects our [first estimate](../2026-12-30-open-source-runners/README.md) of 300 fewer lines. That estimate counted the batch, the records and collecting files, which Inspect doesn't do in the way that our grader and checks need. Inspect takes over starting and removing the containers and passing commands to them. Most of what we saved there went into settings, checks and ways around its limits. About 50 lines are left, before closing the gaps.
 
@@ -30,8 +30,8 @@ Our runner has 28 checks in `make trials` and 15 in `make live`. On Inspect, 35 
 
 The three gaps of the new runner:
 
-- **Printed Docker errors.** Described above. The independent review of this report found it. Our first version had passed all its checks and called the new runner as safe as ours.
-- **Slow start.** The time limit includes the time that Docker needs to start the command. When we delayed Docker by three seconds, a candidate that needed one of its two seconds was recorded as `timeout`.
+- **Printed Docker errors.** Described above and in [a finding](../../docs/Upstream/Inspect-Printed-Docker-Error.md). The independent review of this report found it. Our first version had passed all its checks and called the new runner as safe as ours.
+- **Slow start.** This is a mistake in our tryout, not in Inspect. Our own time limit includes the time that Docker needs to start the command. Inspect's own `timeout` option allows about ten seconds for that, as we checked afterwards. When we delayed Docker by three seconds, a candidate that needed one of its two seconds was recorded as `timeout`.
 - **Output that is not text.** Inspect turns each unreadable byte into three. A candidate that wrote 30,000 such bytes was recorded as over the limit of 65,536.
 
 Wrapping each command in a small program of our own, as we already do for trials with a model, could close them. We did not build that.
@@ -54,7 +54,7 @@ Other things that differ, without changing who is at fault:
 
 ## Limits
 
-- The runner starts one evaluation per trial. One evaluation with many trials in parallel would be faster. We did not build that. In the first tryout, 12 other trials took about 27 seconds that way, four at a time.
+- The runner starts one evaluation per trial. One evaluation with many trials in parallel would be faster, but not one that runs them one after another. We did not build that, and ours could run trials in parallel too. In the first tryout, 12 other trials took about 27 seconds that way, four at a time.
 - The times come from one run each on one Linux computer. An earlier pair gave 15 and 65 seconds.
 - The line counts cover functions only, without imports and constants. The 191 are those a switch would delete. Nothing was deleted to prove it.
 - The same evaluator wrote the runner and its checks. The review found the most serious gap within one round, so there may be more.
