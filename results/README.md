@@ -4,6 +4,7 @@ Each test has one folder here, named by date and test. The [evaluation log](../d
 
 | Date | Test | Cases |
 |---|---|---|
+| 2026-12-30 | [Brain PR 154, the credential check and the record of reviews](2026-12-30-brain-pr-154/README.md) | Not published |
 | 2026-12-30 | [Brain PR 159, careful results](2026-12-30-brain-pr-159/README.md) | Not published |
 | 2026-12-30 | [Brain PR 158, tasks shown as issues](2026-12-30-brain-pr-158/README.md) | Not published |
 | 2026-12-30 | [Trial of ingest-directive, 18 runs](2026-12-30-ingest-directive-trial/README.md) | Used |
