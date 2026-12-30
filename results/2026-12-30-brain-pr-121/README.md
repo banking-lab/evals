@@ -51,7 +51,7 @@ Findings on the method, most important first:
 We wrote [our list](independent-list.md) from the commit before the pull request and saved it before opening the change, in commit [`b48f2c8`](https://github.com/banking-lab/evals/commit/b48f2c83af3825d25a666c29a5767ef47d0287e7). That shows when it was saved. That we had not opened Brain's list is our word. We compared it with Product-Coverage, Owner-Choices and the handoff in START, and searched the specifications for exclusions.
 
 - **Named (6):** 1, 2, 3, 20, 33 and 35. Saved payees (20) is on the map as an open question.
-- **Asked of the owner or excluded (11):** 13 to 19, 21, 23, 37 and 40. For 13 only fees are excluded and interest is not mentioned. For 23 only starting a payment is excluded, not viewing an account. For 37 an attack is excluded, an accidental leak is not mentioned.
+- **Asked of the owner or excluded (11):** 13 to 19, 21, 23, 37 and 40. For 13 fees are excluded. We first wrote that interest is not mentioned, which was wrong: Payment-Exceptions and Customer-Information say that the lab has none (corrected with [our evaluation of PR 135](../2026-12-30-brain-pr-135/README.md)). For 23 only starting a payment is excluded, not viewing an account. For 37 an attack is excluded, an accidental leak is not mentioned.
 - **Partly named (8):** staff roles (4), a customer who cannot use the usual channel or language (24, only the channel), migration (8, unclear whether it means customer data from an older system), settlement money (26, only as a test with too little of it), screening (28), auditor access (32), a setting for the whole bank (34) and loss of a site (36, one backend stops).
 
 **The 15 that we did not find there:**
