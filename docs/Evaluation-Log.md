@@ -4,7 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-30 | [Brain PR 135](#brain-pr-135) | No | All nine findings on PR 128 answered, announced events from outside can still be missed, one of five walks can be repeated | None yet |
+| 2026-12-30 | [Brain PR 135](#brain-pr-135) | No | All nine findings on PR 128 answered, announced events from outside can still be missed, one of five walks can mostly be repeated | None yet |
 | 2026-12-30 | [Brain PR 130](#brain-pr-130) | No | One sentence in the review skill: closes a real gap, needless reports likely, effect unmeasured | None yet |
 | 2026-12-30 | [Brain PR 133](#brain-pr-133) | No | Four findings on the skill closed in its text, warning and draft check work, two common wordings still missed, trial of 18 runs still recommended | None yet |
 | 2026-12-30 | [Brain PR 128](#brain-pr-128) | No | All 15 journeys on the map, none wrongly excluded, leaving one service has no task, effect of the method unmeasured | All nine findings answered, two with a rest |
@@ -46,9 +46,9 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-30. **Model run:** none.
 - **Compared:** [`1c79468298edf29613eff545da484cb612c624e9`](https://github.com/banking-lab/brain/commit/1c79468298edf29613eff545da484cb612c624e9) with [`9c1d479416b890959765e9f0de6d741cf6ea9e8b`](https://github.com/banking-lab/brain/commit/9c1d479416b890959765e9f0de6d741cf6ea9e8b), [brain PR 135](https://github.com/banking-lab/brain/pull/135), by reading only. Each of the 17 rows was compared with its state, and the one walk with recorded steps was followed again.
-- **Result:** no reason to revert. Every missing or partly covered journey in the table has a task or a question. The state fits 16 of 17 rows. The first payment can be repeated from its line for the most part, and the other four lines say that there is no record or no walk.
+- **Result:** no reason to revert. Every missing or partly covered journey in the table has a task or a question. The state fits all 17 rows. The first payment can be repeated from its line for the most part, and the other four lines say that there is no record or no walk.
 - **Limits:** the evaluator who read the texts also suggested part of the new wording. Whether it leads a fresh reviewer further is unmeasured.
-- **Sent to Brain:** "without notice" was our wording and is too narrow, because a new law or new scheme rules are announced. One row holds two journeys, and its follow-up can end with question 75 although the case can still arise. The table of walks has no place for the date, the reader and the commit.
+- **Sent to Brain:** "without notice" was our wording and is too narrow, because a new law or new scheme rules are announced. The row on leaving a service overlooks rules for a switched-off service, and its follow-up can end with question 75 although the case can still arise. The table of walks has no place for the date, the reader and the commit.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-135/README.md).
 
