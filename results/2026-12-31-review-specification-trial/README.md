@@ -30,7 +30,7 @@ The six runs would have cost $2.53 at list price and were not billed.
 
 ## Why Sonnet found everything
 
-This part is our reading of the commands and was not tested. Brain has 135 files with specifications and their cases, and their names say what they are about. For 11 of the 12 contradictions the agent opened the right note by its name and read it whole or in large part. For the last one, TIL-02 in c3, it searched five folders for words that it chose itself. That search showed the sentence, and it then read that part of the note. Our drafts say things in other words than the rules. That stops a script that searches for the words of the clause, but not a reader who thinks of other words.
+This part is our reading of the commands and was not tested. Brain has 135 files with specifications and their cases, and their names say what they are about. For 11 of the 12 contradictions the agent opened the right note by its name and read it whole or in large part. For the last one, TIL-02 in c3, it searched five folders for about a dozen words. One of them, “device”, is in the clause and in the approved sentence. That search showed the sentence, and it then read that part of the note. Our drafts mostly say things in other words than the rules. That stopped our script in most cases, but not an agent that chooses what to search for and reads the notes.
 
 Before the trial, a scripted word search found 4 of the 48 contradictions in all 16 drafts. That was no sign of how hard they are for a model. The rules also asked whether the rank of an answer in that search foretells what is missed. Nothing was missed, so it could foretell nothing.
 
