@@ -1,4 +1,4 @@
-# WORK=FOLDER BRAIN=COMMIT run.py FILE [NAME ...]: run each function s_* of FILE, four at a time, each in its own clone FOLDER/clone0 to clone3
+# WORK=FOLDER BRAIN_COMMIT=COMMIT run.py FILE [NAME ...]: run each function s_* of FILE, four at a time, each in its own clone FOLDER/clone0 to clone3
 import subprocess,sys,re,os,queue,threading
 f=sys.argv[1]; names=re.findall(r'^def (s_\w+)',open(f).read(),re.M)
 if len(sys.argv)>2: names=[n for n in names if n in sys.argv[2:]]

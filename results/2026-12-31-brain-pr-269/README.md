@@ -45,10 +45,10 @@ If a change switches the new message off in its own scripts, the documented comm
 
 ## Repeat it
 
-As in the [first evaluation](../2026-12-31-brain-approvals/README.md#repeat-it), with the commit in `BRAIN`. The clones need that commit, for example with `git fetch origin pull/269/head`.
+As in the [first evaluation](../2026-12-31-brain-approvals/README.md#repeat-it), with the commit in `BRAIN_COMMIT`. The clones need that commit, for example with `git fetch origin pull/269/head`.
 
 ```sh
-WORK=/path/to/folder BRAIN=92535e08861d88ee0d9047a0c58dbb1e54478612 python3 -B results/2026-12-31-brain-pr-269/tries/run.py results/2026-12-31-brain-pr-269/tries/fixes.py
+WORK=/path/to/folder BRAIN_COMMIT=92535e08861d88ee0d9047a0c58dbb1e54478612 python3 -B results/2026-12-31-brain-pr-269/tries/run.py results/2026-12-31-brain-pr-269/tries/fixes.py
 ```
 
 `ordinary.py` and the scripts of the first evaluation run the same way with this [run.py](tries/run.py). `replay.sh CLONE SCRIPTS COMMIT ...` judges past merges with the scripts in another folder.
