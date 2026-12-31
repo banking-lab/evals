@@ -39,7 +39,7 @@ Not run and not approved. It tests `review-specification` with `claude-sonnet-5-
 
 **It could show** a large improvement, for example from 30% to 80% found, almost always, and one from 30% to 60% or from 50% to 80% in about six of ten such trials. It also counts false alarms.
 
-**It could not show** a small effect, or a large one if Sonnet finds more than half by itself. From 60% to 80%, only one trial in four would show it. Step 1 is meant to stop such a case, but with four drafts it lets a true rate of 60% pass one time in three. It could also not show an effect for another model, which paragraph of the skill helps, or that the skill is useless. The drafts are invented and each holds three contradictions, more than a usual draft.
+**It could not show** a small effect, or a large one if Sonnet finds more than half by itself. From 60% to 80%, only one trial in four would show it. Step 1 is meant to stop such a case, but with four drafts it lets a true rate of 60% pass one time in three. Nor could it show an effect for another model, which paragraph of the skill helps, or that the skill is useless. The drafts are invented and each holds three contradictions, more than a usual draft.
 
 **Checks so far, all without the tested model:**
 
