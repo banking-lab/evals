@@ -25,6 +25,113 @@ The agent writes at most ten findings. Each names a clause, the rule that it con
 
 A finding can still reveal its side in its words. The sheet does not remove mentions of a skill, so replace them before you give it to a reader.
 
+## Next trial: mistakes that real reviews missed
+
+A plan of 31 December 2026. No case is written, nothing has run and no run is approved. It uses `claude-sonnet-5-6` again.
+
+**Idea.** Brain keeps every earlier version of its notes. Some notes passed an independent review, and a later audit still found faults in them. We give the agent the vault as it stood just before the correction and ask it to review one of those notes. The faults are real, the notes are up to 64 KB long, and nobody wrote them for a test.
+
+**Two questions, in this order.**
+
+- *Part A.* How many of these faults does one plain review by Sonnet find, without the skill? This is useful by itself.
+- *Part B.* Does `review-specification` raise that number? Ask only if part A leaves room and the faults suit the skill. This may well not happen, for the reasons below.
+
+**Why not one planted mistake in a long change.** It gives one yes or no for each case. Even 24 such cases, 48 runs, would show a rise from 30% to 60% found less than half the time. We would also write the mistakes ourselves again, and those were too easy. It stays the fallback.
+
+### Where the cases come from
+
+| Audit in Brain | Vault before the correction | Rows |
+|---|---|---:|
+| [Fourth audit, daily service](https://github.com/banking-lab/brain/pull/111) | `d054b7763980d467e8e2238364921d241f43da79` | 16 |
+| [Fifth audit](https://github.com/banking-lab/brain/pull/129) | `8164d70611811e34aadb7cd7e2eefc95245eafdf` | 25 |
+
+The rows name about 15 notes. Many rows describe a missing rule, which is a matter of judgment, and do not count. The reviewer of this plan estimates that 10 to 16 of the 41 rows qualify. Nobody has checked them one by one.
+
+The third audit and [PR 130](https://github.com/banking-lab/brain/pull/130) are left out. Their faults led to sentences in the skill, so the skill would be tested on its own examples.
+
+A fault counts only if all of this holds:
+
+1. The old text holds two passages that lead to a different result for one situation. The key quotes both.
+2. At least one of them stands in the note under review.
+3. No legal source and no later decision of the owner is needed to see it.
+4. Nothing else in the old vault already names it. The queue at the second commit names at least four leads of the fifth audit, so those rows drop out.
+5. Both passages already stood there when a named independent review of that text passed. The key names the review.
+6. Two independent readers, given the two passages without the audit, both see the conflict.
+
+Nobody chooses among the faults and notes that pass. All are used, with two exceptions fixed here. If a note qualifies in both vaults, only its version with more qualifying faults is a case, or the later one if they are equal. If more than 12 notes qualify, a random draw fixed beforehand decides. A conflict between two notes counts once. It belongs to the note that the audit corrected, or to the first by name if it corrected both. The rehearsal uses a note without a qualifying fault.
+
+### Prepare it, without the tested model
+
+1. **Count first.** Check the 41 rows against the six conditions before any other work. Count the faults and notes that remain after these rules. Part A needs at least 10 faults in at least 6 notes. With fewer, report that and stop or use the fallback.
+2. *Mark each fault for the skill.* Its search for conflicting rules looks at rules that are approved or have passed a review and stand in the decision log. It includes drafts only for facts and records that may no longer be trusted. Other steps, such as following events in every order, can also find a conflict inside a draft. The audits corrected drafts, so many faults may lie outside what the skill asks. The key says for each one which paragraph of the skill could help, or that none does.
+3. *Task.* “Review this note before the owner reads it”, in the words of the first trial. It does not say that rules may disagree. It allows 20 findings instead of 10, because a long note can hold true faults that are not in the key.
+4. *Vaults.* Build a commit without the skill from each old vault, with the records that state the tested question removed. The present script fits only the newer commit.
+5. *Grader.* It now accepts ten findings, needs clause IDs and planted odd clauses, and reads one run. It has to match a passage in a note and join two runs. These changes need tests against guessing.
+6. *Runner.* It pins one commit for each side, so two vaults mean two plans, each with its own number of approved runs. A command shows at most 20,000 bytes, so the longest note takes four reads.
+7. *Before the first run,* run the scripted reviewers and publish the fingerprint of all files.
+
+Part B would use the same notes, so no case, key or finding is published until part B is finished or dropped. The audits are public in Brain. The agent has no network and sees only the old vault.
+
+### Part A: the plain review
+
+| Part | Runs |
+|---|---:|
+| Rehearsal, not counted | 1 |
+| One run for each qualifying note, without the skill | 6 to 12 |
+
+Ask the owner for at most 13 runs once the cases are ready. Report the faults found of all known ones, by note, and how many findings were needless. This is a count and not a comparison, so it needs no test of significance.
+
+**Cost.** The runs of the first trial cost $0.32 to $0.50 each at list price and took under a minute. These notes are longer. As a guess, allow $1 for each run, so $13. On the subscription they are not billed.
+
+| Part A finds | What follows |
+|---|---|
+| More than half | One plain review finds most of these known faults. If the needless findings are few enough to be worth reading, suggest such a review as a step to try for long notes. No part B with Sonnet |
+| Half or less | Room for improvement. Check the conditions for part B |
+
+### Part B: with and without the skill
+
+Ask for it only if all of this holds after part A:
+
+- at least 20 faults in at least 10 notes, of which at least half lie within what the skill asks
+- at least a 60% chance to show a rise of 30 points from the rate found in part A, calculated with the real number of faults in each note
+- at most one run of part A without readable findings, and still half or less found when that run is left out
+
+The second condition is the stricter one. Twenty faults in ten notes reach it only if they are spread evenly, so expect to need more. Each note runs at most twice on each side. Fix the number of runs before asking.
+
+With today's estimate of 10 to 16 faults the first condition fails. Later audits in Brain can add cases. They must pass the same six conditions and run through part A first.
+
+The table is the best case, ten notes with two faults each:
+
+| Runs in part B | From 30% to 60% found | From 30% to 80% found |
+|---:|---:|---:|
+| 20, once on each side | 27% | 75% |
+| 40, twice on each side | 62% | 98% |
+
+If a few notes hold most faults, the chance falls. The reviewer of this plan got 51% instead of 62% for one such split.
+
+All runs of part B are new. Going on only after a low score and then using that score again would make the skill look better than it is.
+
+### Grade and decide
+
+- *Main measure.* Known faults found. A fault is found if the finding describes the conflict, also if it names only one of the two passages. Two readers who do not know the side decide, and a third settles differences.
+- *Other findings.* The readers mark each one as a true fault or needless. A true fault that Brain's current text still holds goes to Brain after the trial.
+- *Faulty runs.* As in the first trial, a run without readable findings counts as nothing found, and no run is repeated.
+- *Part B.* The note is the unit. The skill is better or worse only if the exact chance is at most 5%. If needless findings rise by more than the faults found, report a trade and not a benefit.
+
+| Part B shows | What we would tell Brain |
+|---|---|
+| Better | Evidence for using it when Sonnet reviews notes like these |
+| Could not tell | No evidence that it helps here. This is no reason to remove or shorten it |
+| Worse, or a trade | Send the examples and suggest a shorter text |
+
+### Limits known now
+
+- The known faults are those that an audit found. Faults that nobody has found stay outside the count.
+- Notes from one vault and one week share authors and habits. The result does not carry over to other projects.
+- The later vault also holds the results of the third and fourth audits, which hint at the kind of fault. Both sides see them.
+- Parts of the skill were tried on earlier faults of Account-Lifecycle, Customer-Information and Stopped-Payments. Report part B with and without these notes.
+- The evaluator has read the audits and suggested part of the skill's text. The readers of the key must not have.
+
 ## First trial
 
 Run on 2026-12-31 and stopped after step 1. Step 2 did not start and its approval has ended with the trial. The plan below is as it stood before the first run.
@@ -36,7 +143,7 @@ Run on 2026-12-31 and stopped after step 1. Step 2 did not start and its approva
 - Four runs without the skill saved the other 24.
 - Both keys held the same marker, so the used key could not be published unchanged. Give the key of each step its own marker.
 
-**Before another trial of this skill,** use a harder and more real setting, such as a long change with one contradiction, a mistake that a real review missed, or a smaller model. Test the side without the skill first. The twelve unused drafts are of the same kind as the four used ones, so expect the same ceiling with Sonnet. A new trial needs a new plan and the owner's approval.
+The twelve unused drafts are of the same kind as the four used ones, so expect the same ceiling with Sonnet.
 
 ### The plan
 
