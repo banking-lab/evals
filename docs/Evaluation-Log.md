@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-31 | [Brain PR 194](#brain-pr-194) | No | No way found for a stranger to change the pages, finished tasks stay closed, design work would be sorted wrongly, effect of the new skill text unmeasured | None yet |
 | 2026-12-30 | [Trial of manage-product](#trial-of-manage-product) | Yes | Prepared, no result yet | None yet |
 | 2026-12-30 | [Brain PR 168](#brain-pr-168) | No | Stops the ordinary ways to undo an approval and none of the last 90 changes, a new gap and old unmarked lines still get past it, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, four new small problems, effect unmeasured | None yet |
@@ -58,6 +59,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PR 194
+
+- **Date:** 2026-12-31. **Model run:** none.
+- **Compared:** [`ca7baabc158c2932188bf10dbebf4ed390c67fe7`](https://github.com/banking-lab/brain/commit/ca7baabc158c2932188bf10dbebf4ed390c67fe7), [brain PR 194](https://github.com/banking-lab/brain/pull/194), with [`9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867`](https://github.com/banking-lab/brain/commit/9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867). Made-up issues, pull requests and queue changes, and a replay of the 81 past changes to the queue.
+- **Result:** no reason to revert. We found no way for a stranger's text to change the pages. A finished or removed task that comes back is refused, and no past change would have been.
+- **Limits:** one evaluator chose the tries after reading the code. Two merges at the same time were not tested. The effect of the new shift-left text on agents is not measured.
+- **Sent to Brain:** a pull request for the technical design is sorted as working method and gets no milestone, some closing links are doubled, the description of the skill does not name results for a person, and the skill has no way out without an independent reader.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report](../results/2026-12-31-brain-pr-194/README.md).
 
 ## Trial of manage-product
 
