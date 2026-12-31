@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-31 | [Brain PRs 293 and 283](#brain-prs-293-and-283) | No | No gap that needs tests escapes them, six design roles are clear apart from three questions that nobody sends to them, a finding or an objecting role can disappear from a design review without a warning, whether roles find more is unmeasured | None yet |
 | 2026-12-31 | [Brain PRs 206, 197, 228, 235, 242 and 256](#brain-prs-206-197-228-235-242-and-256) | No | Each catches its main case and none needs a revert, PR 256 does all it claims, in PR 235 an objecting reader can be taken out of the table and the answer passes | None yet |
 | 2026-12-31 | [Brain PR 269 as merged](#brain-pr-269-as-merged) | No | Every new approval is now named when it is recorded, no way found to add one in silence, three of seven ordinary sentences still reopen a check | None needed |
 | 2026-12-31 | [Brain PR 269](#brain-pr-269) | No | Fixes for the approval findings work apart from one case, an approval that nobody gave stays unmentioned while its set does not count yet, checked before the merge | Two of three points fixed and one partly before the merge, rechecked |
@@ -64,6 +65,17 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PRs 293 and 283
+
+- **Date:** 2026-12-31. **Model run:** none.
+- **Compared:** [`157fe04457d9703e3ff44666861792fc8c6f3e9f`](https://github.com/banking-lab/brain/commit/157fe04457d9703e3ff44666861792fc8c6f3e9f), [brain PR 293](https://github.com/banking-lab/brain/pull/293) with six design roles and a review workflow, against its claims. `law_only` of [brain PR 283](https://github.com/banking-lab/brain/pull/283), merged as [`c1c56111392bcc5c183886f00eac2d712046e5c4`](https://github.com/banking-lab/brain/commit/c1c56111392bcc5c183886f00eac2d712046e5c4), against the rule before it.
+- **Result:** no reason to revert either. PR 283 changes the work list of G004 only, 1 of 10 open gaps, and rightly. Seven of seven false records of a design review pass Brain's checks without a warning, for example one from which the objecting security role was removed. In three places a skill asks a question for which the table of changes does not call that role. A change that adds a skill switches off two warnings on approvals, while the refusal still works.
+- **Limits:** one evaluator chose the inputs after reading the changes. Gaps and overlaps of the roles come from reading. No design was reviewed and no legal source opened.
+- **Proposed, not approved:** a trial of at most 25 runs that compares six roles with six plain readers on a design with planted faults.
+- **Sent to Brain:** nothing yet. The findings wait for the owner's yes.
+- **Brain's answer:** none yet.
+- **Evidence:** [full report with the scripts and the plan](../results/2026-12-31-brain-design-roles/README.md).
 
 ## Brain PRs 206, 197, 228, 235, 242 and 256
 
