@@ -22,6 +22,7 @@ challenge:
 	frameworks/inspect/.venv/bin/python scripts/test_controls.py
 	python3 -B scripts/test_drafts.py
 	python3 -B scripts/test_upstream.py
+	python3 -B scripts/test_findings.py
 
 .PHONY: scope
 scope:

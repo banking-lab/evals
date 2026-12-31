@@ -16,6 +16,8 @@ The [trial runner](Frameworks/Trial-Runner.md) covers fresh workspaces, a frozen
 
 ## Example plan for one skill
 
+The [next trial](Review-Trials.md#next-trial) is a worked plan. This smaller example shows the parts of one. Before you use its numbers, [calculate what they can show](Evaluation-Methodology.md#ask-whether-the-plan-can-show-anything).
+
 Use one agent and model. Start with three pairs of clean and defective drafts. Run each of the six drafts with and without the skill, twice each, for 24 planned trials. Alternate which arm runs first. Each arm gets a fresh session. Match by draft revision and repeat. Compare the two arms within the same agent before introducing another agent.
 
 A trial record should include run ID, case ID, arm, repeat, attempt, start and end times, outcome, evidence references, usage and reason for exclusion if any. Keep the manifest and outputs under an access-controlled local run directory. Share only reviewed summaries.
