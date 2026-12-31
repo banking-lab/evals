@@ -4,12 +4,13 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-31 | [Trial of manage-product, 10 runs](#trial-of-manage-product-10-runs) | Yes | Stopped early, Sonnet made at most one of eight key mistakes without the skill, too few to measure a benefit with this key | None yet |
+| 2026-12-31 | [Brain PRs 196, 201, 220, 223 and 231](#brain-prs-196-201-220-223-and-231) | No | Earlier gaps in the protection of approvals closed or answered, a changed source ends approvals, but 131 of 131 still fall to 6 on 28 January 2027 unless 16 sources are checked, and a recorded change can be taken back in silence | None yet |
+| 2026-12-31 | [Trial of manage-product, 10 runs](#trial-of-manage-product-10-runs) | Yes | Stopped early, Sonnet made at most one of eight key mistakes without the skill, too few to measure a benefit with this key | A recorded check of a source now keeps approvals valid, the drop remains until somebody checks them |
 | 2026-12-31 | [Brain PR 194](#brain-pr-194) | No | No way found for a stranger to change the pages through the script, finished tasks stay closed, design work would be sorted wrongly, effect of the new skill text unmeasured | None yet |
-| 2026-12-30 | [Brain PR 168](#brain-pr-168) | No | Stops the ordinary ways to undo an approval and none of the last 90 changes, a new gap and old unmarked lines still get past it, no reason to revert | None yet |
-| 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, four new small problems, effect unmeasured | None yet |
-| 2026-12-30 | [Brain PR 166](#brain-pr-166) | No | Corrected count is right and no approval was lost, some ways to hide or swap rules and some false alarms remain, no reason to revert | None yet |
-| 2026-12-30 | [Brain PR 159 as merged](#brain-pr-159-as-merged) | No | Earlier findings fixed or answered, a pick in a code block still counts, a withdrawn pick needs no reason, no reason to revert | None yet |
+| 2026-12-30 | [Brain PR 168](#brain-pr-168) | No | Stops the ordinary ways to undo an approval and none of the last 90 changes, a new gap and old unmarked lines still get past it, no reason to revert | Four of six points fixed or mostly fixed and one answered in PR 220, spacing unchanged, rechecked |
+| 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, four new small problems, effect unmeasured | Taken up in PR 201, checked by reading |
+| 2026-12-30 | [Brain PR 166](#brain-pr-166) | No | Corrected count is right and no approval was lost, some ways to hide or swap rules and some false alarms remain, no reason to revert | PR 196 says that it takes this up, not rechecked |
+| 2026-12-30 | [Brain PR 159 as merged](#brain-pr-159-as-merged) | No | Earlier findings fixed or answered, a pick in a code block still counts, a withdrawn pick needs no reason, no reason to revert | Both fixed in PR 196, rechecked |
 | 2026-12-30 | [Brain PR 162](#brain-pr-162) | No | Product manager skill clear apart from five points, trial of at most 30 runs proposed | Three points resolved and two mostly, rechecked, trial run and stopped after 10 runs |
 | 2026-12-30 | [Brain PR 156](#brain-pr-156) | No | Count of approved rules is right, a shorter list raises it unnoticed, 101 further rules not shown | All taken up in PR 166, rechecked, some ways to hide a rule remain |
 | 2026-12-30 | [Brain PR 158 as merged](#brain-pr-158-as-merged) | No | Earlier findings mostly fixed, issues show what is open but not what is done or waits for the owner, no reason to revert | None yet |
@@ -60,6 +61,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Brain PRs 196, 201, 220, 223 and 231
+
+- **Date:** 2026-12-31. **Model run:** none.
+- **Compared:** [`a7d187a09de539e05ca3ae069caaddd373f5af24`](https://github.com/banking-lab/brain/commit/a7d187a09de539e05ca3ae069caaddd373f5af24), which holds brain PRs [196](https://github.com/banking-lab/brain/pull/196), [201](https://github.com/banking-lab/brain/pull/201), [220](https://github.com/banking-lab/brain/pull/220), [223](https://github.com/banking-lab/brain/pull/223) and [231](https://github.com/banking-lab/brain/pull/231), with our findings on [`9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867`](https://github.com/banking-lab/brain/commit/9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867). 43 made-up changes, 12 made-up decisions, a replay of 20 merges and checks with the clock moved.
+- **Result:** no reason to revert. Of the six points on PR 168 four are fixed or mostly fixed, one is answered and one is unchanged. A source recorded as changed stops its approvals at once. The approval check stopped none of the 20 merges. Without new checks of the 16 sources that are due then, the approved rules of the first release fall from 131 to 6 of 131 on 28 January 2027.
+- **Limits:** one evaluator chose the tries after reading the code. No source was opened. The changes of PR 196 to the list of the first release were not tried.
+- **Sent to Brain:** no open task and no scheduled look ahead before 28 January, a recorded change of a source can be withdrawn without a reason or a message, empty records of a check pass without a message, two smaller slips in that table, the delivery check does not mention a new approval, which shows only as a label on the pull request, a formula block in the decision log is not refused, and a decision in other words does not reopen the check of an open question.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull requests above. [Full report with the scripts](../results/2026-12-31-brain-approvals/README.md).
+
 ## Trial of manage-product, 10 runs
 
 - **Date:** 2026-12-31. **Model run:** yes, 10 runs with `claude-sonnet-5-6`, two of them rehearsals. The owner had approved at most 30.
@@ -68,7 +79,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Limits:** one model, one run per case, short messages that arrive alone. It says nothing about how Sonnet works with the skill. Brain's other notes already carry much of the method.
 - **Fixed before the first run:** cases, key, plans and rules, with the digest `acce3f60af2d5b622fdd93c128c64b5636f01a16eacd1e66fb4ed3410dbba146`.
 - **Sent to Brain:** the result, and that approvals for the first release fall from 90 to 6 of 131 on 28 January 2027 while the task for it stands late in the queue.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [PR 223](https://github.com/banking-lab/brain/pull/223) lets a recorded check of an unchanged source keep approvals valid. The drop remains until somebody checks the sources. [Rechecked](#brain-prs-196-201-220-223-and-231).
 - **Evidence:** [full report with cases and outputs](../results/2026-12-31-manage-product-trial/README.md).
 
 ## Brain PR 194
@@ -88,7 +99,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. Changed rules, examples, sources, links and log lines are refused if they undo an approval. None of the 90 past changes would have been refused, among them two real renewals.
 - **Limits:** one evaluator chose the changes after reading the code. The replay covers changes as merged, not the steps before, and only two of them moved approved texts.
 - **Sent to Brain:** a gap that names an approved rule stops approvals from counting with only a notice, an old approval can come back, any reason and date will do, the scripts of the pull request do the check, so a change to them and their tests can remove it, a renewal cannot be pushed with the script before the owner answers, and a change of spacing alone is refused.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [PR 220](https://github.com/banking-lab/brain/pull/220) names each set that stops counting, keeps ended approvals ended, asks for a real date and three words, lets a new text be pushed and documents how to run main's own check. [Rechecked](#brain-prs-196-201-220-223-and-231). A change of spacing is still refused.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-168/README.md).
 
 ## Brain PR 195
@@ -98,7 +109,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. Three of the five points are resolved and two mostly. The named check warns when a correction moves an approval. The effect on agents is unmeasured.
 - **Limits:** one reader, who had suggested parts of the text.
 - **Sent to Brain:** only step 5 names the check, a milestone on GitHub holds a count that main does not have, a milestone that seems finished has no clear mode, and the date of a question has no fixed place in the owner's list. The named check also ends with an unrelated error that step 5 does not explain.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [PR 201](https://github.com/banking-lab/brain/pull/201) moves the check before all steps, explains the unrelated error, treats a finished milestone as a review and adds a list of asked questions. The count on GitHub stays, and since [PR 194](https://github.com/banking-lab/brain/pull/194) a script writes it. Checked by reading only.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-195/README.md).
 
 ## Brain PR 166
@@ -108,7 +119,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. Both new numbers are right. The list grew from 116 to 132 rules, and the same 74 are approved.
 - **Limits:** one evaluator chose the edits after reading the code. The new rules themselves were not evaluated.
 - **Sent to Brain:** rules in the first column, rows below another heading and a swap of rules pass without an error, and names such as T2 or SHA-256 after the table stop the check.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [PR 196](https://github.com/banking-lab/brain/pull/196) says that it takes this up. Not rechecked.
 - **Evidence:** the pull requests above. [Full report](../results/2026-12-30-brain-pr-166/README.md).
 
 ## Brain PR 159 as merged
@@ -118,7 +129,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. Unfinished research, clear law and a missing or changed pick block. The mark shows in every check of a rule, and no count treats a marked rule as approved. Readiness of all rules is unchanged.
 - **Limits:** one evaluator wrote the cases after reading the code. Whether an agent follows the note was judged by reading only.
 - **Sent to Brain:** a pick line in a code block or comment counts, a withdrawn pick needs no reason and gives no warning, and one open question offers a careful result before its research is finished.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [PR 196](https://github.com/banking-lab/brain/pull/196) refuses code blocks and comments in the decision log, asks for a reason and shows it, and says that a yes to the open question is no pick yet. [Rechecked](#brain-prs-196-201-220-223-and-231), the last point by reading.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-159-merged/README.md).
 
 ## Brain PR 162
