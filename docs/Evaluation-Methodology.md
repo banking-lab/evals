@@ -35,7 +35,7 @@ Check fairness before any run, without the agent that will be tested:
 3. Ask the same reader what else is wrong in the case, because an unplanned mistake spoils the count.
 4. Let a script without understanding do the task. What it scores is worth nothing.
 
-The third trial followed this table and these checks, and [Sonnet still found 12 of 12](../results/2026-12-31-review-specification-trial/README.md). It chose the right notes by their file names and read them. So the table makes a case less trivial, not hard. Size may matter more: a long change with one mistake, or a mistake that a real review missed. We have not tested that.
+The third trial followed this table and these checks, and [Sonnet still found 12 of 12](../results/2026-12-31-review-specification-trial/README.md). It chose the right notes, mostly by their file names, and read them. So the table makes a case less trivial, not hard. Size may matter more: a long change with one mistake, or a mistake that a real review missed. We have not tested that.
 
 These checks show that a case is fair and that a word search does not solve it. Only a few runs without the skill show whether it is hard for the agent. Decide beforehand when to stop, and never pick cases for the comparison because the agent failed on them.
 

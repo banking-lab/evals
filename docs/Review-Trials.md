@@ -31,7 +31,7 @@ Run on 2026-12-31 and stopped after step 1. Step 2 did not start and its approva
 
 **What we learned:**
 
-- Ten clauses in other words than the rules are not hard for Sonnet. It picked the right notes by their file names and read them.
+- Ten clauses in other words than the rules are not hard for Sonnet. It picked the right notes, mostly by their file names, and read them.
 - A failed word search shows only that a case is not trivial. It does not foretell how a model does.
 - Four runs without the skill saved the other 24.
 - Both keys held the same marker, so the used key could not be published unchanged. Give the key of each step its own marker.

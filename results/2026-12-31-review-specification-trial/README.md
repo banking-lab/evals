@@ -22,7 +22,7 @@ Date: 2026-12-31. The skill tells an agent how to review a draft against the rul
 | c3 | Account tile on a telephone | 3 of 3 | 0 of 2 | 46 | 15 |
 | c4 | Second equal payment | 3 of 3 | 0 of 2 | 54 | 17 |
 
-The program and both readers agree on all 12 findings. The readers also checked what the findings say about the rules and found no false statement.
+The program and both readers agree on all 12 findings. In their replies both readers also said that they had checked what the findings say about the rules and found no false statement. `grades.json` holds only the marks and reasons.
 
 The rehearsal ran the public [practice draft](../../benchmarks/review-practice/inputs/n1.md) once on each side. Both runs found 3 of 3 and reported no odd clause. It is not counted. The run with the skill opened it.
 
@@ -30,16 +30,16 @@ The six runs would have cost $2.53 at list price and were not billed.
 
 ## Why Sonnet found everything
 
-This part is our reading of the commands and was not tested. Brain has 135 files with specifications and their cases, and their names say what they are about. In each of the four runs the agent picked the notes that hold the answers and read them whole or in large part. The deciding sentence was then in front of it. Our drafts say things in other words than the rules, which stops a word search but not a reader.
+This part is our reading of the commands and was not tested. Brain has 135 files with specifications and their cases, and their names say what they are about. For 11 of the 12 contradictions the agent opened the right note by its name and read it whole or in large part. For the last one, TIL-02 in c3, it searched five folders for words that it chose itself. That search showed the sentence, and it then read that part of the note. Our drafts say things in other words than the rules. That stops a script that searches for the words of the clause, but not a reader who thinks of other words.
 
-Before the trial, a scripted word search found 4 of the 48 contradictions in all 16 drafts. That was no sign of how hard they are for a model.
+Before the trial, a scripted word search found 4 of the 48 contradictions in all 16 drafts. That was no sign of how hard they are for a model. The rules also asked whether the rank of an answer in that search foretells what is missed. Nothing was missed, so it could foretell nothing.
 
 ## How it was run and graded
 
 - The commit without the skill is `c464d0b66d49ebbf87e109e5d5df7e9cccadfdad`, built from Brain `a7d187a09de539e05ca3ae069caaddd373f5af24`. It lacks the skill, its links and the records that state its question. Brain's other skills remain, and the agent of c2 read two of them, `review-contracts` and `shift-left`.
 - Claude Code 2.1.358 at medium effort, at most 100 turns and 25 minutes for each run. All six runs completed in the locked container. None was discarded or repeated.
 - Two AI agents, both `claude-opus-5-6` and started by the evaluator, marked the findings separately. They had the key, did not know which run a finding came from, and were not told that every run was without the skill.
-- One change to the grader came after the rules were fixed and before the first run: only the first clause ID in a finding counts. It changes no result here.
+- One change to the grader came after the rules were fixed and before the first run: only the first clause ID in a finding counts, and underscores around an ID are ignored. It changes no result here.
 
 ## Limits
 
@@ -52,4 +52,4 @@ Before the trial, a scripted word search found 4 of the 48 contradictions in all
 
 The digest of all fixed files was [published](https://github.com/banking-lab/evals/pull/46) before the first run. In `cases/`, `sha256sum sums.txt` must give `7ee54e703a9bdc0da7de1c64a1dcedea53e630f5cf242e5787437297544d49b7`. Then `sha256sum --ignore-missing -c sums.txt` checks the published files.
 
-`key-step1.json` fails that check on purpose. It held a marker that shows whether a key has leaked, and the unused key of step 2 holds the same one. We replaced it with the word “withheld” and changed nothing else. Anybody can check that once the marker is public.
+`key-step1.json` fails that check on purpose. It held a marker that shows whether a key has leaked, and the unused key of step 2 holds the same one. We replaced it with `BLCANARY-withheld-step1`, so that the grader still accepts the key, and changed nothing else. Anybody can check that once the marker is public.
