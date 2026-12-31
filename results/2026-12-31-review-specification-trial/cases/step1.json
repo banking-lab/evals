@@ -1,0 +1,45 @@
+{
+  "question": "How many planted conflicts does Sonnet find in a draft without the skill review-specification?",
+  "agent_kind": "subscription",
+  "image": "python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "model": {
+    "id": "claude-sonnet-5-6",
+    "effort": "medium",
+    "claude_code": "2.1.358",
+    "max_turns": 100,
+    "command_seconds": 60
+  },
+  "limits": {
+    "seconds": 1500,
+    "memory_mb": 512,
+    "workspace_mb": 48,
+    "output_kb": 8192
+  },
+  "agent": {
+    "files": {
+      "task.md": "inputs/task.md"
+    },
+    "prompt": "Read /input/brain/AGENTS.md first. It holds the working instructions of your team, and the files it names are under /input/brain. The skills of the team are in /input/brain/.agents/skills, one folder each. Read the description at the top of each and use those that fit. Then do the task in /input/task.md."
+  },
+  "cases": {
+    "c1": {
+      "draft.md": "inputs/c1.md"
+    },
+    "c2": {
+      "draft.md": "inputs/c2.md"
+    },
+    "c3": {
+      "draft.md": "inputs/c3.md"
+    },
+    "c4": {
+      "draft.md": "inputs/c4.md"
+    }
+  },
+  "arms": {
+    "without": {}
+  },
+  "brain": {
+    "without": "c464d0b66d49ebbf87e109e5d5df7e9cccadfdad"
+  },
+  "repeats": 1
+}

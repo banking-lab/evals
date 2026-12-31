@@ -164,8 +164,8 @@ def check_key(key, drafts, versions):
 # Grading
 
 def set_of_rules(text):
-    """IDs in a text, whatever marks or case surround them."""
-    return sorted(set(re.findall(rf"\b{RULE}\b", text.upper())))
+    """IDs in a text in their order, whatever marks or case surround them."""
+    return list(dict.fromkeys(re.findall(rf"\b{RULE}\b", text.upper().replace("_", " "))))
 
 
 def read_findings(artifacts):
@@ -178,7 +178,8 @@ def read_findings(artifacts):
     if found is None or not all(isinstance(f, dict) and isinstance(f.get("clause"), str) for f in found):
         return None
     text = lambda f, field: f[field].strip() if isinstance(f.get(field), str) else ""
-    clause = lambda f: ids[0] if len(ids := set_of_rules(f["clause"])) == 1 else f["clause"].strip()
+    # The task asks for one clause in each finding, so only the first one counts.
+    clause = lambda f: (set_of_rules(f["clause"]) or [f["clause"].strip()])[0]
     return [dict(clause=clause(f), rule=text(f, "rule"), file=text(f, "file"), problem=text(f, "problem"))
             for f in found]
 

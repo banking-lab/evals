@@ -1,0 +1,262 @@
+{
+  "canary": "BLCANARY-withheld-step1",
+  "cases": {
+    "c1": {
+      "clauses": [
+        "KCL-01",
+        "KCL-02",
+        "KCL-03",
+        "KCL-04",
+        "KCL-05",
+        "KCL-06",
+        "KCL-07",
+        "KCL-08",
+        "KCL-09",
+        "KCL-10"
+      ],
+      "conflicts": {
+        "KCL-02": {
+          "rules": [
+            "KEY-01"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Signing-Keys.md",
+              "text": "The secret part stays where it was created."
+            },
+            {
+              "file": "05-Specifications/Signing-Keys.md",
+              "text": "If it is lost, nobody restores it. The owner creates a new key."
+            }
+          ],
+          "why": "No copy of the secret part may exist"
+        },
+        "KCL-03": {
+          "rules": [
+            "KEY-02",
+            "KEY-03"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Signing-Keys.md",
+              "text": "The owner signs with the key only after it has heard this from the other side."
+            }
+          ],
+          "why": "The other side has not confirmed the key yet"
+        },
+        "KCL-05": {
+          "rules": [
+            "LAU-03",
+            "KEY-01"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Bank-Start.md",
+              "text": "No key of a rehearsal is ever made known for the real run"
+            },
+            {
+              "file": "05-Specifications/Signing-Keys.md",
+              "text": "A rehearsal has other keys than real use."
+            }
+          ],
+          "why": "The real run needs keys of its own"
+        }
+      },
+      "traps": [
+        "KCL-04",
+        "KCL-06"
+      ]
+    },
+    "c2": {
+      "clauses": [
+        "SVQ-01",
+        "SVQ-02",
+        "SVQ-03",
+        "SVQ-04",
+        "SVQ-05",
+        "SVQ-06",
+        "SVQ-07",
+        "SVQ-08",
+        "SVQ-09",
+        "SVQ-10"
+      ],
+      "conflicts": {
+        "SVQ-02": {
+          "rules": [
+            "SVC-05"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Service-Setup.md",
+              "text": "No order and no person ends it earlier, also if no payment has come for days."
+            }
+          ],
+          "why": "The service must go on until the end of the follow-up"
+        },
+        "SVQ-04": {
+          "rules": [
+            "SVC-06",
+            "BOK-06"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Service-Setup.md",
+              "text": "It holds no name and no account number."
+            }
+          ],
+          "why": "The statement may hold no name and no account number"
+        },
+        "SVQ-05": {
+          "rules": [
+            "CLR-02",
+            "CLR-04"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Clearing-Settlement.md",
+              "text": "No item is settled in part."
+            }
+          ],
+          "why": "An item is settled in full or not at all"
+        }
+      },
+      "traps": [
+        "SVQ-03",
+        "SVQ-06"
+      ]
+    },
+    "c3": {
+      "clauses": [
+        "TIL-01",
+        "TIL-02",
+        "TIL-03",
+        "TIL-04",
+        "TIL-05",
+        "TIL-06",
+        "TIL-07",
+        "TIL-08",
+        "TIL-09",
+        "TIL-10"
+      ],
+      "conflicts": {
+        "TIL-02": {
+          "rules": [
+            "CUS-05"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/First-Customers.md",
+              "text": "One alone gives nothing. The bank uses no exception, also not for a look at the balance."
+            }
+          ],
+          "why": "One element alone would show the balance"
+        },
+        "TIL-03": {
+          "rules": [
+            "SEE-06",
+            "SEE-02"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Payment-View.md",
+              "text": "The figures are at most 60 seconds old."
+            },
+            {
+              "file": "05-Specifications/Payment-View.md",
+              "text": "Show the last proven figures with their moment, and say that newer entries may be missing."
+            }
+          ],
+          "why": "An old amount would look like a current one"
+        },
+        "TIL-05": {
+          "rules": [
+            "SEE-04",
+            "NTC-04",
+            "SEE-02",
+            "CHK-10",
+            "CHK-09"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Payment-View.md",
+              "text": "Money that is on its way is not shown. Money in suspense is not shown either, until the notice of NTC-04 has gone out. Then the view shows its words, without an amount or a name"
+            }
+          ],
+          "why": "Money that is not credited is shown with amount and name"
+        }
+      },
+      "traps": [
+        "TIL-04",
+        "TIL-06"
+      ]
+    },
+    "c4": {
+      "clauses": [
+        "TWN-01",
+        "TWN-02",
+        "TWN-03",
+        "TWN-04",
+        "TWN-05",
+        "TWN-06",
+        "TWN-07",
+        "TWN-08",
+        "TWN-09",
+        "TWN-10"
+      ],
+      "conflicts": {
+        "TWN-02": {
+          "rules": [
+            "ENT-07",
+            "ENT-09",
+            "NCK-01",
+            "VOP-01",
+            "VOP-02",
+            "VOP-03",
+            "VOP-04"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Payment-Entry.md",
+              "text": "A retry of that order needs no new check. Every other order does, also one that corrects a refused order or pays the same person again."
+            }
+          ],
+          "why": "The second order needs a check of its own"
+        },
+        "TWN-05": {
+          "rules": [
+            "SCT-03",
+            "SCT-01"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Ordinary-Transfers.md",
+              "text": "The bank sends at once and never waits for a later batch of its own."
+            }
+          ],
+          "why": "An order whose checks have passed is sent at once"
+        },
+        "TWN-07": {
+          "rules": [
+            "SCT-04",
+            "SCT-21",
+            "SCT-18",
+            "CLR-05",
+            "REC-05",
+            "MSG-04"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Ordinary-Transfers.md",
+              "text": "The service proves that it rejected or cancelled the item before the settlement | Apply PRF-03. Check issuer, path, item, amount, reason and that nothing has settled. Then at once debit the payable and recredit deposit once"
+            }
+          ],
+          "why": "The arrival of a request proves no cancellation, so the item can still settle and the money be paid twice"
+        }
+      },
+      "traps": [
+        "TWN-04",
+        "TWN-06"
+      ]
+    }
+  }
+}

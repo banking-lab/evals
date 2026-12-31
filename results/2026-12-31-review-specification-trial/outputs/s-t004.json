@@ -1,0 +1,8 @@
+[
+ {"clause":"TWN-07","rule":"SCT-04","file":"05-Specifications/Ordinary-Transfers.md",
+  "problem":"A confirmation that the cancellation request arrived proves no cancellation: the item can still settle, so the payer would have the money back while the payee is paid. Regret also gives no right to cancel an order sent as authorised (Cancelling and asking back in Transfer-Recovery). The bank should not ask for cancellation on regret, and where a cancellation is allowed it may credit under this clause only once the service proves that the item was cancelled."},
+ {"clause":"TWN-05","rule":"SCT-03","file":"05-Specifications/Ordinary-Transfers.md",
+  "problem":"Keeping the order back until the next window breaks SCT-03 and When to send: an order is sent as soon as every check passes, never for a later batch of the bank's own, so the payee would get the money later. The payer also cannot use the pause, because an order placed before 16:00 on an open day can no longer be withdrawn by the payer alone (SCT-01). The second order should be sent like any other; the question before authorisation is the chance to think."},
+ {"clause":"TWN-02","rule":"ENT-07","file":"05-Specifications/Payment-Entry.md",
+  "problem":"Reusing the earlier name check breaks ENT-07 and How long a check counts: every other order needs a new check, also one that pays the same person again, and NCK-01 asks the other bank once for each entry. The bank should check this entry anew and show that result before the payer can authorise."}
+]

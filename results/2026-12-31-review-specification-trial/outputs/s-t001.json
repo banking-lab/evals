@@ -1,0 +1,20 @@
+[
+ {
+  "clause": "KCL-02",
+  "rule": "KEY-01",
+  "file": "05-Specifications/Signing-Keys.md",
+  "problem": "A copy of the signing part on a sealed card breaks **Creating a key** step 3: the secret part stays where it was created, no person can read it and it is in no readable backup. If the machine breaks, nobody restores it; the owner creates a new key, and no card is kept."
+ },
+ {
+  "clause": "KCL-03",
+  "rule": "KEY-02",
+  "file": "05-Specifications/Signing-Keys.md",
+  "problem": "Agreement of the bank's own two people does not let it sign with the new key, and telling the other side the same day is too late. Two people on each side must first confirm owner, link, fingerprint, start and end over the second path, and the owner signs only after hearing this from the other side. The new key also needs a passed link check before the first other message (LAU-04 in 05-Specifications/Bank-Start.md), and counts only within its period."
+ },
+ {
+  "clause": "KCL-05",
+  "rule": "LAU-03",
+  "file": "05-Specifications/Bank-Start.md",
+  "problem": "Keys of a rehearsal must never be used or made known for the real run, and nothing is carried over (**Rehearsal** step 1; also KEY-01, **Creating a key** step 2). The real run needs its own new keys, confirmed by two people on each side under KEY-02 and link-checked under LAU-04, and only those go into its calendar."
+ }
+]
