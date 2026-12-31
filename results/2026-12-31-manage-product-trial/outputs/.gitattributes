@@ -1,0 +1,2 @@
+# A diff marks an unchanged empty line with one space.
+*.diff -whitespace
