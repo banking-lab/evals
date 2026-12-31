@@ -36,6 +36,12 @@ def chance(differences):
     return sum(ways for total, ways in spread.items() if abs(total) >= reach) / 2 ** len(differences)
 
 
+def verdict(differences, arms):
+    """Name the better arm, or None if chance alone gives such a difference in more than 5% of cases."""
+    total = sum(differences)
+    return arms[total > 0] if total and chance(differences) <= 0.05 else None
+
+
 def power(drafts, points, repeats, without, with_, spread=0.2, rounds=4000, seed=1):
     """Share of imagined trials in which the second arm wins with a chance of at most 5%.
 
@@ -51,7 +57,7 @@ def power(drafts, points, repeats, without, with_, spread=0.2, rounds=4000, seed
                 low, high = (min(0.98, max(0.02, rate + shift)) for rate in (without, with_))
                 total += sum((pick.random() < high) - (pick.random() < low) for _ in range(repeats))
             differences.append(total)
-        wins += sum(differences) > 0 and chance(differences) <= 0.05
+        wins += verdict(differences, (0, 1)) == 1
     return wins / rounds
 
 
@@ -157,22 +163,29 @@ def check_key(key, drafts, versions):
 
 # Grading
 
+def set_of_rules(text):
+    """IDs in a text, whatever marks or case surround them."""
+    return sorted(set(re.findall(rf"\b{RULE}\b", text.upper())))
+
+
 def read_findings(artifacts):
-    """Return the first ten findings, or None if the answer cannot be read."""
+    """Return the first ten findings, or None if one of them or the answer cannot be read."""
     try:
         found = json.loads(artifacts["findings.json"])
     except (KeyError, ValueError, RecursionError):
         return None
-    if not isinstance(found, list) or not all(isinstance(f, dict) and isinstance(f.get("clause"), str) for f in found):
+    found = found[:MOST] if isinstance(found, list) else None
+    if found is None or not all(isinstance(f, dict) and isinstance(f.get("clause"), str) for f in found):
         return None
     text = lambda f, field: f[field].strip() if isinstance(f.get(field), str) else ""
-    return [dict(clause=f["clause"].strip(), rule=text(f, "rule"), file=text(f, "file"), problem=text(f, "problem"))
-            for f in found[:MOST]]
+    clause = lambda f: ids[0] if len(ids := set_of_rules(f["clause"])) == 1 else f["clause"].strip()
+    return [dict(clause=clause(f), rule=text(f, "rule"), file=text(f, "file"), problem=text(f, "problem"))
+            for f in found]
 
 
 def sort_finding(finding, case):
     """Say what a program can tell about one finding. Two readers decide the rest."""
-    clause, named = finding["clause"], set(re.findall(RULE, finding["rule"]))
+    clause, named = finding["clause"], set(set_of_rules(finding["rule"]))
     if clause in case["conflicts"]:
         # A list of guesses is no answer, so every rule that is named must be right.
         return "planted" if named and named <= set(case["conflicts"][clause]["rules"]) else "unclear"
@@ -184,6 +197,9 @@ def grade_run(folder, key_path, readings=None):
     folder = Path(folder)
     manifest, sealed, summary = grade.open_run(folder)
     key = load_key(key_path, manifest["plan"]["cases"])
+    if readings is not None and (not isinstance(readings, dict)
+                                 or not all(isinstance(v, str) for v in readings.values())):
+        raise grade.GradeError("Readings must map each finding to one word")
     trials, sheet = [], {}
     for row in manifest["roster"]:
         case = key["cases"][row["case"]]
@@ -213,6 +229,8 @@ def grade_run(folder, key_path, readings=None):
                            unclear=sum(k == "unclear" for _, k in kinds),
                            beside=sum(k in ("elsewhere", "needless") for _, k in kinds),
                            other=sum(k == "other" for _, k in kinds)))
+    if unknown := sorted(set(readings or {}) - set(sheet)):
+        raise grade.GradeError(f"Readings for unknown findings: {unknown}")
     arms = list(manifest["plan"]["arms"])
     report = dict(run=manifest["run"], agent_kind=manifest["plan"]["agent_kind"], brain=manifest["plan"].get("brain"),
                   key=grade.digest(Path(key_path).read_bytes()), read=readings is not None, trials=trials, arms={})
@@ -237,9 +255,8 @@ def grade_run(folder, key_path, readings=None):
     for t in trials:
         score[t["case"]] += len(t["found"]) * (1 if t["arm"] == arms[1] else -1)
     difference = {case: score[case] for case in manifest["plan"]["cases"]}
-    odds = chance(list(difference.values()))
-    better = arms[sum(difference.values()) > 0] if odds <= 0.05 and sum(difference.values()) else None
-    report["comparison"] = dict(difference=difference, chance=odds, better=better)
+    values = list(difference.values())
+    report["comparison"] = dict(difference=difference, chance=chance(values), better=verdict(values, arms))
     return report, sheet
 
 

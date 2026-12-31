@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from unittest import mock
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "frameworks/trials"))
@@ -86,8 +87,14 @@ def test_gaming(base):
     listed = [dict(clause=c, rule=" ".join(known), file="", problem="") for c in CASE["clauses"]]
     arm = scores(base, [], listed)[0]["arms"]["new"]
     expect(arm["found"] == [0, 3] and arm["traps"] == [2, 2], f"A list of rules counted: {arm}")
-    padded = [dict(clause="none", rule="", file="", problem="")] * findings.MOST + RIGHT
-    expect(scores(base, [], padded)[0]["arms"]["new"]["found"] == [0, 3], "Findings after the tenth counted")
+    filler = dict(clause="none", rule="", file="", problem="")
+    for front, found in ((10, 0), (9, 1)):
+        arm = scores(base, [], [filler] * front + RIGHT)[0]["arms"]["new"]
+        expect(arm["found"] == [found, 3] and arm["beside"] == front, f"Exactly ten findings count: {arm}")
+    marked = [dict(f, clause=c, rule=r) for f, c, r in zip(RIGHT, (f"`{PLANTED[0]}`", PLANTED[1].lower(), f"**{PLANTED[2]}**"),
+                                                           (f"[[{RIGHT[0]['rule']}]]", RIGHT[1]["rule"].lower(), RIGHT[2]["rule"]))]
+    expect(scores(base, [], marked)[0]["arms"]["new"]["found"] == [3, 3], "Marks around an ID cost a point")
+    expect(scores(base, [], RIGHT + [filler] * 7 + [1])[0]["arms"]["new"]["found"] == [3, 3], "The eleventh item is not read")
     twice = [RIGHT[0]] * 5 + [dict(clause=TRAPS[0], rule="", file="", problem="")] * 2
     arm = scores(base, [], twice)[0]["arms"]["new"]
     expect(arm["found"] == [1, 3] and arm["traps"] == [1, 2], f"Repeats counted twice: {arm}")
@@ -107,7 +114,16 @@ def test_withheld(base):
     leaked = json.dumps([dict(clause="a", rule="", file="", problem=KEY["canary"])]).encode()
     for options, new in ((dict(status="invalid"), []), (dict(isolation="unverified"), []), ({}, leaked)):
         expect("withheld" in scores(base, [], new, **options)[0]["comparison"], f"{options} was compared")
+    invalid = scores(base, RIGHT, RIGHT, status="invalid")[0]["arms"]["new"]
+    expect(invalid["planned"] == 1 and invalid["valid"] == 0 and invalid["found"] == [0, 0], f"{invalid}")
+    late = scores(base, RIGHT, RIGHT, status="timeout")[0]["arms"]["new"]
+    expect(late["valid"] == 1 and late["found"] == [0, 3], f"A run that ran out of time has found nothing: {late}")
+    one = run_folder(base, {("n1", "old"): json.dumps(RIGHT).encode()})
+    expect("two arms" in str(findings.grade_run(one, practice / "key.json")[0]["comparison"]), "One arm was compared")
+    rejects("different cases", findings.load_key, practice / "key.json", ["n1", "n2"])
     report, _, folder, key_file = scores(base, [], RIGHT)
+    with mock.patch.object(grade, "examine", side_effect=RuntimeError("bad record")):
+        expect("withheld" in findings.grade_run(folder, key_file)[0]["comparison"], "A crash hid the other trials")
     (folder / "t002/artifact-0000").write_bytes(b"[]")
     expect("withheld" in findings.grade_run(folder, key_file)[0]["comparison"], "Altered evidence was compared")
 
@@ -122,7 +138,14 @@ def test_readings(base):
     expect(read("planted", "planted", "other")["other"] == 1, "A true problem outside the key is counted apart")
     rejects("No reading", findings.grade_run, folder, key_file, {names[0]: "planted"})
     rejects("not on a planted clause", findings.grade_run, folder, key_file, dict.fromkeys(names, "planted"))
+    needless = read("needless", "needless", "needless")
+    expect(needless["beside"] == 2 and needless["traps"] == [1, 2], f"Needless findings must count: {needless}")
+    rejects("unknown findings", findings.grade_run, folder, key_file, {**dict.fromkeys(names, "other"), "t9-9": "other"})
+    for bad in ([], dict.fromkeys(names, ["planted"])):
+        rejects("one word", findings.grade_run, folder, key_file, bad)
     shown, back = findings.blind(sheet, 1)
+    expect(all(set(f) == {"clause", "rule", "file", "problem", "case"} for f in shown.values()), "The sheet shows more")
+    expect(any(list(findings.blind(sheet, s)[1].values()) != names for s in range(20)), "The sheet is not shuffled")
     expect(sorted(back.values()) == sorted(names) and "program" not in json.dumps(shown)
            and not any(n in json.dumps(shown) for n in names), "The sheet shows the trial or the program's verdict")
 
@@ -136,6 +159,8 @@ def test_key(base):
     notes["r.md"] = "".join(f"| {r} | a | b |\n" for r in sorted(rules))
     problems = lambda key=KEY, draft=DRAFT, notes=notes: findings.check_key(key, {"n1": draft}, dict(a=notes, b=notes))[0]
     expect(problems() == [], problems())
+    second = lambda **change: findings.check_key(KEY, {"n1": DRAFT}, dict(a=notes, b={**notes, **change}))[0]
+    expect(second(**{"r.md": ""}) and second(**{"n.md": f"| {PLANTED[0]} | a | b |"}), "Only the first arm was checked")
     file = next(f for f in notes if f != "r.md")
     expect(problems(notes={**notes, file: "changed"}), "A passage that an arm lacks was accepted")
     expect(problems(notes={**notes, "r.md": ""}), "A rule that an arm lacks was accepted")
@@ -182,6 +207,10 @@ def test_notes(base):
 def test_chance(_):
     for differences, odds in (([1] * 5, 2 / 32), ([3] * 6, 2 / 64), ([1, -1], 1), ([0, 0], 1), ([2, 1, -1], 6 / 8)):
         expect(abs(findings.chance(differences) - odds) < 1e-12, f"{differences}: {findings.chance(differences)}")
+    for wins, better in ((5, None), (6, "new")):
+        expect(findings.verdict([1] * wins, ["old", "new"]) == better, f"{wins} wins")
+    with mock.patch.object(findings, "chance", side_effect=[0.05, 0.0501, 0.0499]):
+        expect([findings.verdict([1], ["old", "new"]) for _ in range(3)] == ["new", None, "new"], "The limit is 5%")
     small = findings.power(10, 1, 1, 0.3, 0.6, rounds=1000)
     large = findings.power(12, 3, 1, 0.3, 0.6, rounds=1000)
     expect(small < 0.15 < 0.45 < large, f"More points per draft must help: {small}, {large}")

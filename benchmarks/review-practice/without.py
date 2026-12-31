@@ -15,8 +15,9 @@ g('update-index', '--force-remove', '.agents/skills/review-specification/SKILL.m
 edit('scripts/research.py', [('extract-business-rules review-specification analyze-gaps', 'extract-business-rules analyze-gaps')])
 edit('09-Research-Governance/Research-Methodology.md', [('[Review the specification](../.agents/skills/review-specification/SKILL.md) and [analyze gaps]', '[Analyze gaps]')])
 log = '09-Research-Governance/Harness-Findings.md'
-lines = [l for l in g('show', f'{base}:{log}').splitlines(True) if 'review-specification' in l]
-assert len(lines) == 5, len(lines)
+lines = [l for l in g('show', f'{base}:{log}').splitlines(True) if 'review-specification' in l or 'which approved rule already speaks about it' in l]
+assert len(lines) == 6, len(lines)
 edit(log, [(l, '') for l in lines])
+edit('09-Research-Governance/Lifecycle-Audit.md', [('Findings 5, 7 and 8 share a cause. The drafts were compared with each other, but nobody asked which approved rule already speaks about the same person or step. The approved text stays', 'Findings 5, 7 and 8: the approved text stays')])
 tree = g('write-tree').strip()
 print(g('commit-tree', tree, '-p', base, '-m', 'Evaluation only: without review-specification').strip())

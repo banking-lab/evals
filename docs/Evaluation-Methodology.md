@@ -46,4 +46,4 @@ Calculate this before you write cases. `python3 frameworks/trials/findings.py po
 | 10 cases with one yes or no each | 20 | 8% | 32% |
 | 12 drafts with three points each | 24 | 60% | 98% |
 
-The first row is what we had planned for manage-product. It would have missed most real improvements, even with harder cases. Several points in one draft cost no extra run. The draft stays the unit of comparison, because its points are not independent. The calculation assumes that points differ in difficulty and that nothing else ties the points of one draft together, so read it as an upper limit.
+The first row is what we had planned for manage-product. It would have missed most real improvements, even with harder cases. Several points in one draft cost no extra run. The draft stays the unit of comparison, because its points are not independent. The calculation assumes that points differ in difficulty and that nothing else ties the points of one draft together, so read it as a rough guide.
