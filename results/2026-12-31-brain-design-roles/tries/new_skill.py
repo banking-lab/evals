@@ -2,7 +2,7 @@
 import re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-COMMIT = "157fe04457d9703e3ff44666861792fc8c6f3e9f"; LOG = "07-Decisions/Decision-Log.md"
+COMMIT = subprocess.run(["git", "-C", sys.argv[1], "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip(); LOG = "07-Decisions/Decision-Log.md"
 def attempt(source, skill, what):
     with tempfile.TemporaryDirectory() as folder:
         R = Path(folder, "c"); subprocess.run(["git", "clone", "-qs", "--no-checkout", source, str(R)], check=True)

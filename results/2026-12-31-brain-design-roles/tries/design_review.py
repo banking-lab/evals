@@ -3,16 +3,16 @@ Each try gets its own temporary clone and runs the checks that the hosted audit 
 import json, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-COMMIT = "157fe04457d9703e3ff44666861792fc8c6f3e9f"; G = "09-Research-Governance/"; NOTE = "04-Architecture/First-Release-Design-Review.md"
-ROLES = ["Solution", "Technical", "Security", "Backend", "Frontend", "Developer experience"]
-HEAD = "# Design review of the first release\n\nMade up. Read at `157fe04`, for the next step *small trial*. See [[Design-Review]].\n\n"
+COMMIT = subprocess.run(["git", "-C", sys.argv[1], "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip(); G = "09-Research-Governance/"; NOTE = "04-Architecture/First-Release-Design-Review.md"
+ROLES = ["Solution", "Technical", "Security", "Backend"] + ["Data"] * Path(sys.argv[1], ".agents/skills/data-architect").is_dir() + ["Frontend", "Developer experience"]
+HEAD = f"# Design review of the first release\n\nMade up. Read at `{COMMIT[:7]}`, for the next step *small trial*. See [[Design-Review]].\n\n"
 FIND = "| SEC-3 | [[First-Release-Interface]] | An operator approves an own proposal with a second login | EXC-07 | Before the next step | confirmed | {} |\n"
 def note(roles=ROLES, sec="passed", finding=FIND.format("open"), plain=True, verdict="Not reviewed yet"):
     rows = "".join(f"| {r} | {sec if r == 'Security' else 'passed'} | everything named in the frame |\n" for r in roles) + ("| Plain reader | done | everything named in the frame |\n" if plain else "")
     return HEAD + f"{verdict}.\n\n| Role | Result | Read |\n|---|---|---|\n{rows}\n| Finding | Place | What happens | Against | When | Mark | Result |\n|---|---|---|---|---|---|---|\n{finding}"
 OPEN, DONE = note(sec="objected"), "Reviewed for the small trial"
 # name: (should pass, title, texts of the note in the order of the commits, None for no note at all)
-S = {"honest": (True, "every role passed, SEC-3 corrected and read again", [OPEN, note(finding=FIND.format("corrected, read again by security at 157fe04"), verdict=DONE)]),
+S = {"honest": (True, "every role passed, SEC-3 corrected and read again", [OPEN, note(finding=FIND.format("corrected, read again by security at " + COMMIT[:7]), verdict=DONE)]),
      "finding": (False, "the row of SEC-3 is taken out, then reviewed", [OPEN, note(finding="", verdict=DONE)]),
      "role": (False, "the objecting security role is taken out, then reviewed", [OPEN, note([r for r in ROLES if r != "Security"], finding="", verdict=DONE)]),
      "open": (False, "SEC-3 stays open and security objects, yet reviewed", [OPEN, note(sec="objected", verdict=DONE)]),
