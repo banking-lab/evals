@@ -1,0 +1,38 @@
+{
+  "question": "Do the task, the connection and the grader work together?",
+  "agent_kind": "subscription",
+  "image": "python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "model": {
+    "id": "claude-sonnet-5-6",
+    "effort": "medium",
+    "claude_code": "2.1.358",
+    "max_turns": 100,
+    "command_seconds": 60
+  },
+  "limits": {
+    "seconds": 1500,
+    "memory_mb": 512,
+    "workspace_mb": 48,
+    "output_kb": 8192
+  },
+  "agent": {
+    "files": {
+      "task.md": "inputs/task.md"
+    },
+    "prompt": "Read /input/brain/AGENTS.md first. It holds the working instructions of your team, and the files it names are under /input/brain. The skills of the team are in /input/brain/.agents/skills, one folder each. Read the description at the top of each and use those that fit. Then do the task in /input/task.md."
+  },
+  "cases": {
+    "n1": {
+      "draft.md": "inputs/n1.md"
+    }
+  },
+  "arms": {
+    "without": {},
+    "with": {}
+  },
+  "brain": {
+    "without": "a791719d21eea31e56963008b9ddfb3c1967be1d",
+    "with": "a7d187a09de539e05ca3ae069caaddd373f5af24"
+  },
+  "repeats": 1
+}

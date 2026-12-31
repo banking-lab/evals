@@ -11,4 +11,6 @@ Choose the behavior and failure mode using [methodology](../../../docs/Evaluatio
 
 Use [the small control set](../../../benchmarks/spec-review/cases.json) as a format example for exact labels only. Pair every defect with a clean counterpart. Change one fact at a time and assign unique IDs. Write expected observations from the source rule before seeing candidate output.
 
+For a trial with a model follow [Make a case hard but fair](../../../docs/Evaluation-Methodology.md#make-a-case-hard-but-fair), including its four checks before any run.
+
 Document how to stage the input without the target. Supply a runnable check for the new cases and run it explicitly. Existing controls only exercise spec-review. Report the benchmark path, control verdicts and remaining blind spots.
