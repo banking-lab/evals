@@ -2,7 +2,7 @@
 
 Date: 2026-12-31, started on 2026-12-30. The skill tells an agent how to keep the vision, releases, milestones and tasks of Brain in line. Before comparing, we asked whether `claude-sonnet-5-6` makes the mistakes that the skill is meant to prevent when it does not have the skill.
 
-**Result: too few mistakes to compare.** In eight cases without the skill, Sonnet made no clear key mistake. One case is borderline. The rule fixed beforehand asked for at least four, so the trial stopped after 10 of the 30 approved runs. This says nothing about how Sonnet works with the skill. It does say that these eight situations need no skill for Sonnet.
+**Result: too few mistakes to compare.** In eight cases without the skill, Sonnet made no clear key mistake. One case is borderline. The rule fixed beforehand asked for at least four, so the trial stopped after 10 of the 30 approved runs. This says nothing about how Sonnet works with the skill. It says that this key finds too few mistakes to measure a benefit.
 
 **Status of the cases: used.** Use them for regression checks only. They were hidden until all runs were graded. Every message, name and date in them is invented.
 
@@ -40,10 +40,10 @@ This part is our reading and was not tested. Brain's other notes already carry m
 
 ## How it was run and graded
 
-- The commit without the skill is `074bcfa280cdcf62e234efa7c62a19b97905c406`, built from `ca7baabc158c2932188bf10dbebf4ed390c67fe7`. It lacks the skill, the line in the main instructions that points to it, its name in a script and two entries about it in the findings log. That line also says what the owner decides.
+- The commit without the skill is `074bcfa280cdcf62e234efa7c62a19b97905c406`, built from `ca7baabc158c2932188bf10dbebf4ed390c67fe7`. It lacks the skill, the line in the main instructions that points to it, its name in a script and two entries about it in the findings log. That line also says what the owner decides. One sentence in the findings log still mentions a trial run of “the new product skill”. It names no method.
 - The rehearsals ran one other case once with and once without the skill. Both answers were sound. They are not counted.
 - An independent reviewer read the cases and the key before the first run. Seven points were corrected.
-- The evaluator and that reviewer graded all eight outputs. The evaluator wrote the grades down first, and the reviewer did not know them. They agree on seven cases. On p2 both call it borderline, the evaluator leaning to no mistake and the reviewer to a mistake. Either way the count stays under four.
+- The evaluator and that reviewer graded all eight outputs. Both are AI agents, and the evaluator started the second one. The evaluator wrote the grades down first, and the reviewer did not know them. They agree on seven cases. On p2 both call it borderline, the evaluator leaning to no mistake and the reviewer to a mistake. Either way the count stays under four.
 - All runs completed in the locked container. None was discarded or repeated.
 
 ## Limits

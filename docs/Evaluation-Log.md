@@ -4,8 +4,8 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
-| 2026-12-31 | [Trial of manage-product, 10 runs](#trial-of-manage-product-10-runs) | Yes | Stopped early, Sonnet made at most one of eight key mistakes without the skill, so the skill cannot show a benefit on such cases | None yet |
-| 2026-12-31 | [Brain PR 194](#brain-pr-194) | No | No way found for a stranger to change the pages, finished tasks stay closed, design work would be sorted wrongly, effect of the new skill text unmeasured | None yet |
+| 2026-12-31 | [Trial of manage-product, 10 runs](#trial-of-manage-product-10-runs) | Yes | Stopped early, Sonnet made at most one of eight key mistakes without the skill, too few to measure a benefit with this key | None yet |
+| 2026-12-31 | [Brain PR 194](#brain-pr-194) | No | No way found for a stranger to change the pages through the script, finished tasks stay closed, design work would be sorted wrongly, effect of the new skill text unmeasured | None yet |
 | 2026-12-30 | [Brain PR 168](#brain-pr-168) | No | Stops the ordinary ways to undo an approval and none of the last 90 changes, a new gap and old unmarked lines still get past it, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, four new small problems, effect unmeasured | None yet |
 | 2026-12-30 | [Brain PR 166](#brain-pr-166) | No | Corrected count is right and no approval was lost, some ways to hide or swap rules and some false alarms remain, no reason to revert | None yet |
@@ -75,9 +75,9 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-31. **Model run:** none.
 - **Compared:** [`ca7baabc158c2932188bf10dbebf4ed390c67fe7`](https://github.com/banking-lab/brain/commit/ca7baabc158c2932188bf10dbebf4ed390c67fe7), [brain PR 194](https://github.com/banking-lab/brain/pull/194), with [`9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867`](https://github.com/banking-lab/brain/commit/9f0c9d1cb95acbc0ce5fff2e81aa4dd96d30b867). Made-up issues, pull requests and queue changes, and a replay of the 81 past changes to the queue.
-- **Result:** no reason to revert. We found no way for a stranger's text to change the pages. A finished or removed task that comes back is refused, and no past change would have been.
+- **Result:** no reason to revert. We found no way for a stranger's text to change the pages through the script. On issues the script resets what somebody sets by hand, as Brain intends. A finished or removed task that comes back is refused, and no past change would have been.
 - **Limits:** one evaluator chose the tries after reading the code. Two merges at the same time were not tested. The effect of the new shift-left text on agents is not measured.
-- **Sent to Brain:** a pull request for the technical design is sorted as working method and gets no milestone, some closing links are doubled, the description of the skill does not name results for a person, and the skill has no way out without an independent reader.
+- **Sent to Brain:** a pull request for the technical design is sorted as working method and gets no milestone, a closing line as code or in a hidden comment counts as a link, the description of the skill does not name results for a person, and the last step of the skill does not say what to do without an independent reader.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-31-brain-pr-194/README.md).
 
