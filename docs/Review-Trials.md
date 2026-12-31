@@ -58,12 +58,12 @@ A fault counts only if all of this holds:
 5. Both passages already stood there when a named independent review of that text passed. The key names the review.
 6. Two independent readers, given the two passages without the audit, both see the conflict.
 
-Every fault and every note that passes is used, so nobody chooses. A conflict between two notes belongs to the note that the audit corrected, or to the first by name if it corrected both. A note that qualifies in both vaults is one case, in the later vault. The rehearsal uses a note without a qualifying fault.
+Nobody chooses among the faults and notes that pass. All are used, with two exceptions fixed here. If a note qualifies in both vaults, only its version with more qualifying faults is a case, or the later one if they are equal. If more than 12 notes qualify, a random draw fixed beforehand decides. A conflict between two notes counts once. It belongs to the note that the audit corrected, or to the first by name if it corrected both. The rehearsal uses a note without a qualifying fault.
 
 ### Prepare it, without the tested model
 
-1. **Count first.** Check the 41 rows against the six conditions before any other work. Part A needs at least 10 faults in at least 6 notes. With fewer, report that and stop or use the fallback.
-2. *Mark each fault for the skill.* The skill asks for a comparison with rules that are approved or have passed a review and stand in the decision log. It covers drafts only for facts and records that may no longer be trusted. The audits corrected drafts, so many faults may lie outside what the skill asks. The key says for each one which paragraph of the skill could help, or that none does.
+1. **Count first.** Check the 41 rows against the six conditions before any other work. Count the faults and notes that remain after these rules. Part A needs at least 10 faults in at least 6 notes. With fewer, report that and stop or use the fallback.
+2. *Mark each fault for the skill.* Its search for conflicting rules looks at rules that are approved or have passed a review and stand in the decision log. It includes drafts only for facts and records that may no longer be trusted. Other steps, such as following events in every order, can also find a conflict inside a draft. The audits corrected drafts, so many faults may lie outside what the skill asks. The key says for each one which paragraph of the skill could help, or that none does.
 3. *Task.* “Review this note before the owner reads it”, in the words of the first trial. It does not say that rules may disagree. It allows 20 findings instead of 10, because a long note can hold true faults that are not in the key.
 4. *Vaults.* Build a commit without the skill from each old vault, with the records that state the tested question removed. The present script fits only the newer commit.
 5. *Grader.* It now accepts ten findings, needs clause IDs and planted odd clauses, and reads one run. It has to match a passage in a note and join two runs. These changes need tests against guessing.
@@ -79,13 +79,13 @@ Part B would use the same notes, so no case, key or finding is published until p
 | Rehearsal, not counted | 1 |
 | One run for each qualifying note, without the skill | 6 to 12 |
 
-Ask the owner for at most 13 runs once the cases are ready. If more than 12 notes qualify, a random draw fixed beforehand decides. Report the faults found of all known ones, by note, and how many findings were needless. This is a count and not a comparison, so it needs no test of significance.
+Ask the owner for at most 13 runs once the cases are ready. Report the faults found of all known ones, by note, and how many findings were needless. This is a count and not a comparison, so it needs no test of significance.
 
 **Cost.** The runs of the first trial cost $0.32 to $0.50 each at list price and took under a minute. These notes are longer. As a guess, allow $1 for each run, so $13. On the subscription they are not billed.
 
 | Part A finds | What follows |
 |---|---|
-| More than half | A plain review finds most of what the earlier reviews missed. Suggest one as a routine step for long notes. No part B with Sonnet |
+| More than half | One plain review finds most of these known faults. If the needless findings are few enough to be worth reading, suggest such a review as a step to try for long notes. No part B with Sonnet |
 | Half or less | Room for improvement. Check the conditions for part B |
 
 ### Part B: with and without the skill
@@ -94,9 +94,11 @@ Ask for it only if all of this holds after part A:
 
 - at least 20 faults in at least 10 notes, of which at least half lie within what the skill asks
 - at least a 60% chance to show a rise of 30 points from the rate found in part A, calculated with the real number of faults in each note
-- no more than two runs of part A without readable findings
+- at most one run of part A without readable findings, and still half or less found when that run is left out
 
-With today's estimate of 10 to 16 faults the first condition fails. Later audits in Brain can add cases.
+The second condition is the stricter one. Twenty faults in ten notes reach it only if they are spread evenly, so expect to need more. Each note runs at most twice on each side. Fix the number of runs before asking.
+
+With today's estimate of 10 to 16 faults the first condition fails. Later audits in Brain can add cases. They must pass the same six conditions and run through part A first.
 
 The table is the best case, ten notes with two faults each:
 
