@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-31 | [Brain PRs 206, 197, 228, 235, 242 and 256](#brain-prs-206-197-228-235-242-and-256) | No | Each catches its main case and none needs a revert, PR 256 does all it claims, in PR 235 an objecting reader can be taken out of the table and the answer passes | None yet |
 | 2026-12-31 | [Brain PR 269 as merged](#brain-pr-269-as-merged) | No | Every new approval is now named when it is recorded, no way found to add one in silence, three of seven ordinary sentences still reopen a check | None needed |
 | 2026-12-31 | [Brain PR 269](#brain-pr-269) | No | Fixes for the approval findings work apart from one case, an approval that nobody gave stays unmentioned while its set does not count yet, checked before the merge | Two of three points fixed and one partly before the merge, rechecked |
 | 2026-12-31 | [Trial of review-specification, 6 runs](#trial-of-review-specification-6-runs) | Yes | Stopped early, Sonnet found all 12 planted contradictions without the skill, so these drafts cannot measure a benefit | None needed |
@@ -18,7 +19,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 | 2026-12-30 | [Brain PR 156](#brain-pr-156) | No | Count of approved rules is right, a shorter list raises it unnoticed, 101 further rules not shown | All taken up in PR 166, rechecked, some ways to hide a rule remain |
 | 2026-12-30 | [Brain PR 158 as merged](#brain-pr-158-as-merged) | No | Earlier findings mostly fixed, issues show what is open but not what is done or waits for the owner, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 164](#brain-pr-164) | No | Short count equals the full one, no hidden error found, report takes 6 instead of 166 seconds at an older commit | None needed |
-| 2026-12-30 | [Brain PR 154](#brain-pr-154) | No | Early review results refused also in a merge, key check misses several common formats before and after, no reason to revert | None yet |
+| 2026-12-30 | [Brain PR 154](#brain-pr-154) | No | Early review results refused also in a merge, key check misses several common formats before and after, no reason to revert | PR 206 finds 20 of the 25 kinds, rechecked |
 | 2026-12-30 | [Brain PR 159](#brain-pr-159) | No | Careful results keep real use blocked, no existing check is weaker, three gaps to close before the first pick | Two gaps closed and one mostly closed before merging, rechecked |
 | 2026-12-30 | [Brain PR 158](#brain-pr-158) | No | Issues follow the list of tasks, a quoted mark can close or overwrite a member's issue, no reason not to merge | Four of five fixed before merging, one with a rare rest, one kept as a known limit, rechecked |
 | 2026-12-30 | [Trial of ingest-directive, 18 runs](#trial-of-ingest-directive-18-runs) | Yes | No difference, Sonnet made no false decision on either side, the cases were too easy | None yet |
@@ -63,6 +64,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PRs 206, 197, 228, 235, 242 and 256
+
+- **Date:** 2026-12-31. **Model run:** none.
+- **Compared:** [`08fdbc132b8dadc8308f1696a97beba8372259b7`](https://github.com/banking-lab/brain/commit/08fdbc132b8dadc8308f1696a97beba8372259b7), which holds brain PRs [206](https://github.com/banking-lab/brain/pull/206), [197](https://github.com/banking-lab/brain/pull/197), [228](https://github.com/banking-lab/brain/pull/228), [235](https://github.com/banking-lab/brain/pull/235), [242](https://github.com/banking-lab/brain/pull/242) and [256](https://github.com/banking-lab/brain/pull/256), with their claims. The credential pattern also with [`7ee481fb6d3c7ca9a0ea44f0b0a6920e3254101e`](https://github.com/banking-lab/brain/commit/7ee481fb6d3c7ca9a0ea44f0b0a6920e3254101e), the commit before PR 206. Made-up inputs in throwaway clones, counts over the present notes and one real merge built again.
+- **Result:** no reason to revert. PR 256 judged 10 of 10 cases as claimed. PR 235 refused 11 false answers and let 7 pass, two of them limits that Brain names. PR 228 named 13 of 13 changed articles and 0 of 10 others. PR 206 finds 20 of our 25 earlier kinds of keys and loses none. The line list of PR 197 finds 4 of 25 sentences and lists 18% of all lines.
+- **Limits:** one evaluator chose the inputs after reading the code. Mostly the single check ran, not the whole delivery. In PR 235 an approval that passes still needs an independent review to count. Brain's unit tests were not run again and no source was opened.
+- **Sent to Brain:** a removed reader and a reader's commit that does not exist, the word list for money given back, one mention of a newer source that silences a whole note and a table that shrinks without a warning, `secret` and `token` as names of keys and a hosted check that does not read the history, answered and retired question numbers, and rows that say a rule is missing.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull requests above. [Full report with the scripts](../results/2026-12-31-brain-harness-changes/README.md).
 
 ## Trial of review-specification, 6 runs
 
@@ -213,7 +224,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. Early results are refused and honest work after a merge of main is accepted. The credential check finds random keys of the formats it knows, also behind a letter.
 - **Limits:** one evaluator chose the keys and records after reading the code. The list of formats is not complete.
 - **Sent to Brain:** a key of plain words is now missed behind seven escapes, both versions miss several common key formats and values in JSON or without quotes, and an early owner approval after an older faulty commit only gets a warning.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [PR 206](https://github.com/banking-lab/brain/pull/206) finds 20 of the 25 kinds that we named and the key of plain words behind an escape. [Rechecked](#brain-prs-206-197-228-235-242-and-256).
 - **Evidence:** the pull request above. [Full report](../results/2026-12-30-brain-pr-154/README.md).
 
 ## Brain PR 159

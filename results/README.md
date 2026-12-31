@@ -4,6 +4,7 @@ Each test has one folder here, named by date and test. The [evaluation log](../d
 
 | Date | Test | Cases |
 |---|---|---|
+| 2026-12-31 | [Six changes to Brain's checks, PRs 206, 197, 228, 235, 242 and 256](2026-12-31-brain-harness-changes/README.md) | In the scripts |
 | 2026-12-31 | [Brain PR 269 as merged](2026-12-31-brain-pr-269-merged/README.md) | In the scripts |
 | 2026-12-31 | [Brain PR 269, the fixes for our findings on approvals](2026-12-31-brain-pr-269/README.md) | In the scripts |
 | 2026-12-31 | [Brain PRs 196, 201, 220, 223 and 231, how approvals end and last](2026-12-31-brain-approvals/README.md) | In the scripts |
