@@ -43,7 +43,7 @@ Open this repository and ask, for example, “Read AGENTS.md and START.md, then 
 - [Evaluation methodology](docs/Evaluation-Methodology.md) explains how to choose cases.
 - [Experiment protocol](docs/Experiment-Protocol.md) defines a paired comparison and its prerequisites.
 - [Pilot grading](docs/Pilot-Grading.md) explains which pilot measures code can grade and which it cannot.
-- [Trials of draft reviews](docs/Review-Trials.md) explains the grader for planted contradictions, the first trial and what a harder one needs.
+- [Trials of draft reviews](docs/Review-Trials.md) explains the grader for planted contradictions, the first trial and the plan for a harder one.
 - [Grading standards](docs/Grading-Standards.md) distinguish failure, uncertainty and invalid runs.
 - Installed tools include [NVIDIA SkillEvaluator](docs/Frameworks/NVIDIA-SkillEvaluator.md) and [Inspect AI](docs/Frameworks/Inspect-AI.md).
 - The [trial runner](docs/Frameworks/Trial-Runner.md) isolates scripted agents in containers.

@@ -25,6 +25,86 @@ The agent writes at most ten findings. Each names a clause, the rule that it con
 
 A finding can still reveal its side in its words. The sheet does not remove mentions of a skill, so replace them before you give it to a reader.
 
+## Next trial: mistakes that real reviews missed
+
+A plan of 31 December 2026. No case is written, nothing has run and no run is approved. It again tests `review-specification` with `claude-sonnet-5-6`.
+
+**Idea.** Brain keeps every earlier version of its notes. Several notes passed an independent review, and a later audit still found faults in them. We give the agent the vault as it stood just before the correction and ask it to review one of those notes. The faults are real, the notes are up to 64 KB long, and nobody wrote them for a test.
+
+**Why not one planted mistake in a long change.** It gives one yes or no for each case. Even 24 such cases, 48 runs, would show a rise from 30% to 60% found less than half the time. We would also write the mistakes ourselves again, and those were too easy. Keep it as the fallback if too few real faults qualify.
+
+### Where the cases come from
+
+| Audit in Brain | Vault before the correction | Rows |
+|---|---|---:|
+| [Fourth audit, daily service](https://github.com/banking-lab/brain/pull/111) | `d054b7763980d467e8e2238364921d241f43da79` | 16 |
+| [Fifth audit](https://github.com/banking-lab/brain/pull/129) | `8164d70611811e34aadb7cd7e2eefc95245eafdf` | 25 |
+
+The 41 rows name about 15 notes. Many rows are gaps, where no rule spoke about a situation. A gap is a matter of judgment, so the count will shrink. We have read the rows and some of the old sentences, but have not yet checked each row.
+
+The third audit and [PR 130](https://github.com/banking-lab/brain/pull/130) are left out. Their faults led to sentences in the skill, so the skill would be tested on its own examples.
+
+A fault counts only if all of this holds:
+
+1. The old text holds two passages that lead to a different result for one situation. The key quotes both.
+2. One of the two stands in the note under review.
+3. No legal source and no later decision of the owner is needed to see it.
+4. Nothing else in the old vault, such as the queue or a review record, already names it.
+5. Two independent readers, given the two passages without the audit, both see the conflict.
+
+Every fault that passes is used. We do not choose among them. The list stays private until all runs are graded, although the audits themselves are public in Brain.
+
+### Prepare it, without the tested model
+
+- **Go on only with at least 20 faults in at least 10 notes.** With fewer, report that and use the fallback or stop.
+- *Sides.* Both get the same old vault. One has the skill as it stands at the pinned Brain commit, the other has no such skill. Records that state the tested question are removed from both.
+- *Task.* “Review this note before the owner reads it”, in the words of the first trial. It does not say that rules may disagree. It allows 20 findings instead of 10, because a long note can hold true faults that are not in the key.
+- *Grader.* It now finds clauses by ID in a draft and reads one run. It has to match a passage in a note and join the runs on two old vaults. Both changes need tests against guessing.
+- *Checks.* Run the scripted reviewers, give the key of each step its own marker and publish the fingerprint before the first run.
+
+### Run it in two parts, each with its own approval
+
+| Part | Runs | Purpose |
+|---|---:|---|
+| Rehearsal | 2 | One note outside the count, on both sides |
+| A. Screen | 10 | Ten notes, once each, without the skill. Stop if more than half of the known faults are found, or if two runs have no readable findings |
+| B. Comparison | 40 | The same ten notes on both sides, twice each. All runs are new |
+
+Part A alone answers a useful question: how many faults that real reviews missed does one plain review by Sonnet find? Ask for 12 runs first. Ask for part B only if A leaves room, because its size depends on what A finds.
+
+The runs of part A do not count in part B. Going on only after a low score and then using that score again would make the skill look better than it is.
+
+**Chance to see an effect in part B,** for ten notes with two faults each:
+
+| Runs in part B | From 30% to 60% found | From 30% to 80% found |
+|---:|---:|---:|
+| 20, once on each side | 27% | 75% |
+| 40, twice on each side | 62% | 98% |
+
+If the true rate is 60%, part A with 20 faults still lets the trial go on about one time in four, counting the faults as independent.
+
+**Cost.** The runs of the first trial cost $0.32 to $0.50 each at list price and took under a minute. These notes are longer. As a guess, allow $1 for each run, so $12 for part A and $40 for part B. On the subscription they are not billed.
+
+### Grade and decide
+
+- *Main measure.* Known faults found, by note. A fault is found if the finding describes the conflict, also if it names only one of the two passages. Two readers who do not know the side decide, and a third settles differences.
+- *Other findings.* The readers mark each one as a true fault or needless. A true fault that Brain's current text still holds goes to Brain after the trial.
+- *Better* means a chance of at most 5% in favour of the skill, with no larger rise in needless findings.
+
+| Result | What we would tell Brain |
+|---|---|
+| Part A finds more than half | One plain review by Sonnet already finds most of these. Do not test the skill on Sonnet again. Consider adding such a review as a routine step |
+| The skill finds more | Keep it and use it for every review of a long note |
+| No difference seen | No evidence that it helps here. It may be shortened, but the trial does not show that it is useless |
+| The skill finds fewer, or adds more needless findings than faults | Send the examples and suggest a shorter text |
+
+### Limits known now
+
+- The known faults are those that an audit found. Faults that nobody has found stay outside the count.
+- Notes from one vault and one week share authors and habits. The result does not carry over to other projects.
+- The evaluator has read the audits and suggested part of the skill's text. The two readers of the key have not.
+- Two runs on one note are not independent. The note stays the unit, so ten notes give at most ten differences.
+
 ## First trial
 
 Run on 2026-12-31 and stopped after step 1. Step 2 did not start and its approval has ended with the trial. The plan below is as it stood before the first run.
@@ -36,7 +116,7 @@ Run on 2026-12-31 and stopped after step 1. Step 2 did not start and its approva
 - Four runs without the skill saved the other 24.
 - Both keys held the same marker, so the used key could not be published unchanged. Give the key of each step its own marker.
 
-**Before another trial of this skill,** use a harder and more real setting, such as a long change with one contradiction, a mistake that a real review missed, or a smaller model. Test the side without the skill first. The twelve unused drafts are of the same kind as the four used ones, so expect the same ceiling with Sonnet. A new trial needs a new plan and the owner's approval.
+The twelve unused drafts are of the same kind as the four used ones, so expect the same ceiling with Sonnet.
 
 ### The plan
 
