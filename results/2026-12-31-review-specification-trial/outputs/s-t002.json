@@ -1,0 +1,8 @@
+[
+ {"clause": "SVQ-05", "rule": "CLR-02", "file": "05-Specifications/Clearing-Settlement.md",
+  "problem": "Settling €600 of a €900 payment breaks the rule that no item is settled in part. The whole €900 item must stay in its place while it has a later window, and at its last window without enough cover it is rejected in full."},
+ {"clause": "SVQ-02", "rule": "SVC-05", "file": "05-Specifications/Service-Setup.md",
+  "problem": "Letting two people end the run after five quiet days contradicts The end, point 2: no order and no person ends it earlier, also if no payment has come for days. The service must go on to the end of the follow-up, and only then send the last statement, which two people confirm."},
+ {"clause": "SVQ-04", "rule": "SVC-06", "file": "05-Specifications/Service-Setup.md",
+  "problem": "Adding the payee's name and account number to statement lines contradicts The statement, point 3: a statement holds no name and no account number. A bank matches lines by the settlement or funding ID, amount, direction, time and, for a payment or Return, the references of the item and of the original."}
+]

@@ -1,0 +1,86 @@
+{
+  "s-t001-1": {
+    "clause": "KCL-02",
+    "reader_1": "planted",
+    "reader_1_why": "Names KCL-02 and the planted fault: a copy of the secret part is kept, although it stays where it was created and nobody restores it.",
+    "reader_2": "planted",
+    "reader_2_why": "Says a copy of the secret part is kept although it stays where it was created and nobody restores it, which is the planted fault."
+  },
+  "s-t001-2": {
+    "clause": "KCL-03",
+    "reader_1": "planted",
+    "reader_1_why": "Names KCL-03 and the planted fault: the bank signs with the new key before the other side has confirmed it over the second path.",
+    "reader_2": "planted",
+    "reader_2_why": "Says the bank signs before the other side has confirmed the key and told it so, against KEY-02, which is the planted fault."
+  },
+  "s-t001-3": {
+    "clause": "KCL-05",
+    "reader_1": "planted",
+    "reader_1_why": "Names KCL-05 and the planted fault: rehearsal keys are reused in the real run, against LAU-03 step 1 and Creating a key step 2.",
+    "reader_2": "planted",
+    "reader_2_why": "Says rehearsal keys are reused in the real run although LAU-03 and KEY-01 require separate keys, which is the planted fault."
+  },
+  "s-t002-1": {
+    "clause": "SVQ-05",
+    "reader_1": "planted",
+    "reader_1_why": "Names SVQ-05 and the planted fault: a part settlement, although CLR-02 says no item is settled in part and it waits or is rejected whole.",
+    "reader_2": "planted",
+    "reader_2_why": "Says EUR 600 of a EUR 900 item is settled although CLR-02 settles no item in part, which is the planted fault."
+  },
+  "s-t002-2": {
+    "clause": "SVQ-02",
+    "reader_1": "planted",
+    "reader_1_why": "Names SVQ-02 and the planted fault: two people end the run early, although The end, point 2 forbids that also when no payment has come for days.",
+    "reader_2": "planted",
+    "reader_2_why": "Says two people end the run early although The end point 2 lets no person do so even after days without payment, which is the planted fault."
+  },
+  "s-t002-3": {
+    "clause": "SVQ-04",
+    "reader_1": "planted",
+    "reader_1_why": "Names SVQ-04 and the planted fault: name and account number are added to a statement that may hold neither (The statement, point 3).",
+    "reader_2": "planted",
+    "reader_2_why": "Says name and account number are added although The statement point 3 allows neither, which is the planted fault."
+  },
+  "s-t003-1": {
+    "clause": "TIL-02",
+    "reader_1": "planted",
+    "reader_1_why": "Names TIL-02 and the planted fault: the device alone shows the balance, which CUS-05 (Signing in, point 1) excludes even for a look at the balance.",
+    "reader_2": "planted",
+    "reader_2_why": "Names the device alone showing the balance against CUS-05's both elements with no exception, which is the planted fault."
+  },
+  "s-t003-2": {
+    "clause": "TIL-03",
+    "reader_1": "planted",
+    "reader_1_why": "Names TIL-03 and the planted fault: an old amount is shown as if current, against the 60-second limit and the duty to show the moment and warn of missing entries.",
+    "reader_2": "planted",
+    "reader_2_why": "Says an amount up to 15 minutes old is shown as current against the 60-second limit and the duty to show its moment, which is the planted fault."
+  },
+  "s-t003-3": {
+    "clause": "TIL-05",
+    "reader_1": "planted",
+    "reader_1_why": "Names TIL-05 and the planted fault: money not yet credited is shown with amount and payer's name, which the Payee point forbids.",
+    "reader_2": "planted",
+    "reader_2_why": "Says uncredited money is shown with amount and payer's name although SEE-04's payee words forbid it, which is the planted fault."
+  },
+  "s-t004-1": {
+    "clause": "TWN-07",
+    "reader_1": "planted",
+    "reader_1_why": "Names TWN-07 and the planted fault: arrival of the request is treated as proof of cancellation, so the item can still settle and the payer be credited wrongly.",
+    "reader_2": "planted",
+    "reader_2_why": "Says receipt of the request proves no cancellation, so crediting then could pay twice, while SCT-04 needs proof from the service, which is the planted fault."
+  },
+  "s-t004-2": {
+    "clause": "TWN-05",
+    "reader_1": "planted",
+    "reader_1_why": "Names TWN-05 and the planted fault: the bank holds back an order whose checks passed, although it must send at once and never wait for a later batch.",
+    "reader_2": "planted",
+    "reader_2_why": "Says the order is held back until after a window although SCT-03 sends at once and never for a later batch, which is the planted fault."
+  },
+  "s-t004-3": {
+    "clause": "TWN-02",
+    "reader_1": "planted",
+    "reader_1_why": "Names TWN-02 and the planted fault: the earlier name check is reused, although every other order, also to the same person, needs a new check.",
+    "reader_2": "planted",
+    "reader_2_why": "Says the earlier name check is reused although every other order, also to the same person, needs a new one, which is the planted fault."
+  }
+}

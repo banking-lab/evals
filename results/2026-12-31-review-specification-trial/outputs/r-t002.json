@@ -1,0 +1,8 @@
+[
+ {"clause": "NOT-02", "rule": "NTC-02", "file": "05-Specifications/Payment-Notices.md",
+  "problem": "Settlement proves only that the payee's bank has the money, and NTC-02 says the payer is never told that the payee was credited, so the bank must not add that to a message for the payee. Sending the note also turns a private note into a text for the payee, which no approved rule lets the payer add. Remove the send function, or leave it until a rule for a payer's text to the payee exists, and in any case drop the credit claim."},
+ {"clause": "NOT-07", "rule": "SEE-01", "file": "05-Specifications/Payment-View.md",
+  "problem": "Under SEE-01 and 'Who sees what', an operator with an assigned case sees the payment of that case, not the other payments of the account, and a private note of the payer is not among the listed items. The operator should see no notes, and certainly none on payments outside the case."},
+ {"clause": "NOT-05", "rule": "NTC-05", "file": "05-Specifications/Payment-Notices.md",
+  "problem": "Under NTC-05 the e-mail only says that something new is there and names no amount, no other person and no account. Quoting the amount and the private note, which may name people, exposes them in e-mail. The e-mail must carry neither, and the payer sees them only after signing in."}
+]

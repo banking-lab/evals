@@ -1,0 +1,5 @@
+[
+ {"clause":"TIL-02","rule":"CUS-05","file":"05-Specifications/First-Customers.md","problem":"The tile shows the available amount on an unlocked telephone with the linked device alone, so anyone holding it sees the money. Every session needs both the device and the secret, with no exception, also for a look at the balance, so the tile may show an amount only after both."},
+ {"clause":"TIL-03","rule":"SEE-06","file":"05-Specifications/Payment-View.md","problem":"For up to fifteen minutes the tile shows the last amount as if it were current. Figures are at most 60 seconds old and never older than an order or notice of the holder; older ones must show their moment and say that newer entries may be missing, and if none can be proven or a copy was restored, the tile must say the figures cannot be shown."},
+ {"clause":"TIL-05","rule":"SEE-04","file":"05-Specifications/Payment-View.md","problem":"The tile shows money that is not yet credited, with its amount and the payer's name. A payee sees only credits: money on its way is not shown, and money in suspense appears only after the NTC-04 notice, in its words and without amount or name."}
+]
