@@ -4,6 +4,7 @@ Each test has one folder here, named by date and test. The [evaluation log](../d
 
 | Date | Test | Cases |
 |---|---|---|
+| 2026-12-31 | [Brain PR 269 as merged](2026-12-31-brain-pr-269-merged/README.md) | In the scripts |
 | 2026-12-31 | [Brain PR 269, the fixes for our findings on approvals](2026-12-31-brain-pr-269/README.md) | In the scripts |
 | 2026-12-31 | [Brain PRs 196, 201, 220, 223 and 231, how approvals end and last](2026-12-31-brain-approvals/README.md) | In the scripts |
 | 2026-12-31 | [Trial of the skill review-specification, stopped after 6 runs](2026-12-31-review-specification-trial/README.md) | Step 1 used, step 2 hidden |
