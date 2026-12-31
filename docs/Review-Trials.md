@@ -27,7 +27,7 @@ A finding can still reveal its side in its words. The sheet does not remove ment
 
 ## Next trial: mistakes that real reviews missed
 
-A plan of 31 December 2026. No case is written, nothing has run and no run is approved. It uses `claude-sonnet-5-6` again.
+A plan of 31 December 2026. **On hold: [9 known faults qualify and part A needs 10](#the-count-of-31-december-2026).** Nothing has run and no run is approved. It would use `claude-sonnet-5-6` again.
 
 **Idea.** Brain keeps every earlier version of its notes. Some notes passed an independent review, and a later audit still found faults in them. We give the agent the vault as it stood just before the correction and ask it to review one of those notes. The faults are real, the notes are up to 64 KB long, and nobody wrote them for a test.
 
@@ -45,7 +45,7 @@ A plan of 31 December 2026. No case is written, nothing has run and no run is ap
 | [Fourth audit, daily service](https://github.com/banking-lab/brain/pull/111) | `d054b7763980d467e8e2238364921d241f43da79` | 16 |
 | [Fifth audit](https://github.com/banking-lab/brain/pull/129) | `8164d70611811e34aadb7cd7e2eefc95245eafdf` | 25 |
 
-The rows name about 15 notes. Many rows describe a missing rule, which is a matter of judgment, and do not count. The reviewer of this plan estimates that 10 to 16 of the 41 rows qualify. Nobody has checked them one by one.
+The rows name about 15 notes. Many rows describe a missing rule, which is a matter of judgment, and do not count. The reviewer of this plan estimated that 10 to 16 of the 41 rows qualify. The count below found 8.
 
 The third audit and [PR 130](https://github.com/banking-lab/brain/pull/130) are left out. Their faults led to sentences in the skill, so the skill would be tested on its own examples.
 
@@ -59,6 +59,24 @@ A fault counts only if all of this holds:
 6. Two independent readers, given the two passages without the audit, both see the conflict.
 
 Nobody chooses among the faults and notes that pass. All are used, with two exceptions fixed here. If a note qualifies in both vaults, only its version with more qualifying faults is a case, or the later one if they are equal. If more than 12 notes qualify, a random draw fixed beforehand decides. A conflict between two notes counts once. It belongs to the note that the audit corrected, or to the first by name if it corrected both. The rehearsal uses a note without a qualifying fault.
+
+### The count of 31 December 2026
+
+After the two audits gave 8, we added a third source under the same six conditions. It is the recheck of the third audit in [brain PR 107](https://github.com/banking-lab/brain/pull/107), with the vault at `f4c8237e014549c909a0357810927ffce9f91d5f`. No model had been tried on any case.
+
+| Source | Rows | Possible conflicts | Both readers see a conflict |
+|---|---:|---:|---:|
+| Fourth audit | 16 | 2 | 2 |
+| Fifth audit | 25 | 13 | 6 |
+| Recheck of the third audit | 27 | 6 | 1 |
+| Together | 68 | 21 | 9 |
+
+- *First pass.* The evaluator read each row against the old text and kept those with two passages that might disagree. This pass was not checked by a second reader, so it can have dropped a usable row. Four rows of the fifth audit dropped out because the queue already named them.
+- *Readers.* Two AI readers judged each pair separately. The first two judged the pairs of the fourth and fifth audit, two others those of the recheck. They saw a situation, the two passages and the old vault, not the audit. Eight harmless pairs were mixed in, and all four readers cleared every harmless pair they saw. On one further pair of the recheck the readers disagree, so it does not count.
+- *Result.* 9 faults in 8 notes. Part A needs at least 10 faults in at least 6 notes, so it is not asked for. Condition 5, a named review that passed both passages, is not yet proved for each of the 9. That can only lower the number.
+- *What it says about the skill.* Most of what these audits found is a missing rule or a wording, and few rows are two rules that disagree. The part of the skill that searches for conflicting rules aims at the smaller group. This is a reading of one evaluator and no measurement of the skill.
+
+The list of the 9 stays private, so that it can still be used. **Take the plan up again** when a new audit in Brain adds faults, and count them under the same conditions. Do not lower the limit of 10 to fit the number.
 
 ### Prepare it, without the tested model
 
@@ -98,7 +116,7 @@ Ask for it only if all of this holds after part A:
 
 The second condition is the stricter one. Twenty faults in ten notes reach it only if they are spread evenly, so expect to need more. Each note runs at most twice on each side. Fix the number of runs before asking.
 
-With today's estimate of 10 to 16 faults the first condition fails. Later audits in Brain can add cases. They must pass the same six conditions and run through part A first.
+With 9 faults the first condition fails. Later audits in Brain can add cases. They must pass the same six conditions and run through part A first.
 
 The table is the best case, ten notes with two faults each:
 
