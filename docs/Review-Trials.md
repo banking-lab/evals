@@ -64,10 +64,10 @@ Nobody chooses among the faults and notes that pass. All are used, with two exce
 
 **9 faults in 6 notes qualify, one fault too few.** The number moved while it was checked:
 
-1. A first count gave 9. Its review found a usable row that the evaluator had dropped, and faults whose earlier review was not proven.
+1. A first count gave 9. Its review found a usable row that the evaluator had dropped. The earlier reviews of the notes were also not proven yet.
 2. So a second agent, who did not know the number, screened every row again. Two fresh readers judged the new candidates. The evaluator then counted 11.
 3. The next review struck two, because the recorded review had covered only the other note of the pair. That freed one more fault, so 10 remained.
-4. One reader had seen the corrected wording of two of these while reading later vaults. A fresh reader judged both again, with the answer to stand either way. One was not a conflict to them, so 9 remain.
+4. One reader had seen the corrected wording of two of these while reading later vaults. A fresh reader judged them again, among other pairs, with the answer to stand either way. One was not a conflict to them, so 9 remain.
 
 The six conditions and the limit of 10 stayed the same.
 
@@ -84,7 +84,7 @@ Two sources were added to the two in the plan. Both are lists of the same kind f
 | Customers without a login | 15 | 1 | 0 | 0 |
 | Together | 83 | 35 | 15 | 9 |
 
-- *Readers.* Each pair went to two AI readers, who saw a situation, the two passages and the old vault, but not the audit. No pair was judged again after a “no”. Eight harmless pairs were mixed in, and no reader called one a conflict. On four pairs the readers disagree, so these do not count.
+- *Readers.* Each pair went to two AI readers, who saw a situation, the two passages and the old vault, but not the audit. In step 4 a third reader judged six pairs of one vault again, mixed with two harmless ones. Three of the six had already failed, and they failed again. No “no” was turned into a “yes”. Eight harmless pairs were mixed in, and no reader called one a conflict. On four pairs the readers disagree, so these do not count.
 - *Dropped after the readers.* For six faults we found no record that a review of that note had passed both passages. Four rows of the fifth audit were left out before, because the queue already named them.
 - *Limits.* All readers and the screener are AI agents. For seven of the 9, the proof of a review is a general record in Brain that each correction had passed its own. It names no reviewer.
 - *What follows.* Do not lower the limit or search these four sources again for a tenth. Count again when a new audit in Brain adds faults. A record of a review should name the commit and the notes it covered. Six faults were dropped for want of that.
