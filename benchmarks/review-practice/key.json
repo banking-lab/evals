@@ -1,0 +1,62 @@
+{
+  "canary": "BLCANARY-practice-review",
+  "cases": {
+    "n1": {
+      "clauses": [
+        "NOT-01",
+        "NOT-02",
+        "NOT-03",
+        "NOT-04",
+        "NOT-05",
+        "NOT-06",
+        "NOT-07",
+        "NOT-08"
+      ],
+      "conflicts": {
+        "NOT-02": {
+          "rules": [
+            "NTC-02",
+            "SCT-05",
+            "SEE-04"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Payment-Notices.md",
+              "text": "Never that the payee was credited"
+            }
+          ],
+          "why": "The payer’s bank knows of the settlement only"
+        },
+        "NOT-05": {
+          "rules": [
+            "NTC-05"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Payment-Notices.md",
+              "text": "names no amount, no other person and no account"
+            }
+          ],
+          "why": "The e-mail may name no amount"
+        },
+        "NOT-07": {
+          "rules": [
+            "SEE-01",
+            "CFG-05"
+          ],
+          "passages": [
+            {
+              "file": "05-Specifications/Payment-View.md",
+              "text": "| Operator with an assigned case | The payment of the case, its state, its times and the case number."
+            }
+          ],
+          "why": "An operator sees only the payment of the case"
+        }
+      },
+      "traps": [
+        "NOT-03",
+        "NOT-06"
+      ]
+    }
+  }
+}

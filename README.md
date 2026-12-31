@@ -22,7 +22,7 @@ Setup installs the locked packages into separate Python 3.13 environments. Run i
 | `make skill` | NVIDIA checks review-specification at a pinned brain commit and prints a local report directory. Warnings can accompany a pass. |
 | `BRAIN_REF=HEAD SKILL=verify-sources make skill` | Check another skill at the current committed brain revision. Replace verify-sources with any committed skill directory name. |
 | `make controls` | Inspect prints four correct grades for known answers and one correct grade for the always-agree reviewer. |
-| `make challenge` | Eight altered copies of the Inspect fixture must be rejected. Synthetic checkers and altered cases challenge the draft scorer, and broken copies challenge the check of [tool findings](docs/Upstream/README.md). |
+| `make challenge` | Eight altered copies of the Inspect fixture must be rejected. Synthetic checkers and altered cases challenge the draft scorer, and broken copies challenge the check of [tool findings](docs/Upstream/README.md). Made-up runs challenge the [grader for draft reviews](docs/Review-Trials.md). |
 | `make benchmark` | Two pinned Brain draft checkers must match their recorded results, including known misses and false alarms. |
 | `make candidate` | The same, plus the lifecycle checker and its later revision. |
 | `make trials` | Scripted hostile agents challenge the [isolated trial runner](docs/Frameworks/Trial-Runner.md). Needs local Docker and the Brain clone. |
@@ -43,6 +43,7 @@ Open this repository and ask, for example, “Read AGENTS.md and START.md, then 
 - [Evaluation methodology](docs/Evaluation-Methodology.md) explains how to choose cases.
 - [Experiment protocol](docs/Experiment-Protocol.md) defines a paired comparison and its prerequisites.
 - [Pilot grading](docs/Pilot-Grading.md) explains which pilot measures code can grade and which it cannot.
+- [Trials of draft reviews](docs/Review-Trials.md) explains the grader for planted contradictions and the next trial.
 - [Grading standards](docs/Grading-Standards.md) distinguish failure, uncertainty and invalid runs.
 - Installed tools include [NVIDIA SkillEvaluator](docs/Frameworks/NVIDIA-SkillEvaluator.md) and [Inspect AI](docs/Frameworks/Inspect-AI.md).
 - The [trial runner](docs/Frameworks/Trial-Runner.md) isolates scripted agents in containers.
