@@ -71,7 +71,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-31. **Model run:** none.
 - **Compared:** [`aebe45f5746a5f7b6bc3ef80ab5b0d3905142226`](https://github.com/banking-lab/brain/commit/aebe45f5746a5f7b6bc3ef80ab5b0d3905142226), [brain PR 296](https://github.com/banking-lab/brain/pull/296) with a data architect and the principles DP1 to DP13, against its claims and against our findings on PR 293.
-- **Result:** no reason to revert. Three overlaps without harm. The text tells each called role to go through every principle. Three of three false records about the principles and four of four changed lists of principles pass Brain's checks without a warning. In six kinds of change the table leaves out a role that a principle names as its judge and that matters by our reading. Every finding on PR 293 still holds, and the exemption of PR 283 still lets no gap escape.
+- **Result:** no reason to revert. The data architect overlaps in at least four places without harm. The text tells each called role to go through every principle. Three of three false records about the principles and four of four changed lists of principles pass Brain's checks without a warning. In six kinds of later change the table alone leaves out a role that a principle names as its judge and that matters by our reading. Every finding on PR 293 still holds, and the exemption of PR 283 still lets no gap escape.
 - **Limits:** one evaluator chose the inputs after reading the change. Overlaps and gaps come from reading. Whether the principles are read rightly was not checked.
 - **Sent to Brain:** nothing yet. The findings wait for the owner's yes, together with those on PRs 293 and 283.
 - **Brain's answer:** none yet.
