@@ -4,8 +4,9 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-31 | [Brain PR 269](#brain-pr-269) | No | Fixes for the approval findings work apart from one case, an approval that nobody gave stays unmentioned while its set does not count yet, checked before the merge | None yet |
 | 2026-12-31 | [Trial of review-specification, 6 runs](#trial-of-review-specification-6-runs) | Yes | Stopped early, Sonnet found all 12 planted contradictions without the skill, so these drafts cannot measure a benefit | None needed |
-| 2026-12-31 | [Brain PRs 196, 201, 220, 223 and 231](#brain-prs-196-201-220-223-and-231) | No | Earlier gaps in the protection of approvals closed or answered, a changed source ends approvals, but 131 of 131 still fall to 6 on 28 January 2027 unless 16 sources are checked, and a recorded change can be taken back in silence | None yet |
+| 2026-12-31 | [Brain PRs 196, 201, 220, 223 and 231](#brain-prs-196-201-220-223-and-231) | No | Earlier gaps in the protection of approvals closed or answered, a changed source ends approvals, but 131 of 131 still fall to 6 on 28 January 2027 unless 16 sources are checked, and a recorded change can be taken back in silence | All taken up in PR 269, rechecked before its merge, one case left |
 | 2026-12-31 | [Trial of manage-product, 10 runs](#trial-of-manage-product-10-runs) | Yes | Stopped early, Sonnet made at most one of eight key mistakes without the skill, too few to measure a benefit with this key | A recorded check of a source now keeps approvals valid, the drop remains until somebody checks them |
 | 2026-12-31 | [Brain PR 194](#brain-pr-194) | No | No way found for a stranger to change the pages through the script, finished tasks stay closed, design work would be sorted wrongly, effect of the new skill text unmeasured | None yet |
 | 2026-12-30 | [Brain PR 168](#brain-pr-168) | No | Stops the ordinary ways to undo an approval and none of the last 90 changes, a new gap and old unmarked lines still get past it, no reason to revert | Four of six points fixed or mostly fixed and one answered in PR 220, spacing unchanged, rechecked |
@@ -73,6 +74,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Brain's answer:** none needed.
 - **Evidence:** [full report with the used drafts, their key and the outputs](../results/2026-12-31-review-specification-trial/README.md). The twelve drafts of step 2 are kept privately.
 
+## Brain PR 269
+
+- **Date:** 2026-12-31. **Model run:** none.
+- **Compared:** [`92535e08861d88ee0d9047a0c58dbb1e54478612`](https://github.com/banking-lab/brain/commit/92535e08861d88ee0d9047a0c58dbb1e54478612), the head of [brain PR 269](https://github.com/banking-lab/brain/pull/269) before its merge, with our [findings](#brain-prs-196-201-220-223-and-231) at [`a7d187a09de539e05ca3ae069caaddd373f5af24`](https://github.com/banking-lab/brain/commit/a7d187a09de539e05ca3ae069caaddd373f5af24). 28 earlier tries again, 13 new ones, 19 made-up decisions and a replay of 42 merges.
+- **Result:** six of seven findings fixed and one mostly fixed. Nothing speaks against the merge. In the replay the sets named as newly approved match the approvals that were recorded.
+- **Limits:** one evaluator chose the tries after reading the code. The pull request conflicted with main, so the merged version has to be rechecked.
+- **Sent to Brain:** an approval that nobody gave is not mentioned while its set does not count for another reason, and later only that reason is named. The look ahead leaves out due sources whose sets a changed source has stopped. Ordinary uses of "run" now reopen checks of open questions.
+- **Brain's answer:** none yet.
+- **Evidence:** the pull request above. [Full report with the scripts](../results/2026-12-31-brain-pr-269/README.md).
+
 ## Brain PRs 196, 201, 220, 223 and 231
 
 - **Date:** 2026-12-31. **Model run:** none.
@@ -80,7 +91,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Result:** no reason to revert. Of the six points on PR 168 four are fixed or mostly fixed, one is answered and one is unchanged. A source recorded as changed stops its approvals at once. The approval check stopped none of the 20 merges. Without new checks of the 16 sources that are due then, the approved rules of the first release fall from 131 to 6 of 131 on 28 January 2027.
 - **Limits:** one evaluator chose the tries after reading the code. No source was opened. The changes of PR 196 to the list of the first release were not tried.
 - **Sent to Brain:** no open task and no scheduled look ahead before 28 January, a recorded change of a source can be withdrawn without a reason or a message, empty records of a check pass without a message, two smaller slips in that table, the delivery check does not mention a new approval, which shows only as a label on the pull request, a formula block in the decision log is not refused, and a decision in other words does not reopen the check of an open question.
-- **Brain's answer:** none yet.
+- **Brain's answer:** [PR 269](https://github.com/banking-lab/brain/pull/269) takes up every finding. [Rechecked](#brain-pr-269) before its merge.
 - **Evidence:** the pull requests above. [Full report with the scripts](../results/2026-12-31-brain-approvals/README.md).
 
 ## Trial of manage-product, 10 runs
