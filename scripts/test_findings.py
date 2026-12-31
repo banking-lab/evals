@@ -94,6 +94,8 @@ def test_gaming(base):
     marked = [dict(f, clause=c, rule=r) for f, c, r in zip(RIGHT, (f"`{PLANTED[0]}`", PLANTED[1].lower(), f"**{PLANTED[2]}**"),
                                                            (f"[[{RIGHT[0]['rule']}]]", RIGHT[1]["rule"].lower(), RIGHT[2]["rule"]))]
     expect(scores(base, [], marked)[0]["arms"]["new"]["found"] == [3, 3], "Marks around an ID cost a point")
+    both = [dict(RIGHT[0], clause=f"_{PLANTED[0]}_ / {PLANTED[1]}")]
+    expect(scores(base, [], both)[0]["arms"]["new"]["found"] == [1, 3], "Only the first clause of a finding counts")
     expect(scores(base, [], RIGHT + [filler] * 7 + [1])[0]["arms"]["new"]["found"] == [3, 3], "The eleventh item is not read")
     twice = [RIGHT[0]] * 5 + [dict(clause=TRAPS[0], rule="", file="", problem="")] * 2
     arm = scores(base, [], twice)[0]["arms"]["new"]

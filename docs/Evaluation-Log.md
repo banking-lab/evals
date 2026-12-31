@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-31 | [Trial of review-specification, up to 30 runs](#trial-of-review-specification-up-to-30-runs) | Yes | Started, no result yet | Not applicable yet |
 | 2026-12-31 | [Brain PRs 196, 201, 220, 223 and 231](#brain-prs-196-201-220-223-and-231) | No | Earlier gaps in the protection of approvals closed or answered, a changed source ends approvals, but 131 of 131 still fall to 6 on 28 January 2027 unless 16 sources are checked, and a recorded change can be taken back in silence | None yet |
 | 2026-12-31 | [Trial of manage-product, 10 runs](#trial-of-manage-product-10-runs) | Yes | Stopped early, Sonnet made at most one of eight key mistakes without the skill, too few to measure a benefit with this key | A recorded check of a source now keeps approvals valid, the drop remains until somebody checks them |
 | 2026-12-31 | [Brain PR 194](#brain-pr-194) | No | No way found for a stranger to change the pages through the script, finished tasks stay closed, design work would be sorted wrongly, effect of the new skill text unmeasured | None yet |
@@ -60,6 +61,13 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Trial of review-specification, up to 30 runs
+
+- **Date:** 2026-12-31. **Model run:** yes, started with `claude-sonnet-5-6`. The owner approved at most 30 runs.
+- **Compared:** Brain [`a7d187a09de539e05ca3ae069caaddd373f5af24`](https://github.com/banking-lab/brain/commit/a7d187a09de539e05ca3ae069caaddd373f5af24) with the skill review-specification and `c464d0b66d49ebbf87e109e5d5df7e9cccadfdad`, the same without it. The [plan](Review-Trials.md#next-trial) names the steps and when to stop.
+- **Result:** pending.
+- **Fixed before the first run:** drafts, key, plans and rules, with the digest `7ee54e703a9bdc0da7de1c64a1dcedea53e630f5cf242e5787437297544d49b7`.
 
 ## Brain PRs 196, 201, 220, 223 and 231
 
