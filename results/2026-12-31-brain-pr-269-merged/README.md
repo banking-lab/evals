@@ -20,16 +20,16 @@ Brain's findings log said that the delivery check names an approval that comes w
 ## New tries
 
 - **An approval without a review line** passes, but it is named, with the missing review as the reason.
-- **An approval of a text that is taken back in the same change** passes, but a message says that it does not cover the present text and that the revision should be checked. When the text comes back later, the set is named, and the reviewer is asked whether the log holds the owner's answer. So this way is not silent either.
+- **An approval of a text that is taken back in the same change** passes, but a message says that it does not cover the present text and that the revision should be checked. When the text comes back later, the set is named, and the reviewer is asked whether the log holds the owner's answer. So this way is not silent either. In our try that second change was also refused, because the same edit undid approvals of other sets.
 
 ## The other tries
 
-The 28 repeated tries of the first evaluation and the 13 tries from before the merge pass or are refused as they were then. The clock moved to 28 January still gives 6 of 131 approved rules if nobody opens the sources, and 131 with the 16 due that day recorded.
+The 28 repeated tries of the first evaluation and the 13 tries from before the merge pass or are refused as they were then. Of the 12 made-up decisions, the same 8 reopen a check and the same 4 stay silent. The clock moved to 28 January still gives 6 of 131 approved rules if nobody opens the sources, and 131 with the 16 due that day recorded.
 
 ## Limits
 
 - One evaluator chose the tries after reading the code.
-- The words "start" and "limit" before "run" no longer count. By reading, "The owner limits every run" therefore reopens nothing. Brain's method says that such an entry must name the gap or the plan.
+- The words "start" and "limit" before "run" no longer count. "The owner limits every run" therefore reopens nothing. Brain's method says that such an entry must name the gap or the plan.
 - The replay of past merges and Brain's unit tests were not run again.
 - No source was opened. Nothing protects the approvals on 28 January except the task in Brain's queue and the daily message.
 
