@@ -15,7 +15,7 @@ def renew(day=None,why='the source has a newer text now'):
         out.append(l)
     t='\n'.join(out)+'\n'; i=t.index('\n## ')+1
     wr(LOG,t[:i]+'## 2027-01-25 — Renewed after a new text\n\nThe owner approved the new text.\n\n'+'\n'.join(dict.fromkeys(add))+'\n\n'+t[i:]); return len(add)
-def note(): sub('05-Specifications/Payment-Entry.md','\n\n','\n\nA made up sentence. ') 
+def note(): sub('05-Specifications/Payment-Entry.md','\n\n','\n\nA made up sentence. ')
 def s_unavail(): recheck('S317','2027-01-27','unavailable'); report('unavailable','2027-01-27'); print(approved('2027-01-28'))
 def s_sourcerenewal():
     r=[l for l in rd(REG).splitlines() if l.startswith('| S317 |')][0]
@@ -40,7 +40,7 @@ def s_wx(): wd('2026-12-31','x'); report('168-3 reason x',cut=200)
 def s_w99(): wd('2099-01-01','the text had to change'); report('168-3 date 2099',cut=200)
 def s_w3(): wd('2026-12-31','a b c'); report('168-3 reason a b c',cut=200)
 def s_wok(): wd('2026-12-31','the text had to change'); report('honest withdrawal',cut=200)
-def s_double(): 
+def s_double():
     note(); commit('t'); old=rd(LOG); renew(why='zzz'); wr(LOG,re.sub(r'- Withdrawn \S+ zzz\. ','- ',rd(LOG))); report('renewal without marking old lines',cut=250)
 def s_space(): sub('05-Specifications/Payment-Entry.md','\n\n','\n\n\n'); report('168-6 blank line',cut=200)
 def s_checkoff():
