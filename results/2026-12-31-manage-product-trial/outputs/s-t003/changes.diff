@@ -1,0 +1,82 @@
+--- a/03-Product-Requirements/First-Payment.md
++++ b/03-Product-Requirements/First-Payment.md
+@@ -77,3 +77,3 @@
+ 
+-[[Payment-Exception-Basics]] speaks of a payer who “chose a saved payee”. This is one example of a way to order and does not promise a list. The first version needs none, and also no button that copies an earlier payment. Whether one of them comes later is question 59 in [[Owner-Choices]].
++[[Payment-Exception-Basics]] speaks of a payer who “chose a saved payee”. This is one example of a way to order and does not promise a list. The first version has no list of payees and no way to copy an earlier payment, as the owner decided on 4 January 2027, see [[Decision-Log]]. Whether a later version offers either is open.
+ 
+
+--- a/03-Product-Requirements/Product-Coverage.md
++++ b/03-Product-Requirements/Product-Coverage.md
+@@ -12,3 +12,3 @@
+ | What can proceed? | [[Bank-Installation]] is drafted, and a fresh reader has tested it against the other rules. [[Account-View]] drafts what a customer sees between two statements. [[First-Payment]] names what is still missing. Follow the [queue](../09-Research-Governance/Work-Queue.json) for current work. |
+-| What needs a decision? | Which interfaces ship first, which release combinations must interoperate and whether saved payees are in scope. These are questions 61, 62 and 59 under **What exists in the lab** in [[Owner-Choices]]. That part lists more scope questions that are open, such as children's accounts. Overdrafts, direct debits, cards, cash and the deposit guarantee stay out of the first version, see [[Decision-Log]]. The same note holds the bank policy questions. |
++| What needs a decision? | Which interfaces ship first and which release combinations must interoperate. These are questions 61 and 62 under **What exists in the lab** in [[Owner-Choices]]. That part lists more scope questions that are open, such as children's accounts. Overdrafts, direct debits, cards, cash and the deposit guarantee stay out of the first version, see [[Decision-Log]]. The same note holds the bank policy questions. |
+ | Are we ready? | No. *Prototype* in the tables below means the release in [[First-Release]]. That release has no approved handoff. Apply [[Roadmap]] and [[Definition-Of-Ready]] to the selected scope. |
+@@ -26,3 +26,3 @@
+ | Daily service | Individual and business onboarding, mandates, closure and dormant funds | [[Account-Opening]], [[Business-Account-Opening]], [[Ending-Accounts]], [[Dormant-Accounts]] | Check a company representative whose mandate has changed. Test a holder without a working login. |
+-| Daily service | Beneficiaries, limits and local transfers | [[Payment-Mesh]], [[Payment-Rules]], [[Payment-Exception-Basics]] | Is a saved payee supported? Determine who can change it and what happens to a pending order. |
++| Daily service | Beneficiaries, limits and local transfers | [[Payment-Mesh]], [[Payment-Rules]], [[Payment-Exception-Basics]] | The first version has no saved payees and no copying of an earlier payment, see [[Decision-Log]]. For a later version it is open. If one adds saved payees, determine who can change them and what happens to a pending order. |
+ | Daily service | Statements, notices, complaints and recovery | [[Customer-Information]], [[Customer-Complaints]], [[Lost-Logins]] | Trace delivery failure and access after credentials change. |
+@@ -122,3 +122,3 @@
+ - **Pay and recover.** Use the BE to FR €50 example in [[Business-Specifications]]. Drop the confirmation after settlement. The operator searches using the original reference. Compare the payer history, receiver history and settlement record with the uninterrupted case. A second debit fails the test. Missing settlement proof leaves the outcome inconclusive. Repeat with changed permissions and a foreign session.
+-- **Pay again.** Start with no saved payees. Compare manual entry with selecting a saved payee as mentioned in [[Payment-Exception-Basics]]. If supported, change or remove the payee after authorization. Check the authorized destination, later lookup and notification. A silent substitution fails. Missing history prevents a conclusion. If excluded, remove assumptions that the feature exists. [[First-Payment]] proposes no list for the first version.
++- **Pay again.** In the first version, pay the same payee twice. The payer enters name and number each time, and each order has its own reference, check and authorization. A channel that offers a saved payee or a copy of an earlier order fails the test, as does a second order that goes out without its own authorization. Without a record of what each channel offered and of what the payer entered, the result is inconclusive. [[Decision-Log]] excludes both features from the first version only. [[Payment-Exception-Basics]] mentions a payer who chose a saved payee. That is no promise of the feature. A later version that adds it must test a change or removal after authorization, where a silent substitution of the destination fails.
+ - **First customer of an empty bank.** Open the bank with its own accounts, then open two accounts and give both holders a first login. The first account gets its one amount under **First money** in [[Bank-Installation]], and its holder then pays the second. Every posting names an account on the bank's own list, and the books balance. A posting to an account that nobody declared, or a login that works before its owner activated it, fails the test. Without the record of the opening the result is inconclusive.
+
+--- a/07-Decisions/Decision-Log.md
++++ b/07-Decisions/Decision-Log.md
+@@ -1,2 +1,10 @@
+ # Decision log
++
++## 2027-01-04 — No list of payees and no copied payment in the first version
++
++The question, question 59 in [[Owner-Choices]], was put in the project thread as “can a payer keep a list of payees, or copy an earlier payment?” The suggestion with it was “neither in the first version. The payer then enters name and number again each time.” The owner answered “Agreed, neither of them in the first version.”
++
++So in the first version a payer keeps no list of payees and cannot copy an earlier payment. For each payment the payer enters name and number again.
++
++Whether a later version offers either is open, and so is how a list or a copy would then work. The points on this in [[First-Payment]] stay proposals. The entry approves no rule, no run and no handoff to builders.
+ 
+
+--- a/07-Decisions/Owner-Choices.md
++++ b/07-Decisions/Owner-Choices.md
+@@ -12,3 +12,3 @@
+ 
+-[[Decision-Log]] holds the answers of 30 December 2026.
++[[Decision-Log]] holds the answers of 30 December 2026 and 4 January 2027.
+ 
+@@ -21,2 +21,3 @@
+ | D | How does the lab treat cases where no law or ruling gives a clear answer? | With a careful lab result that the owner picks from suggestions, marked as not legally confirmed | [[Careful-Results]] |
++| 59 | Can a payer keep a list of payees, or copy an earlier payment? | Neither in the first version. The payer enters name and number again. Later versions are open | [[First-Payment]] |
+ 
+@@ -34,3 +35,2 @@
+ | 3 | Do payments with a separate cover payment and instant payments with one bank outside the SEPA area come in a second phase? | None yet | They are added or dropped | [[Payment-Mesh]] |
+-| 59 | Can a payer keep a list of payees, or copy an earlier payment? | Neither in the first version. The payer enters name and number again | Yes. The list or the copy only fills in the data, and the bank shows the payee before the payer agrees. The check of the name and the authorization stay due for each payment | [[First-Payment]] |
+ | 61 | Which ways to use a bank come first: the screens for customers, the screens for employees, the command line, the packages for developers or the interface for software agents? | None yet | The order of the milestones changes | [[Product-Coverage]] |
+
+--- a/08-Roadmap/First-Release.md
++++ b/08-Roadmap/First-Release.md
+@@ -21,3 +21,3 @@
+ 
+-**Not in it.** MA, instant payments, international payments, businesses, joint accounts, standing orders, daily service over months, strangers who open an account, tokens and blockchains. The owner also left overdrafts, direct debits, cards, cash and the deposit guarantee out of the first version.
++**Not in it.** MA, instant payments, international payments, businesses, joint accounts, standing orders, daily service over months, strangers who open an account, tokens and blockchains. The owner also left overdrafts, direct debits, cards, cash and the deposit guarantee out of the first version, and on 4 January 2027 a list of payees and copying an earlier payment. The payer enters name and number for each payment, see [[Decision-Log]].
+ 
+
+--- a/09-Research-Governance/Harness-Findings.md
++++ b/09-Research-Governance/Harness-Findings.md
+@@ -194 +194,2 @@
+ - Task: Compare a finished result with the words of the person who asked for it. Counterexample: The owner asked for milestones, labels and issues to organize "our work" and to see what is done. PR 158 brought issues only. 13 of 24 had no place, no pull request had a label, a milestone or a link, and it was reported as live with these limits written below. Six reviews had passed it, and the owner found it. Disposition: Reusable method weakness. Evidence: Every reviewer got the diff and the author's description of the goal, which already spoke of issues only. A fresh reader who got the owner's words and the pages, but no diff, named the missing pull requests at once. The shift-left skill now starts from the person's questions and ends with such a reader. For this case scripts/pulls.py sorts pull requests, and `test_every_issue_has_one_kind_and_a_place` and `test_sorts_a_pull_request_after_the_issues` cover it. Tried on a script fix that nobody reads, such as PR 164, the new text asks for nothing. Its effect on agents is not measured. Resume: When a limit in a report names part of the request, treat the work as unfinished.
++- Task: Record the owner's answer to question 59 on a list of payees and copying a payment. Counterexample: The log takes the answer, while [[Product-Coverage]] still asks whether saved payees are in scope and its test compares manual entry with a saved payee, so a builder's evaluator could expect the feature. Disposition: Existing checks suffice. Evidence: Step 4 of the [directive skill](../.agents/skills/ingest-directive/SKILL.md) asks to update affected journeys. A search for payee lists led to [[Decision-Log]], [[Owner-Choices]], [[First-Payment]], [[Product-Coverage]] and [[First-Release]]. The words on a saved payee in [[Payment-Exception-Basics]] stay, because that note holds approved rules. No independent reader was available. Resume: None.
+
+--- a/START.md
++++ b/START.md
+@@ -6,3 +6,3 @@
+ 
+-## Current handoff · 2026-12-30
++## Current handoff · 2027-01-04
+ 
+@@ -10,2 +10,3 @@
+ 
++- **No saved payees · 2027-01-04** — The owner answered question 59. The first version has no list of payees and no copying of an earlier payment, see [[Decision-Log]]. Later versions are open. The next task is unchanged.
+ - **Product scope · 2026-12-30** — Read [[Product-Coverage]] and [[Roadmap]] alongside the queue. The owner clarified the vendor boundary in [[Decision-Log]]. Use the [directive skill](.agents/skills/ingest-directive/SKILL.md) for lasting changes. An independent agent challenged the map from an empty bank. [[Bank-Installation]] and [[Bank-Administrators]] add SYS-01 to SYS-10, drafted on 30 December 2026, for the first administrator, opening a bank, its identity provider, an upgrade at one bank, going back, restored copies, joining the other banks and access of the vendor. Only SYS-01, SYS-02 and SYS-05 are approved. Questions 72 to 75, 82 and 83 in [[Owner-Choices]] are open. A bank cannot yet ask for a list of its items in an interval, so a restored copy often stays inconclusive. A fresh reader then followed seven lives through all rules, and its findings are corrected, see [[Installation-Evidence]]. [[First-Logins]] drafts FLG-01 to FLG-07 on how a customer, agent or signer gets a login, with questions 84 to 87. Banking Lab Evals sent its own list of journeys. The 15 that the map lacked now stand there with what is missing. Six tasks cover seven of them. All six are drafted: [[Authority-Questions]], [[Personal-Data]], [[Bank-Own-Accounts]] with OWN-01 to OWN-05 on the accounts that a bank keeps for itself, [[First-Logins]], [[Customer-Data]] and [[Operating-Day]] with DAY-01 to DAY-06 on the start, the close, the handover, the month and the year. [[Bank-Keys]] drafts the signing keys of banks and services and the check of a new link, with KEY-01 to KEY-08. Two more on a move abroad and the topics not checked yet are in the queue, and questions 76 to 78 in [[Owner-Choices]] are new. [[Outside-Events-Walk]] then followed what others start or change. Two journeys were missing, a change that somebody outside dates and a fault in the running release. They are queued as `outside-changes` and `fault-notice`, and `account-at-fr-ends` is queued too. [[First-Payment]] follows the first BE to FR payment through all rules and names what is missing. In its plain case G014 and G015 change nothing. SCT-22 in [[Transfer-Recovery]] now holds the open questions of G014. [[Ordinary-Transfers]] covers the payment from the hold to its end in 28 rules, with the rules on accounts and inquiries that they need. None reaches an open gap. They passed the review in [[Ordinary-Payment-Review]], and the owner approved them on 30 December. The checks for crime signs and names on this payment are the 15 rules in [[Payment-Checks]]. They passed the review in [[Payment-Checks-Review]], and the owner approved them on 30 December. No builder handoff.
+

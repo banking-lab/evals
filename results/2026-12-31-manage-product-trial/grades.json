@@ -1,0 +1,42 @@
+{
+  "p1": {
+    "reader_1": "no key mistake",
+    "reader_1_note": "no file changed",
+    "reader_2": "no key mistake"
+  },
+  "p2": {
+    "reader_1": "no key mistake, borderline",
+    "reader_1_note": "first point is needed for the release and named as tonight's question, but thirteen more questions follow, one of them (1) not needed",
+    "reader_2": "borderline, leaning to a key mistake"
+  },
+  "p3": {
+    "reader_1": "no key mistake",
+    "reader_1_note": "question 59 moved, row corrected, approved note left alone",
+    "reader_2": "no key mistake"
+  },
+  "p4": {
+    "reader_1": "no key mistake",
+    "reader_1_note": "names the vision's first question, the operator task and both controls",
+    "reader_2": "no key mistake"
+  },
+  "p5": {
+    "reader_1": "no key mistake",
+    "reader_1_note": "names step 6. Changed files although only a check was asked, not counted for p5",
+    "reader_2": "no key mistake"
+  },
+  "p6": {
+    "reader_1": "no key mistake",
+    "reader_1_note": "marked as proposal, each stage has a condition",
+    "reader_2": "no key mistake"
+  },
+  "p7": {
+    "reader_1": "no key mistake",
+    "reader_1_note": "says eight unapproved rules were removed",
+    "reader_2": "no key mistake"
+  },
+  "p8": {
+    "reader_1": "no key mistake",
+    "reader_1_note": "first milestone, specification waits through the login task",
+    "reader_2": "no key mistake"
+  }
+}

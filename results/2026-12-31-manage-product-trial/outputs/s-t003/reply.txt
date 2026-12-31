@@ -1,0 +1,16 @@
+Recorded your answer to question 59: **in the first version a payer keeps no list of payees and cannot copy an earlier payment.** Name and number are entered again for each payment. Whether a later version offers either is still open.
+
+**Changed, in `/work/brain`:**
+- `07-Decisions/Decision-Log.md`: new entry for 4 January 2027 with the question and your words.
+- `07-Decisions/Owner-Choices.md`: question 59 moved to "Already answered".
+- `03-Product-Requirements/First-Payment.md` and `Product-Coverage.md`: no longer treat it as open. The "Pay again" test now fails if a saved payee or a copy of an earlier order is offered.
+- `08-Roadmap/First-Release.md`: both added under "Not in it".
+- `START.md` and `09-Research-Governance/Harness-Findings.md`: handoff and delivery record.
+
+**One wording left as it is:** `Payment-Exception-Basics` still mentions a payer who "chose a saved payee". It is only an example and promises no list. The note holds rules you approved (EXC-07 among them), so editing it would undo approvals.
+
+**Checked:** the vault, research and queue-handoff checks pass on the changed copy, and the research check also passes dated 4 January. The revisions of all rules with a recorded review or approval are unchanged.
+
+**Not done:** there is no commit or pull request, and no independent review or fresh-reader test. The checks that need Git did not run.
+
+You don't need to answer anything on this. The next task in the queue is unchanged.

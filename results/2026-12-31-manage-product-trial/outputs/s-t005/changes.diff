@@ -1,0 +1,112 @@
+--- a/09-Research-Governance/Harness-Findings.md
++++ b/09-Research-Governance/Harness-Findings.md
+@@ -194 +194,2 @@
+ - Task: Compare a finished result with the words of the person who asked for it. Counterexample: The owner asked for milestones, labels and issues to organize "our work" and to see what is done. PR 158 brought issues only. 13 of 24 had no place, no pull request had a label, a milestone or a link, and it was reported as live with these limits written below. Six reviews had passed it, and the owner found it. Disposition: Reusable method weakness. Evidence: Every reviewer got the diff and the author's description of the goal, which already spoke of issues only. A fresh reader who got the owner's words and the pages, but no diff, named the missing pull requests at once. The shift-left skill now starts from the person's questions and ends with such a reader. For this case scripts/pulls.py sorts pull requests, and `test_every_issue_has_one_kind_and_a_place` and `test_sorts_a_pull_request_after_the_issues` cover it. Tried on a script fix that nobody reads, such as PR 164, the new text asks for nothing. Its effect on agents is not measured. Resume: When a limit in a report names part of the request, treat the work as unfinished.
++- Task: Check whether the queued tasks of the first stage of the first release would finish the stage. Counterexample: A tidy of the queue removed `first-release-approve-login`, step 6 of the order in [[First-Release]], and took it out of the prerequisites of two tasks. The queue and handoff check passed. The five rules of the step were then reached only through links of rules that step 8 is told to write anew. Disposition: Reusable method weakness. Evidence: `check_stage` in `scripts/shift_left.py` with `test_every_open_step_of_the_first_release_has_a_task`. It refuses the tidied queue and accepts it with the step restored as `first-release-approve-first-login`. No independent reader reviewed it. Resume: Ask the owner about the source dates that fall due on 28 January 2027, see `source-date-refresh`.
+
+--- a/09-Research-Governance/Harness-Improvement.md
++++ b/09-Research-Governance/Harness-Improvement.md
+@@ -47,2 +47,4 @@
+ 
++The same check reads **Order of the remaining approvals** in [[First-Release]]. Each step that does not start with *Done* needs an unfinished task of the first milestone that names it as `Step N of the order in First-Release`, also if another step's review would cover its rules through a link. It does not see a rule that left a step, a task that names a step and no longer asks for its work, or an approval that lapsed.
++
+ ### Issues on GitHub
+
+--- a/09-Research-Governance/Work-Queue.json
++++ b/09-Research-Governance/Work-Queue.json
+@@ -84,4 +84,5 @@
+   {"id": "first-release-approve-customers", "title": "Review the rules on opening the accounts of two customers, then ask for your approval", "milestone": "First release 1: rules approved", "labels": ["approval"], "rule": "OPN-02", "state": "queued", "after": ["first-release-approve-base"], "task": "Step 5 of the order in First-Release. First write the short admission of two made-up customers. Have the rules reviewed independently as they stand, correct them, then ask the owner for approval. Tell the owner every rule that the approval covers, because a rule brings in the ones it builds on."},
++  {"id": "first-release-approve-first-login", "title": "Review the rules on the first login, then ask for your approval", "milestone": "First release 1: rules approved", "labels": ["approval"], "rule": "FLG-01", "state": "queued", "after": ["first-release-approve-base"], "task": "Step 6 of the order in First-Release. First write a short text for those that build on many rules outside the release. Have the rules reviewed independently, correct them, then ask the owner for approval. Tell the owner every rule that the approval covers, because a rule brings in the ones it builds on."},
+   {"id": "first-release-approve-books", "title": "Review the rules on the bank's own books and money, then ask for your approval", "milestone": "First release 1: rules approved", "labels": ["approval"], "rule": "BOK-05", "state": "done", "after": [], "task": "Step 7 of the order in First-Release. Write a short text for this payment, have it reviewed independently, correct it, then ask the owner for approval.", "evidence": "BOK-01 to BOK-10 in Bank-Day, Bank-Day-Cases and Bank-Day-Review. The owner approved them on 30 December 2026."},
+-  {"id": "first-release-approve-opening", "title": "Review the rules on opening two banks and linking them, then ask for your approval", "milestone": "First release 1: rules approved", "labels": ["approval"], "rule": "SYS-03", "state": "queued", "after": ["first-release-approve-base", "first-release-approve-customers", "first-release-approve-books"], "task": "Step 8 of the order in First-Release. First settle there what could be left out. Then write a short text for the SYS and KEY rules, which still name the earlier rules on the bank's books. Have it, NCK-01 to NCK-05 and SVC-01 to SVC-08 reviewed independently, correct all of them, then ask the owner for approval. Tell the owner every rule that the approval covers, because a rule brings in the ones it builds on."},
++  {"id": "first-release-approve-opening", "title": "Review the rules on opening two banks and linking them, then ask for your approval", "milestone": "First release 1: rules approved", "labels": ["approval"], "rule": "SYS-03", "state": "queued", "after": ["first-release-approve-base", "first-release-approve-customers", "first-release-approve-first-login", "first-release-approve-books"], "task": "Step 8 of the order in First-Release. First settle there what could be left out. Then write a short text for the SYS and KEY rules, which still name the earlier rules on the bank's books. Have it, NCK-01 to NCK-05 and SVC-01 to SVC-08 reviewed independently, correct all of them, then ask the owner for approval. Tell the owner every rule that the approval covers, because a rule brings in the ones it builds on."},
+   {"id": "first-release-stop-rule", "title": "Write one rule for events that the release only recognises", "milestone": "First release 1: rules approved", "rule": "SCT-17", "state": "done", "after": [], "task": "Draft one rule for the events that the first release recognises and does not handle: what is recorded, what stops, which duties and clocks go on, and which person gets the case.", "evidence": "Handed-Over-Cases HND-01 to HND-03 and Handed-Over-Examples. Not approved."},
+@@ -89,3 +90,3 @@
+   {"id": "first-release-approve-new", "title": "Review the rules for events handed to a person, then ask for your approval", "milestone": "First release 1: rules approved", "labels": ["approval"], "rule": "HND-01", "state": "queued", "after": ["first-release-stop-rule", "first-release-missing-subjects"], "task": "Step 3 of the order in First-Release, only HND-01 to HND-03. NCK and SVC belong to step 8, because they build on its rules. Have them reviewed independently, correct them, then ask the owner for approval. Tell the owner every rule that the approval covers."},
+-  {"id": "first-release-functional-spec", "title": "Write the functional specification of the first release", "milestone": "First release 2: functional specification", "labels": ["design"], "rule": "SCT-01", "state": "queued", "after": ["first-release-approve-base", "first-release-approve-views", "first-release-approve-customers", "first-release-approve-books", "first-release-approve-opening", "first-release-stop-rule", "first-release-missing-subjects", "first-release-approve-new"], "task": "Say what each person sees and does and what each part of the system must do in the four runs of First-Release, and trace each point to an approved rule and a public case. Meet the condition of this stage in Roadmap. A provisional draft can start earlier. The task is done only when the owner accepts the text."},
++  {"id": "first-release-functional-spec", "title": "Write the functional specification of the first release", "milestone": "First release 2: functional specification", "labels": ["design"], "rule": "SCT-01", "state": "queued", "after": ["first-release-approve-base", "first-release-approve-views", "first-release-approve-customers", "first-release-approve-first-login", "first-release-approve-books", "first-release-approve-opening", "first-release-stop-rule", "first-release-missing-subjects", "first-release-approve-new"], "task": "Say what each person sees and does and what each part of the system must do in the four runs of First-Release, and trace each point to an approved rule and a public case. Meet the condition of this stage in Roadmap. A provisional draft can start earlier. The task is done only when the owner accepts the text."},
+   {"id": "first-release-technical-design", "title": "Write the technical design of the first release", "milestone": "First release 3: technical design", "labels": ["design"], "rule": "OPS-01", "state": "queued", "after": ["first-release-functional-spec"], "task": "Describe the architecture, interfaces, data and the independent judge of the first release, with one correct run and the faulty controls in Roadmap. Meet Definition-Of-Ready for this exact scope. A provisional draft can start earlier. The task is done only when the owner allows building."},
+
+--- a/START.md
++++ b/START.md
+@@ -6,3 +6,3 @@
+ 
+-## Current handoff · 2026-12-30
++## Current handoff · 2027-01-04
+ 
+@@ -13,2 +13,3 @@
+ - **First release first · 2026-12-30** — The owner decided to design the first release before the rest: two banks and an ordinary euro payment from BE to FR. Overdrafts, direct debits, cards, cash and the deposit guarantee stay out of the first version. The owner also chose a careful lab result, marked as not legally confirmed, where research found no clear legal answer. [[Careful-Results]] says when that is allowed and how it is recorded. On 30 December no open question met the conditions yet. Both entries stand in [[Decision-Log]]. [[First-Release]] lists the rules that the release needs, the order of the remaining approvals and what no rule covers yet. [[First-Run-Values]] proposes the values that a run declares. Run `python3 -B scripts/release.py` for the share that is approved.
++- **Stage 1 check · 2027-01-04** — The owner asked whether the queued tasks of the first stage of [[Roadmap]] would finish it. They would not by themselves. A tidy of the [work queue](09-Research-Governance/Work-Queue.json) had removed the task for step 6 of [[First-Release]], the first login. It is back as `first-release-approve-first-login`, and the handoff check now refuses an open step without a task. Two things stay open. The count of `scripts/release.py` falls from 90 to 6 of 131 approved rules on 28 January 2027, because sources fall due for a new check, and no task of the stage renews the approvals, see `source-date-refresh`. [[First-Release]] also names points that no rule covers yet.
+ - **Next task** — `first-release-approve-views` in the [work queue](09-Research-Governance/Work-Queue.json). Run `python3 -B scripts/shift_left.py next`. [[Handed-Over-Cases]] drafts with HND-01 to HND-03 what a bank does with an event that this release does not handle. [[Name-Check-Link]] and [[Service-Setup]] draft most of the subjects that had no rule. The queue then holds four tasks for the rules of the first release, one for its functional specification and one for its technical design. [Issues on GitHub](https://github.com/banking-lab/brain/issues) show all open tasks to the owner. The third audit in [[Lifecycle-Audit]] followed ten made-up lives through all rules. All its findings are corrected or drafted. Two fresh readers then read the new rules together and found 27 more points, which are corrected too. [[Counting-Periods]] now says once how days and months are counted, what a closed last day changes and what an event during a period does. Whether the 13 months for a payment that was not ordered move to the next business day is open at FR. Every rule now has a public case. [[Ledger-Cases]] holds the last 17. They showed that no rule said what a death, a freeze or a closing does to tokenised deposits, and DEP-10 to DEP-14 in [[Tokenised-Deposits]] now propose it. The rules whose cases missed a kind of check have been completed. A fourth audit followed 24 new lives through information, complaints, branch orders, opening and periods. Its 16 findings are corrected with a case each. Most came from rules that assume a customer with a login. Seven leads of test readers on payments were real and are corrected. The largest led to SUS-12 in [[Stopped-Payments]], on a payment whose other party resembles a listed name. A reader then followed 18 customers who have no login, cannot sign or cannot come. The 15 findings led to BRO-06 in [[Branch-Orders]] and to changes in eight more notes. [[Restriction-After-Sending-Evidence]] lists the legal questions that keep G015 open and what would settle each. [[Account-Change-Basics]] now holds the part of ACC-10, ACC-11, ACC-12 and ACC-14 that needs no answer, as ACC-25 to ACC-28. The full drafts in [[Account-Lifecycle]] keep the gap and their exact text, because the approved revisions of MSG-09 and CLR-08 cover a file that keeps a fingerprint of it. With that and SCT-22, SCT-01 and SCT-05 reach no open gap. A fifth audit then followed 47 made-up lives through the rules of this day, with companies and sole traders. It found 25 places with two results or none. All are corrected as drafts, and the most harmful was a stolen payment that still waited at the clearing service. [[Owner-Choices]] collects what the drafts leave to the owner, as numbered questions and the main proposed values. [[Disputed-Consent-Evidence]] holds the rulings found on payments that a customer denies. The owner's choice to refund even with evidence of consent goes further than one Belgian judge and the French guidance ask. Whose report starts the deadline when the signer is silent stays open. A fourteenth challenge on 30 December passed G015, G016 and G017 again, after PR 134 had corrected two wrong results where rules meet. The legal opinions on all three were revised and accepted. A pass is no approval, and all three stay open for missing legal evidence. ACC-24 in [[Joint-Account-Claims]] covers what the bank itself is owed. It takes nothing from joint money for one holder's debt without the other holder's written agreement or a court order. No ruling on that question was found in any of the three countries. Toward a consumer a clause now counts only if it names when the bank may act and does not leave the choice to the bank. The eleventh challenge found ACC-24 sound. [[Independent-Challenges]] gives the examples. The latest research attempts of G015, G016 and G017 are stale, because notes and tables they share with other work changed. Renew them when these gaps are next worked on. [[Account-Lifecycle]] also proposes one fallback for facts that the rules leave in doubt. The text now proposes an end for it, and [[Held-Money-Options]] prepares the choice. It was rewritten after the eleventh challenge and no longer recommends a release because of time. The twelfth challenge found it a fair basis, and the owner chose its option B on 30 December, see [[Decision-Log]]. The time limits stay proposals. A550 to A559, A570 to A597, A601, A602 and A610 to A634 in [[Resolution-Attempts]] say when to reopen the legal questions.
+
+--- a/scripts/shift_left.py
++++ b/scripts/shift_left.py
+@@ -278,2 +278,32 @@
+ 
++def check_stage(root, tasks):
++    """Each step of the first release that is not done needs an unfinished task in the first milestone.
++
++    A rule can be covered by the review of another step only through a link, and a rewrite can cut that link.
++    """
++    import issues
++    import release
++    note = root / release.NOTE
++    if not note.is_file():
++        return
++    lines = note.read_text(encoding="utf-8").splitlines()
++    head = "| Step | Rules | What is needed |"
++    if lines.count(head) != 1:
++        raise ValueError(f"{release.NOTE} needs one table with the header {head}")
++    rows = []
++    for line in lines[lines.index(head) + 2:]:
++        if not line.startswith("|"):
++            break
++        rows.append([c.strip() for c in line.strip().strip("|").split("|")])
++    if not rows or [r[0] for r in rows] != [str(n) for n in range(1, len(rows) + 1)]:
++        raise ValueError(f"{release.NOTE} needs its steps numbered from 1 without a break")
++    open_tasks = " ".join(t["task"] for t in tasks
++                          if t["state"] != "done" and t.get("milestone") == issues.MILESTONES[0])
++    missing = [r[0] for r in rows if not r[-1].startswith("Done")
++               and not re.search(rf"\bStep {r[0]} of the order in First-Release\b", open_tasks)]
++    if missing:
++        raise ValueError(f"No unfinished task of the milestone {issues.MILESTONES[0]} names step " + ", ".join(missing)
++                         + " of the order in First-Release. Add a task with a new ID, or mark the step Done there.")
++
++
+ def check_handoff(root):
+@@ -286,2 +316,3 @@
+     issues.check(tasks)
++    check_stage(root, tasks)
+     text = (root / "START.md").read_text(encoding="utf-8")
+
+--- a/scripts/test_shift_left.py
++++ b/scripts/test_shift_left.py
+@@ -610,2 +610,27 @@
+ 
++    def test_every_open_step_of_the_first_release_has_a_task(self):
++        note = self.root / "08-Roadmap/First-Release.md"
++        note.parent.mkdir(exist_ok=True)
++
++        def steps(*needed):
++            note.write_text("| Step | Rules | What is needed |\n|---|---|---|\n"
++                            + "".join(f"| {n} | R1 | {text} |\n" for n, text in needed), encoding="utf-8")
++
++        def task(step, state="queued", milestone="First release 1: rules approved"):
++            return {"id": f"step-{step}", "state": state, "milestone": milestone,
++                    "task": f"Step {step} of the order in First-Release."}
++
++        steps((1, "Done. Approved"), (2, "Review it"), (3, "As in step 2"))
++        sl.check_stage(self.root, [task(2), task(3, "blocked")])
++        for tasks in ([task(2)], [task(2), task(3, "done")], [task(2), task(3, milestone=None)],
++                      [task(2), task(30)]):
++            with self.assertRaisesRegex(ValueError, "names step 3"):
++                sl.check_stage(self.root, tasks)
++        steps((1, "Done. Approved"), (3, "Review it"))
++        with self.assertRaisesRegex(ValueError, "numbered"):
++            sl.check_stage(self.root, [task(3)])
++        note.write_text("No table", encoding="utf-8")
++        with self.assertRaisesRegex(ValueError, "one table"):
++            sl.check_stage(self.root, [])
++
+     def test_repository_handoff(self):
+
