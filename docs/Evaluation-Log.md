@@ -4,6 +4,7 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-31 | [Brain PR 296](#brain-pr-296) | No | The data architect closes gaps and overlaps without harm, each called role must go through all thirteen principles but no record shows whether it did, all findings on PR 293 still hold | None yet |
 | 2026-12-31 | [Brain PRs 293 and 283](#brain-prs-293-and-283) | No | No gap that needs tests escapes them, the table of changes leaves out a fitting role in three kinds of later change, a finding or an objecting role can disappear from a design review without a warning, whether roles find more is unmeasured | None yet |
 | 2026-12-31 | [Brain PRs 206, 197, 228, 235, 242 and 256](#brain-prs-206-197-228-235-242-and-256) | No | Each catches its main case and none needs a revert, PR 256 does all it claims, in PR 235 an objecting reader can be taken out of the table and the answer passes | None yet |
 | 2026-12-31 | [Brain PR 269 as merged](#brain-pr-269-as-merged) | No | Every new approval is now named when it is recorded, no way found to add one in silence, three of seven ordinary sentences still reopen a check | None needed |
@@ -65,6 +66,16 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 3. Give counts with their denominators. Say whether a model ran. A scripted control is never an agent result.
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
+
+## Brain PR 296
+
+- **Date:** 2026-12-31. **Model run:** none.
+- **Compared:** [`aebe45f5746a5f7b6bc3ef80ab5b0d3905142226`](https://github.com/banking-lab/brain/commit/aebe45f5746a5f7b6bc3ef80ab5b0d3905142226), [brain PR 296](https://github.com/banking-lab/brain/pull/296) with a data architect and the principles DP1 to DP13, against its claims and against our findings on PR 293.
+- **Result:** no reason to revert. The data architect overlaps in at least four places without harm. The text tells each called role to go through every principle. Three of three false records about the principles and four of four changed lists of principles pass Brain's checks without a warning. In six kinds of later change the table alone leaves out a role that a principle names as its judge and that matters by our reading. Every finding on PR 293 still holds, and the exemption of PR 283 still lets no gap escape.
+- **Limits:** one evaluator chose the inputs after reading the change. Overlaps and gaps come from reading. Whether the principles are read rightly was not checked.
+- **Sent to Brain:** nothing yet. The findings wait for the owner's yes, together with those on PRs 293 and 283.
+- **Brain's answer:** none yet.
+- **Evidence:** [full report with the scripts](../results/2026-12-31-brain-pr-296/README.md).
 
 ## Brain PRs 293 and 283
 

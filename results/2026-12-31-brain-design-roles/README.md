@@ -3,6 +3,7 @@
 - **Date:** 2026-12-31. **Model run:** none.
 - **Brain commits:** `157fe04457d9703e3ff44666861792fc8c6f3e9f` ([PR 293](https://github.com/banking-lab/brain/pull/293)) for everything. The gap table of PR 283 also at its own merge, `c1c56111392bcc5c183886f00eac2d712046e5c4` ([PR 283](https://github.com/banking-lab/brain/pull/283)).
 - **Earlier reports:** none on either change.
+- **Later:** [PR 296](../2026-12-31-brain-pr-296/README.md) added a seventh role and the principles. That report says which findings below still hold.
 - **Method:** made-up review records run through Brain's checks in throwaway clones, `law_only` tried in memory on Brain's real gaps and studies, and the six skills and the workflow read against each other. We set our own criteria and included Brain's questions.
 
 ## Verdict
