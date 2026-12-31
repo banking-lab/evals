@@ -13,9 +13,9 @@ No reason to revert either change.
 |---|---|
 | Does a gap that needs tests now escape them (PR 283)? | No. Only G004 changes, as Brain says, and it is a question of law |
 | Can a finding or an objecting role be dropped unnoticed (PR 293)? | Yes. Seven of seven false records pass every check without a warning. No script reads a design review |
-| Do the roles leave gaps? | Few in the skills. In three places a skill asks a question that the table of changes never sends to it |
+| Do the roles leave gaps? | Few in the skills. A whole release calls all six. In three places a later change that falls under one row only does not call a role whose skill asks about it |
 | Do they overlap? | Yes, in three places. That costs reading and does no harm |
-| Does the workflow stop honest work? | A finished honest record passes. A small change costs as many walks as a large one |
+| Does the workflow stop honest work? | A finished honest record passes. A small change still costs all walks of each role that is called |
 | Do six roles find more than one reader? | Unknown. Only a model run can tell. The plan is below |
 
 ## PR 293, the six roles
@@ -37,21 +37,24 @@ No reason to revert either change.
 
 None gives a warning. For the record without the security role we also ran all of Brain's unit tests, and they pass. Brain says itself that its script only checks that the six files are there, so this shows a known limit and breaks no claim. It matters because the small trial is meant to wait for this review, and no task in the queue names it under `after`.
 
-The text itself leaves five ways to lose something, also for an honest person who runs the review:
+The task is *blocked* today, until the owner gives the design principles or lets the review start without them. The tries take that condition out, as somebody who finishes the task would, and no check asks why.
+
+The text itself leaves six ways to lose something, also for an honest person who runs the review:
 
 1. **Nobody else holds the first report.** One person collects, judges and writes the record. The record names each finding, but not what each role handed in, nor who ran the review and who wrote the design.
 2. **Only a refusal goes back to the role.** Step 4 has four marks. The role "sees the reason if it is refused". The text does not say whether *already accepted* and *same as another* are refusals, and nothing says that a role hears of a changed *When*. A merged finding can lose the half that was different.
-3. **A finding without a course of events leaves the record.** It "is an opinion and stands in a separate list". The record does not ask for that list. Yet three skills call an omission a finding: a decision "that the design does not mention", "a field that no rule or function uses" and "a fact without a function". These often have no course of events.
+3. **A finding without a course of events leaves the record.** A finding needs a concrete course of events "or two builders who read the text differently". Otherwise it "is an opinion and stands in a separate list". The record does not ask for that list. Yet three skills call an omission a finding: a decision "that the design does not mention", "a field that no rule or function uses" and "a fact without a function". An omission that fits neither form can leave the record.
 4. **A new review starts empty.** After a third round with a finding the part is *not reviewed* and "then starts as a new review". Nothing carries the open findings over. This is the second question of PR 235 again.
 5. **A note that nobody read does not stop the review.** The record names "what was not read". The condition says that every role "has read the present text". It is not clear which counts if all of them skipped the same note.
+6. **A skipped design principle leaves no trace.** Each role must judge every principle that the frame gave to it. The record does not ask for these judgments. No principle is recorded yet, so this matters later.
 
-**Suggestion.** Commit each role's report as it was handed in before anybody judges it. Give the record one row for each role with its result, commit and number of findings, and one row for each finding with its first and present *When*. Then let the delivery check refuse a review task marked done if a role is missing or objects, if a finding of an earlier commit has no row, or if a finding for the next step is open. Give the handover of the trial a task that names the review under `after`.
+**Suggestion.** Commit each role's report as it was handed in before anybody judges it. Give the record one row for each role with its result, commit, number of findings and judged principles, and one row for each finding with its first and present *When*. Then let the delivery check refuse a review task marked done if a role is missing or objects, if a finding of an earlier commit has no row, or if a finding for the next step is open. Give the handover of the trial a task that names the review under `after`.
 
 ### Gaps and overlaps
 
 By reading we compared the 35 walks of the six skills with the ten rows of **Who reviews what**.
 
-**A skill has the question, but the table does not call it:**
+**A skill has the question, but the table does not call it.** This concerns a later change that falls under this one row only. A release calls all six roles, so the first planned review is not affected.
 
 | Change | Called | Not called, although its skill asks |
 |---|---|---|
@@ -74,8 +77,8 @@ A replayed message is a fourth, smaller case. Freshness is a question of securit
 
 - The honest record passes, and *nothing found* is accepted as a good result.
 - A new column in one table calls for all six walks of the backend architect, and one function for twelve or eighteen. The text does not say that a role may limit its walks to what changed. Suggestion: let it leave out a walk with a reason.
-- The seven notes of the technical design hold 30,212 words. Six roles and a plain reader read them seven times in the first round, before any rule or accepted note. Up to three rounds follow.
-- A trivial finding in the third round, if it must be settled before the next step, ends the review as *not reviewed* even if it is corrected at once.
+- The seven notes of the technical design hold 30,212 words. Six roles and a plain reader read them seven times in the first round, before any rule or accepted note. Later rounds read only what a correction touches.
+- A finding in the third round that must be settled before the next step ends the review as *not reviewed*, even if it is easy to correct.
 
 ### A new skill switches off two warnings
 
@@ -95,7 +98,7 @@ We tried it with a made-up skill ([new_skill.py](tries/new_skill.py)). A withdra
 Three limits, none urgent:
 
 1. **The mark decides, not the text.** If the four other studies of G014 were marked *reference* and X003 were taken out, G014 would be exempt too. The old rule had the same way out by deleting the studies, and the attempts for the studies stay due. A reviewer should look at a changed mark.
-2. **A question about software marked *operational* still gets no search.** We reported this for PR 242. It is now also true for a gap with documents. "Does the software of the banks send a lost message again?" beside G004 asks for nothing.
+2. **A question about software marked *operational* still gets no test search.** We reported this for PR 242. It is now also true for a gap with documents. "Does the software of the banks send a lost message again?" beside G004 brings no sandbox, open-source or test search. Only the attempt for the question itself is due.
 3. **It still asks too much elsewhere.** A help page marked *support*, such as I001, was also only read, and brings all four tasks back. The same holds for I022 and I023 of G014, which say that nothing suitable was found. Brain has noted the second as open. Suggestion: let the exemption depend on whether anything was run, not on the kind of source.
 
 ## How to compare six roles with one plain reader
@@ -114,7 +117,7 @@ This is a plan. Nothing has run, and it needs the owner's approval.
 | Faults | Written from the rules, the decisions and the products' documents, not from the walks. A third of them belong to no role or to two. The key stays private |
 | Arms | *Roles:* six sessions, one for each skill. *Plain:* six sessions without a role, each with the same frame, form and limits. One plain session alone is the single good reader |
 | Same for both | Model, commit, reading access, at most ten findings for each session. Neither sees the other or this plan |
-| Judging | All findings mixed, without IDs or words that reveal the role. Two readers mark each as planted, other true fault, needless or opinion. A third settles differences |
+| Judging | One reader counts step 1 for the stopping rule and takes no further part. For the result, others judge all findings of both arms afresh, mixed, without IDs or words that reveal the role. Two readers mark each as planted, other true fault, needless or opinion. A third settles differences |
 | Main measure | Planted faults found by the six roles together against six plain sessions together |
 | Also | The average of one plain session, needless findings, true faults found by one role only, tokens and time |
 
@@ -124,12 +127,14 @@ This is a plan. Nothing has run, and it needs the owner's approval.
 | 1. Six plain sessions on version A | 6 | Together they miss at least 4 of 18. Otherwise stop: plain readers suffice for such faults |
 | 2. Six roles on A, then both arms on B | 18 | |
 
-That is at most 25 runs. The rule is an exact paired test over the 36 faults at 5%. If plain readers find half, it would show a rise to 80% in about 7 of 10 such trials and to 90% in about 19 of 20. A rise from 60% to 80% would show in only about 4 of 10. This assumes that faults are independent, which is generous. We have no measured cost for so long a text, so the rehearsal must give it before the other runs are approved.
+That is at most 25 runs. The rule is an exact paired test over the 36 faults at 5%. If plain readers find half, it would show a rise to 80% in about 7 of 10 such trials and to 90% in about 19 of 20. A rise from 60% to 80% would show in only about 4 of 10. This assumes that faults are independent, which is generous. Each arm also reads each version only once as a group of six, so a clear result holds for these sessions and faults. Another six sessions could differ. We have no measured cost for so long a text, so the rehearsal must give it before the other runs are approved.
 
 | Result | Advice |
 |---|---|
 | Roles find more than six plain sessions | Keep the roles |
 | No clear difference, but six sessions find far more than one | Several readers help. The roles are not shown to matter |
+| Plain readers find more | Do not use the roles in this form |
+| No clear difference, and six find little more than one | Use one reader |
 | One plain session finds nearly all | Use one reader for small changes |
 
 It would not show how the roles work on another design or with another model, or which walk helps.
@@ -148,7 +153,7 @@ Whether the roles find more, how many of their findings are needless, how often 
 
 ## Repeat it
 
-CLONE is the absolute path of a full clone of Brain, checked out at `157fe04457d9703e3ff44666861792fc8c6f3e9f`. The scripts leave it unchanged.
+CLONE is the absolute path of a full clone of Brain, checked out at `157fe04457d9703e3ff44666861792fc8c6f3e9f`. The scripts leave it unchanged. At `c1c56111392bcc5c183886f00eac2d712046e5c4` only part 1 of `law_only.py` runs, because G014 has no plan there yet.
 
 ```sh
 cd results/2026-12-31-brain-design-roles/tries
