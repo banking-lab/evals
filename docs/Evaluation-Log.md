@@ -78,9 +78,9 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-31. **Model run:** none.
 - **Compared:** [`92535e08861d88ee0d9047a0c58dbb1e54478612`](https://github.com/banking-lab/brain/commit/92535e08861d88ee0d9047a0c58dbb1e54478612), the head of [brain PR 269](https://github.com/banking-lab/brain/pull/269) before its merge, with our [findings](#brain-prs-196-201-220-223-and-231) at [`a7d187a09de539e05ca3ae069caaddd373f5af24`](https://github.com/banking-lab/brain/commit/a7d187a09de539e05ca3ae069caaddd373f5af24). 28 earlier tries again, 13 new ones, 19 made-up decisions and a replay of 42 merges.
-- **Result:** six of seven findings fixed and one mostly fixed. Nothing speaks against the merge. In the replay the sets named as newly approved match the approvals that were recorded.
+- **Result:** six of seven findings fixed and one mostly fixed. Nothing speaks against the merge. In the replay the number of sets named as newly approved equals the number of approvals recorded.
 - **Limits:** one evaluator chose the tries after reading the code. The pull request conflicted with main, so the merged version has to be rechecked.
-- **Sent to Brain:** an approval that nobody gave is not mentioned while its set does not count for another reason, and later only that reason is named. The look ahead leaves out due sources whose sets a changed source has stopped. Ordinary uses of "run" now reopen checks of open questions.
+- **Sent to Brain:** an approval that nobody gave is not mentioned while its set does not count for another reason, and later only that reason is named. The look ahead names other due sources late while a changed source is not settled. Ordinary uses of "run" now reopen checks of open questions.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report with the scripts](../results/2026-12-31-brain-pr-269/README.md).
 

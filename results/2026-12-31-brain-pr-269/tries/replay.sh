@@ -1,4 +1,4 @@
-# replay_new.sh CLONE SCRIPTS COMMIT ...: judge past merges with the scripts in SCRIPTS and count the new messages
+# replay.sh CLONE SCRIPTS COMMIT ...: judge past merges with the scripts in the folder SCRIPTS, an absolute path, and count the new messages
 cd "$1"; S=$2; shift 2
 for c in "$@"; do git reset -q --hard $c; git clean -qfdx
 r=$(PYTHONPATH=$S python3 -B -c "import pathlib, shift_left; shift_left.check_diff('$c^', root=pathlib.Path.cwd())" 2>&1); e=$?

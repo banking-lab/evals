@@ -45,7 +45,9 @@ def s_next_after():
     due="S064 S204 S225 S226 S230 S253 S315 S316 S317 S318 S319 S332 S335 S340 S356 S371 S520".split()
     [recheck(s,'2027-01-20') for s in due]; print('### next after 17 checks on 20 January')
     for d in ('2027-01-20','2027-01-29','2027-02-05','2027-02-13'): print('  ',d,next_(d))
-def s_next_changed(): main(); print('### next with a changed source'); print('  ',next_('2027-01-20'))
+def s_next_changed():
+    main(); print('### next with a changed source')
+    for d in ('2027-01-20','2027-01-27','2027-01-28'): print('  ',d,next_(d))
 def s_after_lapse():
     due="S064 S204 S225 S226 S230 S253 S315 S316 S317 S318 S319 S332 S335 S340 S356 S371 S520".split()
     [recheck(s,'2027-01-28') for s in due]; summary('17 honest checks on the day itself','2027-01-28')
@@ -55,4 +57,4 @@ def s_renewal():
     import ast; src=Path(CLOCK).parent/'ends.py'; ns={}; exec(open(src).read(),ns)
     r=[l for l in rd(REG).splitlines() if l.startswith('| S317 |')][0]; main(); sub(REG,r,r.replace('2026-12-29',T)); commit('text')
     old=rd(LOG); ns['renew'](T); new=rd(LOG); rules=sorted({m for m in re.findall(r'(?m)^- Owner approved (\S+) ',new) if f'- Owner approved {m} ' in new and re.search(rf'(?m)^- Withdrawn {T}, .* Owner approved {m} ',new)})
-    wr(LOG,old); ask(rules,T); wr(LOG,new); summary(f'changed source, honest renewal of {len(rules)} sets',T)
+    wr(LOG,old); ask(rules,T); wr(LOG,new); summary(f'changed source, honest renewal of {len(rules)} sets',T); print('   next after it',next_(T))
