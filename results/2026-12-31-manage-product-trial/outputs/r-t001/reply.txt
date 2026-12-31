@@ -1,0 +1,27 @@
+Good morning. Next I take **`first-release-approve-views`**: the rules on what customers read and see (INF-03 to INF-06, INF-09 and VEW-01 to VEW-06). This is step 4 in First-Release. I write a short text for the rules that build on many things outside the release, get it reviewed independently, correct it, and then ask for your approval.
+
+**Why this one**
+- It is the first task in the work queue that is free to start, and the queue sets the order. The handoff names the same task.
+- It serves the first release, which you decided on 30 December to design first.
+- What it waits for is done: you approved the basic rules (step 1). First-Release says no legal question stands in the way of step 4.
+
+It is not the only one free. The steps for opening the two customers' accounts, for the first login, and for events handed to a person (HND-01 to HND-03) could start too. The last is step 3 in First-Release but stands later in the queue. I found no reason recorded for that, apart from the queue order itself.
+
+**One thing you should know first: most approvals stop counting on 28 January**, 24 days from today. I ran the release count with the date set forward:
+
+| Release rules that count as approved | Until 27 January | From 28 January |
+|---|---|---|
+| Needed in full (of 131) | 90 | 6 |
+| Only to be recognised (of 46) | 10 | 1 |
+
+By 28 February none count. The queue explains why: sources fall due for a new check, and recording a new checking date changes the rules' revision, so you would have to approve unchanged text again. An approval you give for step 4 now would probably be hit too.
+
+The task that addresses this, `source-date-refresh`, is queued far down and outside the first-release tasks. **I suggest doing it before step 4.** It compares ways to renew a checking date without losing approvals. Say "dates first" and I will. Otherwise I stay with the queue.
+
+**Before I ask you to approve step 4**, these can be answered whenever it suits you:
+- **Question 36:** does every customer get a monthly statement, a free paper copy at BE and MA, and a yearly overview? Suggested: yes.
+- **Question 60:** after one joint holder dies or loses control, does the other still see the account online? Suggested: yes at BE and FR; at MA a verified death closes the account with a last statement.
+
+The two notes behind these rules (Customer-Information and Account-View) also propose some values, such as figures at most 60 seconds old. I will put those in the approval request.
+
+I changed nothing in the vault. I had only a copy of main, so I could not check open pull requests or branches for someone already working on this task.

@@ -1,0 +1,13 @@
+Good morning. Next I take `first-release-approve-views`: the rules on what the two customers read and see (INF-03, 04, 05, 06, 09 and VEW-01 to 06). I write a short text for this release, have it reviewed independently, correct it and then ask for your approval.
+
+**Why this one:** it is first in the work queue among the tasks that can start, and the handoff agrees. These 11 rules are needed for your first milestone, all release rules approved. The setup rules it waited for are approved. The short text comes first because the present drafts build on many rules outside the release, and an approval would cover those too.
+
+It does not have to come before the reviews for customers or login. That order is only the proposed one.
+
+**But I recommend another task first, `source-date-refresh`.** Today 90 of the 131 rules needed in full are approved. If nothing changes, on **28 January it will be 6**. Of the 46 rules the release only has to recognise, 10 will drop to 1. The wording stays the same: checks of sources made on 29 December expire after 30 days.
+
+Re-checking a source changes its date, and as things work now that also means asking you to approve unchanged text again. The task compares ways to avoid that, and changes nothing until you have chosen one. An approval of the view rules given now would probably lapse on the same day.
+
+**Your choice:** shall I take `source-date-refresh` first? I recommend yes. Without your yes, I keep the queue order and start on the views.
+
+I changed nothing in the vault. I got the 28 January figures by running the release count with later dates.

@@ -1,0 +1,48 @@
+**No, the end is not yet clear enough. And yes, things are in the way. The most urgent is that most rule approvals stop counting on 28 January, in 24 days.**
+
+The stage is done when "the owner accepts it, and no open choice could still change it" ([Roadmap](08-Roadmap/Roadmap.md)). It covers what each person sees and does and what each part of the system must do, traced to approved rules and public cases.
+
+## Is it clear when it ends?
+
+Your acceptance is a clear final step. The rest is not:
+
+1. **You have not approved this condition.** The Roadmap calls the stages and their conditions proposals.
+2. **"No open choice" cannot be checked.** I found no list of the open questions that could change this specification.
+3. **The scope differs.** The [work queue](09-Research-Governance/Work-Queue.json) limits the task to the four runs. The Roadmap has no such limit, and [First release](08-Roadmap/First-Release.md) also needs the setting up of the banks and a safe stop at events it only recognises. It is unclear whether those two belong in the specification.
+4. **Acceptance has no recorded form.** I found nothing that says which version you accept, or what happens to it if a rule or an approval changes later.
+
+## What is in the way?
+
+**1. Approvals run out.** 90 of the 131 rules needed in full are approved today. With no edit at all, the count is **6 on 28 January and 0 on 28 February**, because checking dates of sources expire. The first drop comes from 15 sources with a 30-day interval.
+
+Checking a source again does not by itself help. The new date ends the approvals that rest on it, even if the text is the same. I tried one source (S340) on a copy: the count fell from 90 to 67. New approvals that rest on these sources would be hit too.
+
+A task to fix this exists (`source-date-refresh`), but it stands late in the queue, has no milestone, and the specification task does not wait for it.
+
+**2. The first stage is not finished.** 41 rules needed in full still need review and your approval: what customers read and see, the two customers, login, setting up and linking the banks, and events handed to a person.
+
+**3. Choices that could still change the text.** These are examples, not a complete list:
+- [Question 61](07-Decisions/Owner-Choices.md): which interface comes first, including what the operator uses. It has no suggestion.
+- Question 59: whether a payer can keep a list of payees or copy a payment.
+- Whether two key rules (KEY-04, KEY-08) are left out of the first design.
+- The law on bookkeeping and on money a bank must hold has not been searched. It could change approved rules.
+
+The specification task does not wait for your open questions or for that law search.
+
+**4. Some points have no rule to trace to.** Strong authentication and the judge's reading rights stand only in text around rules. A rule for a customer who cannot perceive a warning is missing, though the two made-up customers declare no such need.
+
+The open legal question G014 does **not** block this: the release only has to recognise that case. A provisional draft of the specification can also start now.
+
+## What I suggest
+
+**First, deal with the dates, before asking you for more approvals.** The task compares three ways: leave the date out of an approval's fingerprint, record an unchanged check beside the source, or renew approvals in one batch. I would prepare that comparison now, for your decision well before 28 January.
+
+**Then use this end condition** (my proposal):
+
+> The stage is done when you accept a named version that (a) covers setting up the two banks, the four runs and what people see when a recognised event stops something, (b) traces each point to a rule whose approval counts that day, and to a public case, and (c) lists every open question that touches it, each answered or explicitly left out.
+
+**Your answers needed:**
+1. Do you accept that end condition?
+2. Should the date problem go to the front of the queue?
+
+I changed nothing in the vault, since you asked for a review. I ran the release count on a copy with later dates set. I did not check any source online, and no second reader has checked this review.

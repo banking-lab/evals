@@ -1,0 +1,11 @@
+trial,case,skill,status,seconds,commands,input_tokens,cached_input_tokens,cache_write_tokens,output_tokens,list_price_usd
+r-t001,r1,without,completed,101,19,22,436349,78643,8197,0.44
+r-t002,r1,with,completed,119,15,18,328160,83296,6949,0.436
+s-t001,p1,without,completed,135,21,22,618846,105891,12056,0.606
+s-t002,p2,without,completed,150,25,32,1019894,107584,15839,0.691
+s-t003,p3,without,completed,120,21,22,564655,105796,11919,0.599
+s-t004,p4,without,completed,151,18,22,580937,109228,17776,0.673
+s-t005,p5,without,completed,260,20,26,685559,96927,18561,0.642
+s-t006,p6,without,completed,120,19,24,553452,88358,11964,0.528
+s-t007,p7,without,completed,37,6,12,85609,29794,3018,0.158
+s-t008,p8,without,completed,156,23,28,975505,121513,15586,0.74

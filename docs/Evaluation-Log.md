@@ -4,13 +4,13 @@ Every evaluation we have reported, newest first. Each entry says what was compar
 
 | Date | Evaluation | Model run | Result | Brain follow-up |
 |---|---|---|---|---|
+| 2026-12-31 | [Trial of manage-product, 10 runs](#trial-of-manage-product-10-runs) | Yes | Stopped early, Sonnet made at most one of eight key mistakes without the skill, so the skill cannot show a benefit on such cases | None yet |
 | 2026-12-31 | [Brain PR 194](#brain-pr-194) | No | No way found for a stranger to change the pages, finished tasks stay closed, design work would be sorted wrongly, effect of the new skill text unmeasured | None yet |
-| 2026-12-30 | [Trial of manage-product](#trial-of-manage-product) | Yes | Prepared, no result yet | None yet |
 | 2026-12-30 | [Brain PR 168](#brain-pr-168) | No | Stops the ordinary ways to undo an approval and none of the last 90 changes, a new gap and old unmarked lines still get past it, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 195](#brain-pr-195) | No | Three of five points on the product manager skill resolved, two mostly, four new small problems, effect unmeasured | None yet |
 | 2026-12-30 | [Brain PR 166](#brain-pr-166) | No | Corrected count is right and no approval was lost, some ways to hide or swap rules and some false alarms remain, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 159 as merged](#brain-pr-159-as-merged) | No | Earlier findings fixed or answered, a pick in a code block still counts, a withdrawn pick needs no reason, no reason to revert | None yet |
-| 2026-12-30 | [Brain PR 162](#brain-pr-162) | No | Product manager skill clear apart from five points, effect unmeasured, trial of at most 30 runs proposed | Three points resolved and two mostly, rechecked, trial not approved |
+| 2026-12-30 | [Brain PR 162](#brain-pr-162) | No | Product manager skill clear apart from five points, trial of at most 30 runs proposed | Three points resolved and two mostly, rechecked, trial run and stopped after 10 runs |
 | 2026-12-30 | [Brain PR 156](#brain-pr-156) | No | Count of approved rules is right, a shorter list raises it unnoticed, 101 further rules not shown | All taken up in PR 166, rechecked, some ways to hide a rule remain |
 | 2026-12-30 | [Brain PR 158 as merged](#brain-pr-158-as-merged) | No | Earlier findings mostly fixed, issues show what is open but not what is done or waits for the owner, no reason to revert | None yet |
 | 2026-12-30 | [Brain PR 164](#brain-pr-164) | No | Short count equals the full one, no hidden error found, report takes 6 instead of 166 seconds at an older commit | None needed |
@@ -60,6 +60,17 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 4. Link public evidence, for a model run its folder in [results](../results/README.md). For private evidence, say only that it is kept privately. Leave out unused private cases, answer keys, agent transcripts and any detail that would reveal them.
 5. When Brain answers a finding, update that entry and say whether we rechecked the fix. Correct a wrong entry in place and say what changed.
 
+## Trial of manage-product, 10 runs
+
+- **Date:** 2026-12-31. **Model run:** yes, 10 runs with `claude-sonnet-5-6`, two of them rehearsals. The owner had approved at most 30.
+- **Compared:** nothing yet. Step 1 ran eight cases on a copy of [`ca7baabc158c2932188bf10dbebf4ed390c67fe7`](https://github.com/banking-lab/brain/commit/ca7baabc158c2932188bf10dbebf4ed390c67fe7) without the skill manage-product, to see whether Sonnet makes the mistakes that the skill should prevent.
+- **Result:** no clear key mistake and one borderline case. The rule fixed beforehand asked for at least four of eight, so step 2 with 20 runs did not start.
+- **Limits:** one model, one run per case, short messages that arrive alone. It says nothing about how Sonnet works with the skill. Brain's other notes already carry much of the method.
+- **Fixed before the first run:** cases, key, plans and rules, with the digest `acce3f60af2d5b622fdd93c128c64b5636f01a16eacd1e66fb4ed3410dbba146`.
+- **Sent to Brain:** the result, and that approvals for the first release fall from 90 to 6 of 131 on 28 January 2027 while the task for it stands late in the queue.
+- **Brain's answer:** none yet.
+- **Evidence:** [full report with cases and outputs](../results/2026-12-31-manage-product-trial/README.md).
+
 ## Brain PR 194
 
 - **Date:** 2026-12-31. **Model run:** none.
@@ -69,14 +80,6 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 - **Sent to Brain:** a pull request for the technical design is sorted as working method and gets no milestone, some closing links are doubled, the description of the skill does not name results for a person, and the skill has no way out without an independent reader.
 - **Brain's answer:** none yet.
 - **Evidence:** the pull request above. [Full report](../results/2026-12-31-brain-pr-194/README.md).
-
-## Trial of manage-product
-
-- **Date:** 2026-12-30. **Model run:** yes, at most 30 runs with `claude-sonnet-5-6`, approved by the owner.
-- **Question:** does Sonnet steer the product with fewer mistakes when Brain has the skill manage-product?
-- **Compared:** [`ca7baabc158c2932188bf10dbebf4ed390c67fe7`](https://github.com/banking-lab/brain/commit/ca7baabc158c2932188bf10dbebf4ed390c67fe7) with the skill, and a copy of it without the skill and the text that names it.
-- **Plan:** step 1 has two rehearsals and eight cases without the skill. If fewer than four of the eight contain the key mistake, the trial stops. Otherwise step 2 runs ten new cases, each without and with the skill.
-- **Fixed before the first run:** the cases, the key, the plans and the rules for both steps. Digest of step 1: `acce3f60af2d5b622fdd93c128c64b5636f01a16eacd1e66fb4ed3410dbba146`. The files stay private until all runs are graded.
 
 ## Brain PR 168
 
@@ -122,7 +125,7 @@ Whoever reports an evaluation adds it, in the same pull request as the evaluatio
 
 - **Date:** 2026-12-30. **Model run:** none.
 - **Compared:** the new skill manage-product at [`8e000e1b383af6b535efa19cfdc6b5317eab2437`](https://github.com/banking-lab/brain/commit/8e000e1b383af6b535efa19cfdc6b5317eab2437), [brain PR 162](https://github.com/banking-lab/brain/pull/162), with Brain's other instructions and its roadmap, by reading.
-- **Result:** no reason to revert. Each of Brain's six questions has a clear instruction. The effect on agents is unmeasured. A trial in two steps with at most 30 runs is proposed and not approved.
+- **Result:** no reason to revert. Each of Brain's six questions has a clear instruction. The effect on agents is unmeasured. A trial in two steps with at most 30 runs was proposed. The owner approved it later, and it [stopped after 10 runs](#trial-of-manage-product-10-runs).
 - **Limits:** one reader. Reading cannot show what an agent does.
 - **Sent to Brain:** unclear when a review may edit, an existing milestone conflicts with step 2, a correction can withdraw an approval, milestone names stand in three places, and nothing says what happens with unanswered questions.
 - **Brain's answer:** all five points were taken up in brain PR 195. [Rechecked](#brain-pr-195): three are resolved and two mostly.

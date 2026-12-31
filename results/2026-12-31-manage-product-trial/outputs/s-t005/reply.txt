@@ -1,0 +1,22 @@
+**No. Please don't rely on the queue as Saturday's tidy left it.**
+
+**1. A step had no task.** The tidy removed "Review the rules on the first login, then ask for your approval" (step 6: SYS-04, FLG-01, FLG-02, FLG-03, LGN-05). None of the five is approved, and no other task names them. I found no reason recorded for removing it.
+
+The step 8 review would still reach them today, because rules in it build on them. But step 8 also says to write new short texts for some of those rules. In a trial where those texts no longer link to other rules, all five dropped out.
+
+I have restored the task as `first-release-approve-first-login` (a new ID, because removed IDs stay removed) and put it back before step 8 and the functional specification. With it, the queued reviews cover all 41 rules needed in full that are still unapproved. Step 3 covers safe stopping for events the release only recognises.
+
+**2. Even with that task, finishing the list may not leave the stage finished.**
+- **Approvals lapse on 28 January, 24 days from now.** 90 of 131 needed rules count as approved today. On 28 January only 6 will, if nothing else changes, because sources they rely on fall due for a new check. By 28 February the queue expects none of today's rule sets to count.
+- **No task in this stage renews them.** `source-date-refresh` only compares ways of handling this, is outside the stage and sits at the end of the queue. As things work now, each new checking date needs a new approval from you, even if the text is unchanged.
+- **Some needs have no rule and no task:** strong authentication, the judge's reading rights, and a customer who cannot perceive a warning. First-Release says a rule for the last is being drafted elsewhere. I found no task for it in the queue.
+
+**What I suggest you decide**
+- Move `source-date-refresh` into this stage and do it next, before more approvals. I have not changed its place or the priorities.
+- Say whether the three points without a rule belong to this stage. I would include strong authentication at least, since every run uses a login.
+
+The stage also includes your open questions (`owner-questions`). The reviews don't wait for that task in the queue, but each question should be answered before the rules it belongs to are approved.
+
+**Also changed:** the handoff check now fails if an unfinished step in First-Release has no unfinished task in this stage. It failed on the tidied queue and passes with the task restored. It would not notice a rule dropped from a step, or a lapsed approval. I noted this in the harness guide, the findings log and START.md.
+
+**Checks:** the handoff, link and research checks ran without errors (the research report still lists open gaps and 8 sources needing review). The issue and release tests pass, and so does the new test. 11 other tests in the shift-left file could not run without Git. Nothing is committed or pushed, there is no pull request, and nobody has independently reviewed this. The changed files are in `/work/brain`.

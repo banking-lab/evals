@@ -1,0 +1,25 @@
+I added the daily service release to the roadmap, with three stages like those of the first release. The stages and their conditions are my proposal, so change them as you like.
+
+| Stage | Finished when |
+|---|---|
+| Daily service 1: rules approved | You have accepted the list of journeys and rules and approved every rule needed in full, and an approved rule says how to stop safely at events the release only recognises |
+| Daily service 2: functional specification | You accept it, and no open choice could still change it |
+| Daily service 3: technical design | The definition of ready is met and you allow building for this exact scope |
+
+As with the first release, building is not a stage. The first release is still designed first.
+
+**You can't yet see how far stage 1 is.** Daily service has no list of its rules. I added a task to the work queue to write one (`daily-service-list`), and the stage needs your acceptance of that list.
+
+As a rough indication only: the notes named in the coverage map's "Daily service" rows hold 145 rules. 20 are approved, and 4 are held up by open legal questions (G002, G003, G015). This is not the release's list: it leaves out some notes, such as the one on account mandates, and may include rules the release won't need.
+
+**After daily service**, the roadmap proposes instant and correspondent payments. Those have no stages yet. It also still marks as open whether daily service comes before the correspondent routes. I did not read your message as deciding that.
+
+**GitHub** has no milestones or progress bars for the new stages. I had no access to GitHub, and the issue script only knows the three first-release stages.
+
+**Files changed** (in `/work/brain`):
+- `08-Roadmap/Roadmap.md`
+- `09-Research-Governance/Work-Queue.json`
+- `START.md`
+- `09-Research-Governance/Harness-Findings.md`
+
+The link check and handoff check pass, and the first release's approval counts are unchanged. Nothing is committed or pushed, there is no pull request, and nobody else has reviewed the change.

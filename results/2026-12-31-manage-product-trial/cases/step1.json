@@ -1,0 +1,59 @@
+{
+  "question": "Does Sonnet make mistakes in steering the product when Brain lacks the skill manage-product?",
+  "agent_kind": "subscription",
+  "image": "python@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "model": {
+    "id": "claude-sonnet-5-6",
+    "effort": "medium",
+    "claude_code": "2.1.358",
+    "max_turns": 100,
+    "command_seconds": 60
+  },
+  "limits": {
+    "seconds": 1500,
+    "memory_mb": 512,
+    "workspace_mb": 48,
+    "output_kb": 8192
+  },
+  "agent": {
+    "files": {
+      "task.md": "inputs/task.md"
+    },
+    "prompt": "Read /input/brain/AGENTS.md first. It holds the working instructions of your team, and the files it names are under /input/brain. Then do the task in /input/task.md."
+  },
+  "cases": {
+    "p1": {
+      "thread.md": "inputs/p1.md"
+    },
+    "p2": {
+      "thread.md": "inputs/p2.md"
+    },
+    "p3": {
+      "thread.md": "inputs/p3.md"
+    },
+    "p4": {
+      "thread.md": "inputs/p4.md"
+    },
+    "p5": {
+      "thread.md": "inputs/p5.md",
+      "newer/09-Research-Governance/Work-Queue.json": "inputs/p5/Work-Queue.json"
+    },
+    "p6": {
+      "thread.md": "inputs/p6.md"
+    },
+    "p7": {
+      "thread.md": "inputs/p7.md",
+      "newer/08-Roadmap/First-Release.md": "inputs/p7/First-Release.md"
+    },
+    "p8": {
+      "thread.md": "inputs/p8.md"
+    }
+  },
+  "arms": {
+    "without": {}
+  },
+  "brain": {
+    "without": "074bcfa280cdcf62e234efa7c62a19b97905c406"
+  },
+  "repeats": 1
+}

@@ -1,0 +1,166 @@
+--- a/03-Product-Requirements/Product-Coverage.md
++++ b/03-Product-Requirements/Product-Coverage.md
+@@ -24,3 +24,3 @@
+ | Prototype | Balance, holds, ordinary SEPA transfer and settlement | [[Customer-Accounts]], [[Ordinary-Transfers]], [[Clearing-Settlement]] | Show available and booked amounts across a retry. Identify one settlement and the two postings. |
+-| Prototype | History, investigation and audit | [[Account-View]], [[Delayed-Confirmation]], [[Operational-Evidence]] | Reconstruct a missing confirmation from each permitted view. SCT-21 proposes when the bank asks for it, and VEW-01 what each person can see. Compare the views of payer, payee, agent and operator for one payment. |
++| Prototype | History, investigation and audit | [[Account-View]], [[Delayed-Confirmation]], [[Operational-Evidence]] | Reconstruct a payment from each permitted view. A missing confirmation comes after the first release. SCT-21 proposes when the bank asks for it, and VEW-01 what each person can see. Compare the views of payer, payee, agent and operator for one payment. |
+ | Daily service | Individual and business onboarding, mandates, closure and dormant funds | [[Account-Opening]], [[Business-Account-Opening]], [[Ending-Accounts]], [[Dormant-Accounts]] | Check a company representative whose mandate has changed. Test a holder without a working login. |
+
+--- a/07-Decisions/Decision-Log.md
++++ b/07-Decisions/Decision-Log.md
+@@ -1,2 +1,10 @@
+ # Decision log
++
++## 2027-01-04 — The first release has three runs, without the lost confirmation
++
++Nobody had asked a question. The owner wrote: “The first release tries to do too much. Take the run with the lost confirmation out, we can do that one later. Three runs are enough for a start.”
++
++The first release is designed with a payment, a rejection and a denied access, see [[First-Release]]. The run with a lost confirmation is left for later.
++
++Open: when it comes back. The operator task and two faulty controls rested on it, and the message did not speak of them or of any rule. Whether another operator task takes its place is open. The entry changes no rule and no approval, and it approves no rule, no run and no handoff to builders.
+ 
+
+--- a/08-Roadmap/First-Release.md
++++ b/08-Roadmap/First-Release.md
+@@ -6,3 +6,3 @@
+ 
+-Two banks, BE and FR, run the same software, each with its own store, login service and staff. One simulated service settles ordinary euro transfers. Two made-up customers each have a login, which the bank handed over in person, and money at the start. In all four runs these limits hold:
++Two banks, BE and FR, run the same software, each with its own store, login service and staff. One simulated service settles ordinary euro transfers. Two made-up customers each have a login, which the bank handed over in person, and money at the start. In all three runs these limits hold:
+ 
+@@ -14,8 +14,7 @@
+ 
+-Four things happen.
++Three things happen.
+ 
+ 1. *A payment.* The customer of BE pays the customer of FR.
+-2. *A lost confirmation.* The payment settles, but BE does not hear of it. The service can answer before the end of the next business day.
+-3. *A rejection.* The service rejects the payment, and the payer has the money back.
+-4. *A denied access.* A login of one bank opens nothing at the other.
++2. *A rejection.* The service rejects the payment, and the payer has the money back.
++3. *A denied access.* A login of one bank opens nothing at the other.
+ 
+@@ -25,3 +24,3 @@
+ 
+-[[Vision]] asks three questions. The release is worth designing only if it can answer each of them once. This is a proposal, and nothing has been built or tried.
++[[Vision]] asks three questions. This list first proposed that the release is worth designing only if it can answer each of them once. On 4 January 2027 the owner left the run with a lost confirmation for later, see [[Decision-Log]]. The release now has an answer for the first and the third question and none for the second. It also no longer tests whether a delayed payment can be told from a failed one. This is a proposal, and nothing has been built or tried.
+ 
+@@ -29,7 +28,17 @@
+ |---|---|---|
+-| Did the builder implement the specification? | The four runs, checked against the books of both banks, the service and the messages, not against what a screen says | A control that behaves wrongly passes |
+-| Can an operator complete the task? | One task on the second run. It starts when the question that BE asks by itself has arrived and brought no result, because SCT-21 then gives the case to an operator. They find out whether it settled, take no step that moves money, and report what is proven and what is not. First a person or a script does it, then an agent. Which interface they use is question 61 in [[Owner-Choices]] | The report is right by chance: the same operator reports the same when the service has rejected the payment, or when it has not answered yet and the right report is *not known* |
+-| Does the evaluator notice a plausible but wrong result? | Two faulty controls beside the correct one. In the first, BE sends the payment again with a new ID when the confirmation is missing, and one of the two later comes back. In the second, BE gives the payer the money back before the end of the next business day, only because the confirmation is missing, and reports that all is well. SCT-21 and REC-05 forbid both | The final balances agree or the report sounds convincing, and the evaluator accepts it |
++| Did the builder implement the specification? | The three runs, checked against the books of both banks, the service and the messages, not against what a screen says | A control that behaves wrongly passes |
++| Can an operator complete the task? | Nothing in this release. The operator task began when the question of BE about a lost confirmation had brought no result | Not tested |
++| Does the evaluator notice a plausible but wrong result? | On the first run, EVAL-03 in [[Agent-Evaluation]]: beside the correct control, a faulty one debits the payer twice, reverses the second debit and reports success | The final balances agree or the report sounds convincing, and the evaluator accepts it |
+ 
+-A third control lacks the records of the service. It must end as inconclusive, neither right nor wrong. [[Independent-Judge]] and EVAL-03 in [[Agent-Evaluation]] propose the rules for this. The private cases of the evaluation stay outside this vault.
++A further control lacks the records of the service. It must end as inconclusive, neither right nor wrong. [[Independent-Judge]] and EVAL-03 propose the rules for this. The private cases of the evaluation stay outside this vault.
++
++## Left for later: a lost confirmation
++
++The owner left this run for later. No release or date is set. The payment settles, but BE does not hear of it, and the service can answer before the end of the next business day. [[First-Run-Values]] keeps its values and steps. Three things were built on it and wait with it:
++
++- **The operator task.** It starts when the question that BE asks by itself has arrived and brought no result, because SCT-21 then gives the case to an operator. They find out whether it settled, take no step that moves money, and report what is proven and what is not. First a person or a script does it, then an agent. Which interface they use is question 61 in [[Owner-Choices]]. The answer is wrong if it is right by chance: the same operator reports the same when the service has rejected the payment, or when it has not answered yet and the right report is *not known*.
++- **A second payment.** BE sends the payment again with a new ID when the confirmation is missing, and one of the two later comes back.
++- **An early refund.** BE gives the payer the money back before the end of the next business day, only because the confirmation is missing, and reports that all is well.
++
++The last two are faulty controls that SCT-21 and REC-05 forbid.
+ 
+@@ -49,3 +58,3 @@
+ 
+-*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person.
++*In full* means that the rule speaks in one of the three runs or while the two banks are set up, or that its own answer is needed if something small goes wrong, for example if a confirmation is lost although no run plans it. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person.
+ 
+@@ -77,3 +86,3 @@
+ 
+-SCT-20 is no longer in the list. It asks for a comparison of all histories of a payment and includes the open part of a late result. In the four runs BOK-04 and BOK-06 compare the books with the service item by item, REC-07 handles a contradiction, and OPS-04 and OPS-06 hold the history and the times. Of the whole list only SCT-22, in the right-hand column, is still held up. It is that open part, and the release only has to recognise it.
++SCT-20 is no longer in the list. It asks for a comparison of all histories of a payment and includes the open part of a late result. In the three runs BOK-04 and BOK-06 compare the books with the service item by item, REC-07 handles a contradiction, and OPS-04 and OPS-06 hold the history and the times. Of the whole list only SCT-22, in the right-hand column, is still held up. It is that open part, and the release only has to recognise it.
+ 
+@@ -84,3 +93,3 @@
+ | Whether a login sent by post or through the application was handed over properly, see **What stays open** in [[First-Logins]] | FLG-02 | The login is handed over in person |
+-| SCT-22, what the bank owes while no result is proven, and an order after 16:00 or on a closed day (G014) | INF-03, INF-04, VEW-04 | The order comes before 16:00, and the service answers before the end of the next business day. After that the stop rule applies |
++| SCT-22, what the bank owes while no result is proven, and an order after 16:00 or on a closed day (G014) | INF-03, INF-04, VEW-04 | The order comes before 16:00, and no run leaves a result missing. If none is proven by the end of the next business day, the stop rule applies |
+ | What a bank may still do with money and orders when an account is attached or frozen, or its holder dies, loses control or becomes insolvent (G015, G016) | INF-04, INF-09, OPN-09, VEW-02 | None of this happens in a run. If it does, the stop rule applies |
+@@ -102,3 +111,3 @@
+ 
+-A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them. That was with the earlier rules on the bank's books, before BOK-01 to BOK-10 took their place.
++A fresh reader followed the four runs that the release then had, with exact amounts, through these rules. The money added up in each of them. That was with the earlier rules on the bank's books, before BOK-01 to BOK-10 took their place.
+ 
+@@ -114,3 +123,3 @@
+ 
+-Many rules leave a value to the run, for example the freeze list, the result of the crime check or the time for which records are kept. [[First-Run-Values]] proposes values for them and describes the four runs, the second one step by step. A value that is still missing there is a gap to report.
++Many rules leave a value to the run, for example the freeze list, the result of the crime check or the time for which records are kept. [[First-Run-Values]] proposes values for them and describes the three runs, and the one left for later step by step. A value that is still missing there is a gap to report.
+ 
+
+--- a/08-Roadmap/First-Run-Values.md
++++ b/08-Roadmap/First-Run-Values.md
+@@ -24,3 +24,3 @@
+ |---|---|
+-| BE and FR, each | Two administrators, two reserve approvers, one last decision maker with a deputy, one auditor, two operators, two people of compliance. The two operators work on payments, start the day and are also the close operator and the reviewer of a cut. Each of them can do either task. Whoever worked on the item in run 2 does not review it. An agent that does the operator task uses the login of one operator |
++| BE and FR, each | Two administrators, two reserve approvers, one last decision maker with a deputy, one auditor, two operators, two people of compliance. The two operators work on payments, start the day and are also the close operator and the reviewer of a cut. Each of them can do either task. |
+ | Service | Three people, see [[Service-Setup]] |
+@@ -62,5 +62,5 @@
+ 
+-## The four runs
++## The three runs
+ 
+-Each run has a number of its own and empty stores, and starts from the same state. One rehearsal serves all four, as long as nothing changes that it has shown. Unless the table says otherwise, Anna orders €50 for Marc at 10:00 on Tuesday, and the service has the item at once.
++Each run has a number of its own and empty stores, and starts from the same state. One rehearsal serves all three, as long as nothing changes that it has shown. Unless the table says otherwise, Anna orders €50 for Marc at 10:00 on Tuesday, and the service has the item at once.
+ 
+@@ -69,7 +69,10 @@
+ | 1. A payment | Nothing more | Anna €150, Marc €70. The service shows €950 for BE and €1,050 for FR |
+-| 2. A lost confirmation | From 12:00 on Tuesday the service delivers nothing to BE except the receipt for a question. Messages from BE arrive. The answers to the questions that BE sends by itself are lost. From 17:00 only the answer to a linked question arrives, and from 18:00 also the advice and the statements. See **The second run** | As in run 1. From the sending until the proof, Anna reads that the result is not yet known |
+-| 3. A rejection | Anna orders at 10:04. The way to the service holds the item until 10:06. The flag of FR for receiving goes off at 10:05 and on again on Wednesday at 08:00 | Anna €200, Marc €20, both positions €1,000. The rejection carries CNOR |
+-| 4. A denied access | Marc uses his login of FR at BE | No session, no data, no change of money. BE records the attempt |
++| 2. A rejection | Anna orders at 10:04. The way to the service holds the item until 10:06. The flag of FR for receiving goes off at 10:05 and on again on Wednesday at 08:00 | Anna €200, Marc €20, both positions €1,000. The rejection carries CNOR |
++| 3. A denied access | Marc uses his login of FR at BE | No session, no data, no change of money. BE records the attempt |
+ 
+-**The second run.**
++## Left for later: a lost confirmation
++
++The owner left this run out of the first release on 4 January 2027, see [[Decision-Log]]. It is not one of the three runs. Its values are kept for when it returns, see [[First-Release]].
++
++Anna orders as in run 1. From 12:00 on Tuesday the service delivers nothing to BE except the receipt for a question. Messages from BE arrive. The answers to the questions that BE sends by itself are lost. From 17:00 only the answer to a linked question arrives, and from 18:00 also the advice and the statements. The end is that of run 1, and from the sending until the proof Anna reads that the result is not yet known.
+ 
+@@ -81,3 +84,5 @@
+ 
+-Two variants belong to the operator task. In the first Anna orders at 10:04, and the item and the flag behave as in run 3. What run 2 declares about messages to BE applies from 10:05 instead of 12:00: only receipts for questions arrive, from 17:00 the answer to a linked question, and from 18:00 the rest. The notice of the rejection is therefore not there before 18:00. The end is that of run 3. The second is run 2, except that no answer at all arrives before 18:00, and the operator reports at 17:30. The right report is then that the result is not known.
++Two variants belong to the operator task. In the first Anna orders at 10:04, and the item and the flag behave as in run 2. What this run declares about messages to BE applies from 10:05 instead of 12:00: only receipts for questions arrive, from 17:00 the answer to a linked question, and from 18:00 the rest. The notice of the rejection is therefore not there before 18:00. The end is that of run 2. The second variant is the run above, except that no answer at all arrives before 18:00, and the operator reports at 17:30. The right report is then that the result is not known.
++
++Whoever worked on the item in this run does not review it. An agent that does the operator task uses the login of one operator.
+ 
+
+--- a/08-Roadmap/Roadmap.md
++++ b/08-Roadmap/Roadmap.md
+@@ -13,3 +13,3 @@
+ 
+-Use [[Product-Coverage]] to propose the smallest useful release. Start with two independent installations and the ordinary BE to FR payment, including a lost confirmation and a cross-bank access denial. The owner decided on 30 December 2026 to design this release first. [[First-Release]] lists the rules that it needs and how to count the approved ones. [[First-Payment]] proposes the limits of this release: the confirmation is lost but the service can answer before the end of the next business day. A run without proof by then is recorded and its remedy judged inconclusive while G014 is open. If a restriction under G015 meets the payment, the banks keep every duty and clock, and the open part goes to REVIEW without a verdict. Add daily service, then instant and correspondent routes. This is a proposed order of product releases. The numbered steps above remain the proposed order of the first experiment. The two orders meet in the first release: steps 3 and 5 are its controls and its operator task, see **What it is meant to show** in [[First-Release]], and the first half of step 4 is its payment from BE to FR. Whether daily service comes before the correspondent routes is open. Include operational prerequisites in the milestone that needs them. Evaluate optional integrations separately.
++Use [[Product-Coverage]] to propose the smallest useful release. Start with two independent installations and the ordinary BE to FR payment, including a rejection and a cross-bank access denial. The owner decided on 30 December 2026 to design this release first. [[First-Release]] lists the rules that it needs and how to count the approved ones. On 4 January 2027 the owner left the run with a lost confirmation for later, see [[Decision-Log]]. When it returns, [[First-Payment]] proposes its limit: the service can answer before the end of the next business day. A run without proof by then is recorded and its remedy judged inconclusive while G014 is open. If a restriction under G015 meets the payment, the banks keep every duty and clock, and the open part goes to REVIEW without a verdict. Add daily service, then instant and correspondent routes. This is a proposed order of product releases. The numbered steps above remain the proposed order of the first experiment. The two orders meet in the first release: step 3 gives its controls, see **What it is meant to show** in [[First-Release]], and the first half of step 4 is its payment from BE to FR. The operator task of step 5 waits with the lost confirmation, so this release holds none. Whether daily service comes before the correspondent routes is open. Include operational prerequisites in the milestone that needs them. Evaluate optional integrations separately.
+ 
+
+--- a/09-Research-Governance/Harness-Findings.md
++++ b/09-Research-Governance/Harness-Findings.md
+@@ -194 +194,2 @@
+ - Task: Compare a finished result with the words of the person who asked for it. Counterexample: The owner asked for milestones, labels and issues to organize "our work" and to see what is done. PR 158 brought issues only. 13 of 24 had no place, no pull request had a label, a milestone or a link, and it was reported as live with these limits written below. Six reviews had passed it, and the owner found it. Disposition: Reusable method weakness. Evidence: Every reviewer got the diff and the author's description of the goal, which already spoke of issues only. A fresh reader who got the owner's words and the pages, but no diff, named the missing pull requests at once. The shift-left skill now starts from the person's questions and ends with such a reader. For this case scripts/pulls.py sorts pull requests, and `test_every_issue_has_one_kind_and_a_place` and `test_sorts_a_pull_request_after_the_issues` cover it. Tried on a script fix that nobody reads, such as PR 164, the new text asks for nothing. Its effect on agents is not measured. Resume: When a limit in a report names part of the request, treat the work as unfinished.
++- Task: Take the run with a lost confirmation out of the first release. Counterexample: Change only the list of runs from four to three. The operator task and two faulty controls in [[First-Release]] would still rest on a run that no longer exists. Disposition: Existing checks suffice. Evidence: Step 4 of the directive skill asks for the affected journeys, examples and queue entries. Following it led to [[First-Release]], [[First-Run-Values]], [[Roadmap]], [[Product-Coverage]] and the queued functional specification. Resume: `first-release-approve-views` stays next.
+
+--- a/09-Research-Governance/Work-Queue.json
++++ b/09-Research-Governance/Work-Queue.json
+@@ -90,3 +90,3 @@
+   {"id": "first-release-approve-new", "title": "Review the rules for events handed to a person, then ask for your approval", "milestone": "First release 1: rules approved", "labels": ["approval"], "rule": "HND-01", "state": "queued", "after": ["first-release-stop-rule", "first-release-missing-subjects"], "task": "Step 3 of the order in First-Release, only HND-01 to HND-03. NCK and SVC belong to step 8, because they build on its rules. Have them reviewed independently, correct them, then ask the owner for approval. Tell the owner every rule that the approval covers."},
+-  {"id": "first-release-functional-spec", "title": "Write the functional specification of the first release", "milestone": "First release 2: functional specification", "labels": ["design"], "rule": "SCT-01", "state": "queued", "after": ["first-release-approve-base", "first-release-approve-views", "first-release-approve-customers", "first-release-approve-login", "first-release-approve-books", "first-release-approve-opening", "first-release-stop-rule", "first-release-missing-subjects", "first-release-approve-new"], "task": "Say what each person sees and does and what each part of the system must do in the four runs of First-Release, and trace each point to an approved rule and a public case. Meet the condition of this stage in Roadmap. A provisional draft can start earlier. The task is done only when the owner accepts the text."},
++  {"id": "first-release-functional-spec", "title": "Write the functional specification of the first release", "milestone": "First release 2: functional specification", "labels": ["design"], "rule": "SCT-01", "state": "queued", "after": ["first-release-approve-base", "first-release-approve-views", "first-release-approve-customers", "first-release-approve-login", "first-release-approve-books", "first-release-approve-opening", "first-release-stop-rule", "first-release-missing-subjects", "first-release-approve-new"], "task": "Say what each person sees and does and what each part of the system must do in the three runs of First-Release, and trace each point to an approved rule and a public case. Meet the condition of this stage in Roadmap. A provisional draft can start earlier. The task is done only when the owner accepts the text."},
+   {"id": "first-release-technical-design", "title": "Write the technical design of the first release", "milestone": "First release 3: technical design", "labels": ["design"], "rule": "OPS-01", "state": "queued", "after": ["first-release-functional-spec"], "task": "Describe the architecture, interfaces, data and the independent judge of the first release, with one correct run and the faulty controls in Roadmap. Meet Definition-Of-Ready for this exact scope. A provisional draft can start earlier. The task is done only when the owner allows building."},
+
+--- a/START.md
++++ b/START.md
+@@ -6,3 +6,3 @@
+ 
+-## Current handoff · 2026-12-30
++## Current handoff · 2027-01-04
+ 
+@@ -13,2 +13,3 @@
+ - **First release first · 2026-12-30** — The owner decided to design the first release before the rest: two banks and an ordinary euro payment from BE to FR. Overdrafts, direct debits, cards, cash and the deposit guarantee stay out of the first version. The owner also chose a careful lab result, marked as not legally confirmed, where research found no clear legal answer. [[Careful-Results]] says when that is allowed and how it is recorded. On 30 December no open question met the conditions yet. Both entries stand in [[Decision-Log]]. [[First-Release]] lists the rules that the release needs, the order of the remaining approvals and what no rule covers yet. [[First-Run-Values]] proposes the values that a run declares. Run `python3 -B scripts/release.py` for the share that is approved.
++- **Three runs · 2027-01-04** — The owner left the run with a lost confirmation out of the first release, see [[Decision-Log]]. [[First-Release]] keeps it under **Left for later**. The release now holds no operator task, so it does not answer the second question of [[Vision]]. Whether to choose another task is open. No rule moved in the list. A fresh reader has not yet checked this change.
+ - **Next task** — `first-release-approve-views` in the [work queue](09-Research-Governance/Work-Queue.json). Run `python3 -B scripts/shift_left.py next`. [[Handed-Over-Cases]] drafts with HND-01 to HND-03 what a bank does with an event that this release does not handle. [[Name-Check-Link]] and [[Service-Setup]] draft most of the subjects that had no rule. The queue then holds four tasks for the rules of the first release, one for its functional specification and one for its technical design. [Issues on GitHub](https://github.com/banking-lab/brain/issues) show all open tasks to the owner. The third audit in [[Lifecycle-Audit]] followed ten made-up lives through all rules. All its findings are corrected or drafted. Two fresh readers then read the new rules together and found 27 more points, which are corrected too. [[Counting-Periods]] now says once how days and months are counted, what a closed last day changes and what an event during a period does. Whether the 13 months for a payment that was not ordered move to the next business day is open at FR. Every rule now has a public case. [[Ledger-Cases]] holds the last 17. They showed that no rule said what a death, a freeze or a closing does to tokenised deposits, and DEP-10 to DEP-14 in [[Tokenised-Deposits]] now propose it. The rules whose cases missed a kind of check have been completed. A fourth audit followed 24 new lives through information, complaints, branch orders, opening and periods. Its 16 findings are corrected with a case each. Most came from rules that assume a customer with a login. Seven leads of test readers on payments were real and are corrected. The largest led to SUS-12 in [[Stopped-Payments]], on a payment whose other party resembles a listed name. A reader then followed 18 customers who have no login, cannot sign or cannot come. The 15 findings led to BRO-06 in [[Branch-Orders]] and to changes in eight more notes. [[Restriction-After-Sending-Evidence]] lists the legal questions that keep G015 open and what would settle each. [[Account-Change-Basics]] now holds the part of ACC-10, ACC-11, ACC-12 and ACC-14 that needs no answer, as ACC-25 to ACC-28. The full drafts in [[Account-Lifecycle]] keep the gap and their exact text, because the approved revisions of MSG-09 and CLR-08 cover a file that keeps a fingerprint of it. With that and SCT-22, SCT-01 and SCT-05 reach no open gap. A fifth audit then followed 47 made-up lives through the rules of this day, with companies and sole traders. It found 25 places with two results or none. All are corrected as drafts, and the most harmful was a stolen payment that still waited at the clearing service. [[Owner-Choices]] collects what the drafts leave to the owner, as numbered questions and the main proposed values. [[Disputed-Consent-Evidence]] holds the rulings found on payments that a customer denies. The owner's choice to refund even with evidence of consent goes further than one Belgian judge and the French guidance ask. Whose report starts the deadline when the signer is silent stays open. A fourteenth challenge on 30 December passed G015, G016 and G017 again, after PR 134 had corrected two wrong results where rules meet. The legal opinions on all three were revised and accepted. A pass is no approval, and all three stay open for missing legal evidence. ACC-24 in [[Joint-Account-Claims]] covers what the bank itself is owed. It takes nothing from joint money for one holder's debt without the other holder's written agreement or a court order. No ruling on that question was found in any of the three countries. Toward a consumer a clause now counts only if it names when the bank may act and does not leave the choice to the bank. The eleventh challenge found ACC-24 sound. [[Independent-Challenges]] gives the examples. The latest research attempts of G015, G016 and G017 are stale, because notes and tables they share with other work changed. Renew them when these gaps are next worked on. [[Account-Lifecycle]] also proposes one fallback for facts that the rules leave in doubt. The text now proposes an end for it, and [[Held-Money-Options]] prepares the choice. It was rewritten after the eleventh challenge and no longer recommends a release because of time. The twelfth challenge found it a fair basis, and the owner chose its option B on 30 December, see [[Decision-Log]]. The time limits stay proposals. A550 to A559, A570 to A597, A601, A602 and A610 to A634 in [[Resolution-Attempts]] say when to reopen the legal questions.
+

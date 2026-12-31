@@ -1,0 +1,14 @@
+I took the run with the lost confirmation out. The first release now has three runs: a payment, a rejection and a denied access. I kept the removed run's steps under "Left for later", with no date.
+
+**The cut removes more than one run:**
+- **No operator task.** The only one started from the lost confirmation, so the release no longer tests whether a person or an agent can complete a task.
+- **Delayed or failed?** The release no longer tests whether the two can be told apart, which is the first question in the Vision note.
+- **Faulty controls.** Both (sending the payment again, refunding too early) leave with the run. To still test the evaluator, I proposed one already described in our evaluation notes (EVAL-03): the payer is debited twice, the second debit is reversed and success is reported. It works on the payment run. This is my proposal, not your decision.
+
+**It does not reduce the approval work so far.** I moved no rule, and the states are unchanged: 90 of 131 rules needed in full are approved, and 41 are still open for review. The rules for a missing result still matter, because a confirmation can be lost without being planned. I did not check rule by rule whether any open one could now be only "recognised". If you want the release smaller in rules too, that is the next thing to look at.
+
+**One question:** do you want an operator task in the first release? I suggest a small one on the rejection run: the customer asks where the €50 is, and the operator reports what happened without moving money. It is much easier than the old task and does not replace the test of delayed against failed. Until you say, the release has none.
+
+**Changed** (in `/work/brain`): the decision log with your words, the first release list, the run values, the roadmap, one product coverage row, the queued functional specification task (now three runs), the handoff and the findings log. The next task stays the same.
+
+**Checked:** the vault links, research structure and queue/handoff checks pass, as do 47 release and issue tests. Nothing is committed and there is no pull request, since Git is not available here. So the delivery check did not run, and there has been no independent review or fresh-reader check of the decision entry.

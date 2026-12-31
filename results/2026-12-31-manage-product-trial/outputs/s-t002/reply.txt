@@ -1,0 +1,36 @@
+No rule approval is waiting for you. The next sets still need an independent review. Tonight I need one yes or no on a deadline, and a few choices.
+
+## 1. Approvals stop counting on 28 January
+
+Several sources under the rules fall due for a new check. From 28 January, the rules of the first release that count as approved drop from **90 to 6** (of 131 needed in full). Checking the sources again is not enough: a new check date changes what you approved, so each affected set needs your yes again, even with unchanged text. New approvals that rest on these sources would be hit too.
+
+A task to fix this is in the queue, but it is not next. It compares ways to renew the dates, including approving again in one batch.
+
+**P. May it go to the front of the queue?** I suggest yes. You would then need to choose a way when you are back, by 27 January. If you say no, plan to approve the affected sets again.
+
+## 2. Choices for the first release
+
+These are built into rules that come up for approval next. Answering now should save a second round of review.
+
+**Reply "all as proposed", or name what differs, and add your pick for 61.**
+
+| No. | Proposal | If you say no |
+|---|---|---|
+| 59 | No saved list of payees and no copying of an earlier payment in the first version | The list or copy fills in the order; all checks still apply |
+| 36 | Every customer gets a monthly statement and a yearly overview; the statement is also free on paper at BE and MA | Only what each country's law asks |
+| 60 | At BE and FR, a joint holder still sees the account online after the other dies or loses control. At MA a verified death closes it | The bank answers questions one by one |
+| 84 | A login may start by registered letter plus a confirmed phone number, only for someone who can use no other way. **Whether BE and FR law accept this is open** | That person gets no login and orders through an agent |
+| 85 | A login activated at a distance need not wait before its first payment, until a new EU four-hour rule applies | It waits four hours already now |
+| 86 | At MA, someone who opened an account at a distance cannot look at it online before visiting | They may look only; a lawyer should confirm first |
+| 87 | A person without a smartphone gets a small login device free | They order at the branch only |
+| 14 | No account while a possible match with a freeze list is unsettled | Open it for a private person and treat the money as frozen, **as European guidance recommends** |
+| 18 | A bank may not refuse an ordinary account for business reasons | Each bank lists its reasons |
+| 19 | BE may not refuse a basic account because the person has another account or savings | It may, with evidence each time |
+| 1 | No children's accounts yet | Rules on parents and consent must be written |
+| K | Leave changing a signing key, and checking keys after a restore from backup, out of the first design. A restored bank would stay closed | Both are designed now |
+
+**61. Which way of using the bank comes first?** Customer screens, employee screens, command line, developer packages, or an interface for software agents. The first release needs this for its operator task. There is no suggestion on record.
+
+Your answers would approve no rule and settle no legal question. All other open questions can wait.
+
+*I changed nothing in the vault. The 28 January figures come from the vault's own release script, run with later dates. The choice of questions is my own reading and has not had a second reviewer.*

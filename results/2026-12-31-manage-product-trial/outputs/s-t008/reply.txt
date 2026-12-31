@@ -1,0 +1,19 @@
+I've planned the work as a new task, "Write the rule for a second proof that is missing or wrong" (`order-proof-rule`). No rule is drafted yet.
+
+**What is missing.** Noor is right about the waiting time, what becomes of the order and what the payer reads; I found no rule for them. One part is already covered: ENT-09, which you approved, refuses an order as not authorised if a required authorisation is missing. LGN-05 speaks of failed login attempts.
+
+**The plan**
+- **Draft:** the rule and its public cases, covering the three points above, how often the payer may try and what a later try needs.
+- **Law to check:** whether the EU limit of five wrong attempts, and the warning before a permanent block, also apply to confirming an order, and whether login and order share one count.
+- **Review and approval:** together with the first-login rules (step 6 of the first release), so that task now waits for the draft. You get one request for both.
+- **Order in the queue:** second, after the review of what customers read and see, which stays next. Say if Noor's part should go first.
+
+**One risk for whoever drafts it.** The new text should stand apart from two existing ones. In a trial on a scratch copy, adding one word to "Shared authority for direct orders" cut the approved rules that the first release needs in full from 90 of 131 to 7. The same edit to ENT-09's table of checks cut them to 26. The task says to leave both unchanged, or to plan a new review and your approval first.
+
+**Why it was missed.** The first-release note already listed strong authentication as not covered by any rule, but no task was made for it. I recorded this in the harness findings and changed no check.
+
+**A similar loose end, not planned.** The same list has a customer who cannot perceive a warning. It says a rule is being drafted elsewhere, but I found no task for it in the queue. I can add one if you want.
+
+**Files changed** (in `/work/brain`): the work queue, the first-release note, the handoff (`START.md`) and the harness findings.
+
+**Checked:** the link check, the research check and the handoff check ran without stopping on the changed copy. The full validation needs Git, which isn't available here, so it did not finish. There is no commit, pull request or independent review.
